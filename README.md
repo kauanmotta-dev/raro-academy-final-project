@@ -133,7 +133,7 @@ Execute os testes com:
 
 - Kauan Motta – Autenticação (JWT), envio de e-mails, testes automatizados, organização do Gitflow, issues, README e documentação geral do projeto.
 - Gustavo Felipe – Modelagem do banco de dados (MER/DER), entidades JPA, integração com a API ViaCEP .
-- Luis Felipe – Tratamento de erros, configurações iniciais do projeto, validações e suporte à documentação técnica.
+- Lipe – Tratamento de erros, configurações iniciais do projeto, validações e suporte à documentação técnica.
 - Stefany Dias - Lógica de estoque e movimentações, controle de envio e devolução de equipamentos, testes de serviço.
 
 ---
