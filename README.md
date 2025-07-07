@@ -50,7 +50,7 @@ com.raro.equipamentos
 
 ## 📂 Diagrama ER (MER/DER)
 
-> **INSERIR DIAGRAMA**
+![MER](Images/MER.jpg)
 
 ---
 

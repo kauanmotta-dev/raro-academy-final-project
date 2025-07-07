@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="02498c85-5c57-4985-bc33-d72518b07a51" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Images/MER.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/cep/dto/CEPRequestDTO.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/usuario/Usuario.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/db/migration/V2025_07_07_10_43__create_users_table.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/db/migration/V2025_07_07_10_46__create_address_table.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/br/com/raroacademy/EquipamentosRaros/CEPServiceTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/br/com/raroacademy/EquipamentosRaros/EquipamentosRarosApplication.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/br/com/raroacademy/EquipamentosRaros/client/CEPClient.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/br/com/raroacademy/EquipamentosRaros/controller/usuario/UsuarioController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/br/com/raroacademy/EquipamentosRaros/domain/cep/dto/CEPRequestDTO.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/br/com/raroacademy/EquipamentosRaros/domain/cep/dto/CEPResponseDTO.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/br/com/raroacademy/EquipamentosRaros/domain/usuario/Usuario$UsuarioBuilder.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/br/com/raroacademy/EquipamentosRaros/domain/usuario/Usuario.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/br/com/raroacademy/EquipamentosRaros/repository/usuario/UsuarioRepository.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/br/com/raroacademy/EquipamentosRaros/service/CEPService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/db/migration/V2025_07_07_10_43__create_users_table.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/db/migration/V2025_07_07_10_46__create_address_table.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/test-classes/br/com/raroacademy/EquipamentosRaros/CEPServiceTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/test-classes/br/com/raroacademy/EquipamentosRaros/EquipamentosRarosApplicationTests.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/EquipamentosRarosApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/EquipamentosRarosApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/client/CEPClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/client/CEPClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/controller/UsuarioController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/controller/usuario/UsuarioController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/Usuario.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/dto/CEPRequestDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/dto/CEPResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/cep/dto/CEPResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/repository/UsuarioRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/repository/usuario/UsuarioRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/service/CEPService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/service/CEPService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/db/migration/V1__create_usuario_table.sql" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="2zNr0bXc1leZgMKxfR2DgAR2QZ9" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.EquipamentosRarosApplication.executor": "Run",
+    "JUnit.CEPServiceTest.deveRetornarCidadeCorretaParaOCep.executor": "Run",
+    "JUnit.CEPServiceTest.executor": "Run",
+    "JUnit.EquipamentosRarosApplicationTests.deveRetornarCidadeCorretaParaOCep.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "feature/feign-client",
+    "last_opened_file_path": "C:/Users/Gusta/RaroAcademy/JavaProjects/ProjetoFinal"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Gusta\RaroAcademy\JavaProjects\ProjetoFinal\src\main\resources\db\migration" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="br.com.raroacademy.EquipamentosRaros" />
+    </key>
+  </component>
+  <component name="RunManager" selected="JUnit.CEPServiceTest">
+    <configuration name="CEPServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="EquipamentosRaros" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="br.com.raroacademy.EquipamentosRaros.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="br.com.raroacademy.EquipamentosRaros" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.EquipamentosRaros.CEPServiceTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CEPServiceTest.deveRetornarCidadeCorretaParaOCep" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="EquipamentosRaros" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="br.com.raroacademy.EquipamentosRaros.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="br.com.raroacademy.EquipamentosRaros" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.EquipamentosRaros.CEPServiceTest" />
+      <option name="METHOD_NAME" value="deveRetornarCidadeCorretaParaOCep" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="EquipamentosRarosApplicationTests.deveRetornarCidadeCorretaParaOCep" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="EquipamentosRaros" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="br.com.raroacademy.EquipamentosRaros.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="br.com.raroacademy.EquipamentosRaros" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.EquipamentosRaros.EquipamentosRarosApplicationTests" />
+      <option name="METHOD_NAME" value="deveRetornarCidadeCorretaParaOCep" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="ProjetoFinal" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="ProjetoFinal" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.CEPServiceTest.deveRetornarCidadeCorretaParaOCep" />
+        <item itemvalue="JUnit.CEPServiceTest" />
+        <item itemvalue="JUnit.EquipamentosRarosApplicationTests.deveRetornarCidadeCorretaParaOCep" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="02498c85-5c57-4985-bc33-d72518b07a51" name="Changes" comment="" />
+      <created>1751582149710</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1751582149710</updated>
+    </task>
+    <servers />
+  </component>
+</project>

@@ -1,7 +1,7 @@
-package br.com.raroacademy.EquipamentosRaros.Controller;
+package br.com.raroacademy.EquipamentosRaros.controller.usuario;
 
-import br.com.raroacademy.EquipamentosRaros.Entity.Usuario.Usuario;
-import br.com.raroacademy.EquipamentosRaros.Repository.UsuarioRepository;
+import br.com.raroacademy.EquipamentosRaros.domain.usuario.Usuario;
+import br.com.raroacademy.EquipamentosRaros.repository.usuario.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
