@@ -5,7 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02498c85-5c57-4985-bc33-d72518b07a51" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,19 +30,19 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.EquipamentosRarosApplication.executor": "Run",
-    "JUnit.CEPServiceTest.deveRetornarCidadeCorretaParaOCep.executor": "Run",
-    "JUnit.CEPServiceTest.executor": "Run",
-    "JUnit.EquipamentosRarosApplicationTests.deveRetornarCidadeCorretaParaOCep.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "feature/flyway",
-    "last_opened_file_path": "C:/Users/Gusta/RaroAcademy/JavaProjects/ProjetoFinal - Copia"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.EquipamentosRarosApplication.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CEPServiceTest.deveRetornarCidadeCorretaParaOCep.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CEPServiceTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.EquipamentosRarosApplicationTests.deveRetornarCidadeCorretaParaOCep.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feature/feign-client&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Gusta/RaroAcademy/JavaProjects/ProjetoFinal&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Gusta\RaroAcademy\JavaProjects\ProjetoFinal\src\main\resources\db\migration" />
@@ -51,7 +51,7 @@
       <recent name="br.com.raroacademy.EquipamentosRaros" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.CEPServiceTest">
+  <component name="RunManager">
     <configuration name="CEPServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="EquipamentosRaros" />
       <extension name="coverage">
@@ -112,8 +112,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.CEPServiceTest.deveRetornarCidadeCorretaParaOCep" />
         <item itemvalue="JUnit.CEPServiceTest" />
+        <item itemvalue="JUnit.CEPServiceTest.deveRetornarCidadeCorretaParaOCep" />
         <item itemvalue="JUnit.EquipamentosRarosApplicationTests.deveRetornarCidadeCorretaParaOCep" />
       </list>
     </recent_temporary>
