@@ -5,21 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02498c85-5c57-4985-bc33-d72518b07a51" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/cep/dto/CEPRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/db/migration/V2025_07_07_10_43__create_users_table.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/db/migration/V2025_07_07_10_46__create_address_table.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/br/com/raroacademy/EquipamentosRaros/CEPServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/EquipamentosRarosApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/EquipamentosRarosApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/client/CEPClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/client/CEPClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/controller/UsuarioController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/controller/usuario/UsuarioController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/Usuario.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/usuario/Usuario.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/dto/CEPRequestDTO.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/dto/CEPResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/cep/dto/CEPResponseDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/repository/UsuarioRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/repository/usuario/UsuarioRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/service/CEPService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaros/service/CEPService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/migration/V1__create_usuario_table.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,19 +30,19 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.EquipamentosRarosApplication.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CEPServiceTest.deveRetornarCidadeCorretaParaOCep.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CEPServiceTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.EquipamentosRarosApplicationTests.deveRetornarCidadeCorretaParaOCep.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feature/feign-client&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Gusta/RaroAcademy/JavaProjects/ProjetoFinal/src/main/resources/db/migration&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.EquipamentosRarosApplication.executor": "Run",
+    "JUnit.CEPServiceTest.deveRetornarCidadeCorretaParaOCep.executor": "Run",
+    "JUnit.CEPServiceTest.executor": "Run",
+    "JUnit.EquipamentosRarosApplicationTests.deveRetornarCidadeCorretaParaOCep.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "feature/flyway",
+    "last_opened_file_path": "C:/Users/Gusta/RaroAcademy/JavaProjects/ProjetoFinal - Copia"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Gusta\RaroAcademy\JavaProjects\ProjetoFinal\src\main\resources\db\migration" />
