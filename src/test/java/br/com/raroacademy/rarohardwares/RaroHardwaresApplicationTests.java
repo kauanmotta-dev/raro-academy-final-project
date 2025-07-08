@@ -1,0 +1,13 @@
+package br.com.raroacademy.rarohardwares;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class RaroHardwaresApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
