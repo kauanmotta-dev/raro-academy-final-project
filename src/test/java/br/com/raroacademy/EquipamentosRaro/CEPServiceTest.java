@@ -1,6 +1,6 @@
 package br.com.raroacademy.EquipamentosRaro;
 
-import br.com.raroacademy.EquipamentosRaro.client.CEPClient;
+import br.com.raroacademy.EquipamentosRaro.client.cep.CEPClient;
 import br.com.raroacademy.EquipamentosRaro.domain.cep.dto.CEPRequestDTO;
 import br.com.raroacademy.EquipamentosRaro.domain.cep.dto.CEPResponseDTO;
 import br.com.raroacademy.EquipamentosRaro.service.CEPService;

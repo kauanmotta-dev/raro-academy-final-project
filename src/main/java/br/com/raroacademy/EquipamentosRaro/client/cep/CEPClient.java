@@ -1,4 +1,4 @@
-package br.com.raroacademy.EquipamentosRaro.client;
+package br.com.raroacademy.EquipamentosRaro.client.cep;
 
 import br.com.raroacademy.EquipamentosRaro.domain.cep.dto.CEPResponseDTO;
 import org.springframework.cloud.openfeign.FeignClient;
