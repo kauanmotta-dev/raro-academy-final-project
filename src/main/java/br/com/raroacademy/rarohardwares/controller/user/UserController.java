@@ -1,7 +1,7 @@
 package br.com.raroacademy.rarohardwares.controller.user;
 
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
-import br.com.raroacademy.rarohardwares.repository.user.UsuarioRepository;
+import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,7 +12,7 @@ import java.util.List;
 public class UserController {
 
     @Autowired
-    UsuarioRepository usuarioRepository;
+    UserRepository usuarioRepository;
 
     @GetMapping
     public List<User> listAll(){

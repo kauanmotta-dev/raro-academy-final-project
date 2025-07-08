@@ -21,7 +21,7 @@ import java.util.List;
 public class Employee {
 
     @Id
-    private int cpf;
+    private String cpf;
     private String name;
     private LocalDate contractStart;
     private LocalDate contractTermination;
