@@ -1,0 +1,11 @@
+/home/raro_estudos/Trabalhos/projeto-final-raro-academy/src/main/java/br/com/raroacademy/EquipamentosRaros/Controller/UsuarioController.java
+/home/raro_estudos/Trabalhos/projeto-final-raro-academy/src/main/java/br/com/raroacademy/EquipamentosRaros/Entity/Usuario/Usuario.java
+/home/raro_estudos/Trabalhos/projeto-final-raro-academy/src/main/java/br/com/raroacademy/EquipamentosRaros/EquipamentosRarosApplication.java
+/home/raro_estudos/Trabalhos/projeto-final-raro-academy/src/main/java/br/com/raroacademy/EquipamentosRaros/Repository/UsuarioRepository.java
+/home/raro_estudos/Trabalhos/projeto-final-raro-academy/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/dto/EmployeeDTO.java
+/home/raro_estudos/Trabalhos/projeto-final-raro-academy/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/dto/UserDTO.java
+/home/raro_estudos/Trabalhos/projeto-final-raro-academy/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/dto/request/RequestHardwareDTO.java
+/home/raro_estudos/Trabalhos/projeto-final-raro-academy/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/dto/response/ResponseHardwareDTO.java
+/home/raro_estudos/Trabalhos/projeto-final-raro-academy/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/entity/Employee.java
+/home/raro_estudos/Trabalhos/projeto-final-raro-academy/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/entity/Hardware.java
+/home/raro_estudos/Trabalhos/projeto-final-raro-academy/src/main/java/br/com/raroacademy/EquipamentosRaros/domain/entity/User.java

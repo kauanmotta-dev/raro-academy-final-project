@@ -1,0 +1,12 @@
+br/com/raroacademy/EquipamentosRaros/domain/entity/User.class
+br/com/raroacademy/EquipamentosRaros/Repository/UsuarioRepository.class
+br/com/raroacademy/EquipamentosRaros/domain/entity/Hardware.class
+br/com/raroacademy/EquipamentosRaros/Entity/Usuario/Usuario.class
+br/com/raroacademy/EquipamentosRaros/domain/dto/request/RequestHardwareDTO.class
+br/com/raroacademy/EquipamentosRaros/domain/entity/Employee.class
+br/com/raroacademy/EquipamentosRaros/domain/dto/UserDTO.class
+br/com/raroacademy/EquipamentosRaros/domain/dto/response/ResponseHardwareDTO.class
+br/com/raroacademy/EquipamentosRaros/Entity/Usuario/Usuario$UsuarioBuilder.class
+br/com/raroacademy/EquipamentosRaros/EquipamentosRarosApplication.class
+br/com/raroacademy/EquipamentosRaros/domain/dto/EmployeeDTO.class
+br/com/raroacademy/EquipamentosRaros/Controller/UsuarioController.class
