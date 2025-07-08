@@ -1,9 +1,9 @@
-package br.com.raroacademy.EquipamentosRaro;
+package br.com.raroacademy.rarohardwares;
 
-import br.com.raroacademy.EquipamentosRaro.client.cep.CEPClient;
-import br.com.raroacademy.EquipamentosRaro.domain.cep.dto.CEPRequestDTO;
-import br.com.raroacademy.EquipamentosRaro.domain.cep.dto.CEPResponseDTO;
-import br.com.raroacademy.EquipamentosRaro.service.CEPService;
+import br.com.raroacademy.rarohardwares.client.address.CEPClient;
+import br.com.raroacademy.rarohardwares.domain.address.dto.AddressRequestDTO;
+import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
+import br.com.raroacademy.rarohardwares.service.CEPService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -26,9 +26,9 @@ public class CEPServiceTest {
     public void deveRetornarCidadeCorretaParaOCep() {
         // Arrange
         String cep = "01001-000";
-        CEPRequestDTO request = new CEPRequestDTO(cep);
+        AddressRequestDTO request = new AddressRequestDTO(cep);
 
-        CEPResponseDTO mockResponse = new CEPResponseDTO(
+        AddressResponseDTO mockResponse = new AddressResponseDTO(
                 "01001-000",
                 "Praça da Sé",
                 "lado ímpar",
@@ -47,7 +47,7 @@ public class CEPServiceTest {
         when(cepClient.getCep(cep)).thenReturn(mockResponse);
 
         // Act
-        CEPResponseDTO resposta = cepService.getCEP(request);
+        AddressResponseDTO resposta = cepService.getCEP(request);
 
         // Assert
         assertEquals("São Paulo", resposta.localidade());

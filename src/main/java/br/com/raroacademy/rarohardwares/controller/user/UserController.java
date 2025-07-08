@@ -1,7 +1,7 @@
-package br.com.raroacademy.EquipamentosRaro.controller.usuario;
+package br.com.raroacademy.rarohardwares.controller.user;
 
-import br.com.raroacademy.EquipamentosRaro.domain.usuario.Usuario;
-import br.com.raroacademy.EquipamentosRaro.repository.usuario.UsuarioRepository;
+import br.com.raroacademy.rarohardwares.domain.user.entity.User;
+import br.com.raroacademy.rarohardwares.repository.user.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -9,18 +9,18 @@ import java.util.List;
 
 @RestController
 @RequestMapping("usuario")
-public class UsuarioController {
+public class UserController {
 
     @Autowired
     UsuarioRepository usuarioRepository;
 
     @GetMapping
-    public List<Usuario> listAll(){
+    public List<User> listAll(){
         return usuarioRepository.findAll();
     }
 
     @PostMapping
-    public Usuario save(@RequestBody Usuario usuario){
+    public User save(@RequestBody User usuario){
         return usuarioRepository.save(usuario);
     }
 
