@@ -1,4 +1,4 @@
-package br.com.raroacademy.EquipamentosRaro;
+package br.com.raroacademy.rarohardwares;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

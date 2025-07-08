@@ -1,8 +1,8 @@
-package br.com.raroacademy.EquipamentosRaro.domain.cep.dto;
+package br.com.raroacademy.rarohardwares.domain.address.dto;
 
 
 
-public record CEPResponseDTO(
+public record AddressResponseDTO(
         String cep,
         String logradouro,
         String complemento,

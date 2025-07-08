@@ -1,4 +1,4 @@
-package br.com.raroacademy.EquipamentosRaro;
+package br.com.raroacademy.rarohardwares;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
@@ -9,9 +9,9 @@ import org.springframework.cloud.openfeign.FeignAutoConfiguration;
 @SpringBootApplication
 @EnableFeignClients(basePackages = "br.com.raroacademy.EquipamentosRaro.client")
 @ImportAutoConfiguration({FeignAutoConfiguration.class})
-public class EquipamentosRaroApplication {
+public class RaroHardwaresApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(EquipamentosRaroApplication.class, args);
+		SpringApplication.run(RaroHardwaresApplication.class, args);
 	}
 }
