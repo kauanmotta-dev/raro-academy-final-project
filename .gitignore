@@ -1,0 +1,38 @@
+# ====== SISTEMA OPERACIONAL ======
+# Arquivos criados pelo macOS e Windows
+.DS_Store
+Thumbs.db
+
+# ====== JAVA / MAVEN / GRADLE ======
+# Pastas de build
+target/
+build/
+
+# Arquivos compilados
+*.class
+
+# Arquivos de log
+*.log
+
+# Arquivos temporários
+*.tmp
+*.swp
+
+# Arquivos de configuração local
+*.env
+*.local
+
+# Arquivos de cache do Gradle
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Maven Wrapper
+.mvn/
+!mvn/wrapper/maven-wrapper.jar
+
+# ====== IDEs ======
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+out/
