@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>br.com.raroacademy</groupId>
-	<artifactId>EquipamentosRaros</artifactId>
+	<artifactId>RaroHardwares</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>EquipamentosRaros</name>
-	<description>Projeto Final</description>
+	<name>RaroHardwares</name>
+	<description>Final Project</description>
 	<url/>
 	<licenses>
 		<license/>

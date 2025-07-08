@@ -4,180 +4,69 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02498c85-5c57-4985-bc33-d72518b07a51" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/address/dto/AddressRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/address/entity/Address.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/employee/dto/EmployeeRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/employee/dto/EmployeeResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/employee/entity/Employee.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/hardware/dto/HardwareRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/hardware/dto/HardwareResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/hardware/entity/Hardware.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/user/dto/UserRequestDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/user/dto/UserResponseDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/user/entity/User.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/repository/user/UsuarioRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaro/EquipamentosRaroApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/RaroHardwaresApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaro/client/cep/CEPClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/client/cep/CEPClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaro/controller/usuario/UsuarioController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/controller/user/UserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaro/domain/cep/dto/CEPRequestDTO.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaro/domain/cep/dto/CEPResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/domain/address/dto/AddressResponseDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaro/domain/usuario/Usuario.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaro/repository/usuario/UsuarioRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/EquipamentosRaro/service/CEPService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/service/CEPService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/br/com/raroacademy/EquipamentosRaro/CEPServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/br/com/raroacademy/rarohardwares/CEPServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/br/com/raroacademy/EquipamentosRaro/EquipamentosRarosApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/br/com/raroacademy/rarohardwares/EquipamentosRarosApplicationTests.java" afterDir="false" />
-    </list>
+    <list default="true" id="d5c59d68-9ffd-4096-8644-6c7550f880d6" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="Class" />
-        <option value="Record" />
-      </list>
-    </option>
-  </component>
-  <component name="Git.Settings">
-    <option name="RECENT_BRANCH_BY_REPOSITORY">
-      <map>
-        <entry key="$PROJECT_DIR$" value="feature/feign-client" />
-      </map>
-    </option>
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-  </component>
   <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 7
 }</component>
-  <component name="ProjectId" id="2zNr0bXc1leZgMKxfR2DgAR2QZ9" />
+  <component name="ProjectId" id="2zbQjYcHCxZJ43m5IfBqagCyhHD" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.EquipamentosRaroApplication.executor": "Run",
-    "Application.EquipamentosRarosApplication.executor": "Run",
-    "JUnit.CEPServiceTest.deveRetornarCidadeCorretaParaOCep.executor": "Run",
-    "JUnit.CEPServiceTest.executor": "Run",
-    "JUnit.EquipamentosRarosApplicationTests.deveRetornarCidadeCorretaParaOCep.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "feature/mvc",
-    "last_opened_file_path": "C:/Users/Gusta/RaroAcademy/JavaProjects/Developer/src/main/java/br/com/raroacademy/EquipamentosRaros"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Maven.EquipamentosRaros [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.EquipamentosRaros [install].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.RaroHardwares [install].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\main\java\br\com\raroacademy\EquipamentosRaros" />
-      <recent name="C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\main\java\br\com\raroacademy\EquipamentosRaros\controller\usuario" />
-      <recent name="C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\main\java\br\com\raroacademy\EquipamentosRaros\domain" />
-      <recent name="C:\Users\Gusta\RaroAcademy\JavaProjects\ProjetoFinal\src\main\resources\db\migration" />
-    </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
-      <recent name="br.com.raroacademy.EquipamentosRaros" />
+      <recent name="br.com.raroacademy.rarohardwares" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="br.com.raroacademy.EquipamentosRaro.service" />
-      <recent name="br.com.raroacademy.EquipamentosRaros" />
-      <recent name="br.com.raroacademy.EquipamentosRaros.controller.usuario" />
+      <recent name="br.com.raroacademy.rarohardwares" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.RaroHardwaresApplication">
-    <configuration name="RaroHardwaresApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.RaroHardwaresApplication" />
-      <module name="EquipamentosRaros" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="br.com.raroacademy.rarohardwares.RaroHardwaresApplication" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="CEPServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="EquipamentosRaros" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="br.com.raroacademy.rarohardwares.RaroHardwaresApplication" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="br.com.raroacademy.EquipamentosRaros" />
-      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.CEPServiceTest" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="CEPServiceTest.deveRetornarCidadeCorretaParaOCep" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="EquipamentosRaros" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="br.com.raroacademy.rarohardwares.RaroHardwaresApplication" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="br.com.raroacademy.EquipamentosRaros" />
-      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.CEPServiceTest" />
-      <option name="METHOD_NAME" value="deveRetornarCidadeCorretaParaOCep" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="EquipamentosRarosApplicationTests.deveRetornarCidadeCorretaParaOCep" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="EquipamentosRaros" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="br.com.raroacademy.rarohardwares.RaroHardwaresApplication" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="br.com.raroacademy.EquipamentosRaros" />
-      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.EquipamentosRarosApplicationTests" />
-      <option name="METHOD_NAME" value="deveRetornarCidadeCorretaParaOCep" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
-      <module name="ProjetoFinal" />
+      <module name="projeto-final-raro-academy" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <module name="ProjetoFinal" />
-      <option name="filePath" />
-      <method v="2" />
-    </configuration>
-    <recent_temporary>
-      <list>
-        <item itemvalue="Application.RaroHardwaresApplication" />
-        <item itemvalue="JUnit.CEPServiceTest" />
-        <item itemvalue="JUnit.CEPServiceTest.deveRetornarCidadeCorretaParaOCep" />
-        <item itemvalue="JUnit.EquipamentosRarosApplicationTests.deveRetornarCidadeCorretaParaOCep" />
-      </list>
-    </recent_temporary>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="02498c85-5c57-4985-bc33-d72518b07a51" name="Changes" comment="" />
-      <created>1751582149710</created>
+      <changelist id="d5c59d68-9ffd-4096-8644-6c7550f880d6" name="Changes" comment="" />
+      <created>1751997429039</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1751582149710</updated>
+      <updated>1751997429039</updated>
     </task>
     <servers />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/RaroHardwaresApplication.java</url>
+          <line>9</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
