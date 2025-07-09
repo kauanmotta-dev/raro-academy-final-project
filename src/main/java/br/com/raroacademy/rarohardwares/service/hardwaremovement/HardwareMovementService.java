@@ -5,12 +5,15 @@ import br.com.raroacademy.rarohardwares.domain.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardwaremovement.dto.HardwareMovementRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardwaremovement.entity.HardwareMovement;
+import br.com.raroacademy.rarohardwares.domain.hardwareregistration.dto.HardwareRegistrationRequestDTO;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardwaremovement.HardwareMovementRepository;
+import br.com.raroacademy.rarohardwares.service.hardwareregistration.HardwareRegistrationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
@@ -31,13 +34,14 @@ public class HardwareMovementService {
     private final EmployeeRepository employeeRepository;
     private final HardwareRepository hardwareRepository;
     private final HardwareMovementRepository hardwareMovementRepository;
+    private final HardwareRegistrationService hardwareRegistrationService;
 
     public HardwareMovementResponseDTO registerHardwareMoviment (HardwareMovementRequestDTO dto) {
 
         Employee employee = employeeRepository.findById(dto.employeeCPF())
                 .orElseThrow(() -> new IllegalArgumentException("Employee not found!"));
 
-        List<Hardware> hardwares = hardwareRepository.findByHardwareSerialNumber(dto.hardwareSerialNumber());
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
 
         StringBuilder hardwareNotFound = new StringBuilder();
         StringBuilder hardwareUnavailable = new StringBuilder();
@@ -86,6 +90,18 @@ public class HardwareMovementService {
         hardwareMovement.setObservation(dto.observation());
 
         hardwareMovementRepository.save(hardwareMovement);
+
+        HardwareRegistrationRequestDTO registrationDTO = new HardwareRegistrationRequestDTO(
+                dto.hardwareSerialNumber(),
+                dto.employeeCPF(),
+                hardwareMovement,
+                LocalDate.now(),
+                null,
+                null,
+                dto.observation()
+        );
+        
+        hardwareRegistrationService.registerHardwareMovement(registrationDTO);
 
         return new HardwareMovementResponseDTO (
                 hardwareMovement.getId(),

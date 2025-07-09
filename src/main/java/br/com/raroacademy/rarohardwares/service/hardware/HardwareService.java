@@ -53,7 +53,7 @@ public class HardwareService {
 
     public HardwareResponseDTO updateHardware (String hardwareSerialNumber, Boolean available, Boolean damaged){
 
-        Hardware hardware = hardwareRepository.findByHardwareSerialNumber(hardwareSerialNumber);
+        Hardware hardware = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
         hardware.setAvailable(available);
         hardware.setDamaged(damaged);
 
@@ -64,7 +64,7 @@ public class HardwareService {
 
     public void deleteHardware (String hardwareSerialNumber){
 
-        Hardware hardware = hardwareRepository.findByHardwareSerialNumber(hardwareSerialNumber);
+        Hardware hardware = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
 
         if (hardware == null){
             throw new RuntimeException("Hardware not found!");
@@ -80,7 +80,7 @@ public class HardwareService {
     }
 
     public HardwareResponseDTO findBySerialNumber (String hardwareSerialNumber){
-        Hardware hardware = hardwareRepository.findByHardwareSerialNumber(hardwareSerialNumber);
+        Hardware hardware = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
 
         if(hardware == null){
             throw new RuntimeException("Hardware not found!");
