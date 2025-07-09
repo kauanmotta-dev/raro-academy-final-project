@@ -1,7 +1,5 @@
 package br.com.raroacademy.rarohardwares.domain.address.dto;
 
-
-
 public record AddressResponseDTO(
         String cep,
         String logradouro,
@@ -11,10 +9,5 @@ public record AddressResponseDTO(
         String localidade,
         String uf,
         String estado,
-        String regiao,
-        String ibge,
-        String gia,
-        String ddd,
-        String siafi
-) {
-}
+        String regiao
+) {}

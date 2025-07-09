@@ -1,10 +1,8 @@
 package br.com.raroacademy.rarohardwares.domain.employee.entity;
 
 import br.com.raroacademy.rarohardwares.domain.address.entity.Address;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,19 +15,21 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "employee")
+@Table(name = "employees")
 public class Employee {
 
     @Id
-    private int cpf;
+    private String cpf;
+    @NotBlank
     private String name;
     private LocalDate contractStart;
     private LocalDate contractTermination;
-    private Address address;
-    private int phoneNumber;
-    private boolean ativo;
+    @NotBlank
+    private String phoneNumber;
+    private Boolean active;
 
-    @OneToMany
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Address> addresses = new ArrayList<>();
+
 }
 

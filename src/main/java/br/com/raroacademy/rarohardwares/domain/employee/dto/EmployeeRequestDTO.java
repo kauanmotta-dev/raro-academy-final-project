@@ -1,18 +1,14 @@
 package br.com.raroacademy.rarohardwares.domain.employee.dto;
 
-import br.com.raroacademy.rarohardwares.domain.address.dto.AddressRequestDTO;
 import jakarta.validation.constraints.NotBlank;
-
-import java.util.List;
+import jakarta.validation.constraints.NotNull;
 
 public record EmployeeRequestDTO(
-        @NotBlank
-         int cpf,
-
-        @NotBlank
-         String name,
-
-         List<AddressRequestDTO> addresses,
-         int phoneNumber
-) {}
-
+        @NotBlank String cpf,
+        @NotBlank String name,
+        @NotBlank String cep,
+        @NotNull String numero,
+        String complemento,
+        @NotNull String phoneNumber
+) {
+}

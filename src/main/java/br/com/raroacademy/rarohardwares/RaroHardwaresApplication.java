@@ -7,7 +7,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.cloud.openfeign.FeignAutoConfiguration;
 
 @SpringBootApplication
-@EnableFeignClients(basePackages = "br.com.raroacademy.EquipamentosRaro.client")
+@EnableFeignClients(basePackages = "br.com.raroacademy.rarohardwares.client.address")
 @ImportAutoConfiguration({FeignAutoConfiguration.class})
 public class RaroHardwaresApplication {
 
