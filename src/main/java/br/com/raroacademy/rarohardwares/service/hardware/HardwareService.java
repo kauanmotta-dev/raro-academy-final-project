@@ -35,7 +35,7 @@ public class HardwareService {
         );
     }
 
-    public HardwareResponseDTO register (HardwareRequestDTO dto){
+    public HardwareResponseDTO registerHardware (HardwareRequestDTO dto){
 
         Hardware hardware = new Hardware();
         hardware.setSerialNumber(dto.serialNumber());
@@ -51,7 +51,7 @@ public class HardwareService {
         return responseDTO(hardware) ;
     }
 
-    public HardwareResponseDTO update (String hardwareSerialNumber, Boolean available, Boolean damaged){
+    public HardwareResponseDTO updateHardware (String hardwareSerialNumber, Boolean available, Boolean damaged){
 
         Hardware hardware = hardwareRepository.findByHardwareSerialNumber(hardwareSerialNumber);
         hardware.setAvailable(available);

@@ -10,5 +10,5 @@ import java.util.List;
 public interface HardwareMovementRepository extends JpaRepository<HardwareMovement, Long> {
 
     List<HardwareMovement> findByEmployeeId (String EmployeeId);
-    List<HardwareMovement> findByHardwareId (String HardwareSerialNumber);
+    List<HardwareMovement> findByHardwareId (List<String> HardwareSerialNumber);
 }

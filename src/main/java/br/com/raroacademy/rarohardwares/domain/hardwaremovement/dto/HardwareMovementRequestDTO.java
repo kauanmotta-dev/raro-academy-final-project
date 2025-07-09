@@ -5,13 +5,14 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public record HardwareMovementRequestDTO(
 
         @NotNull
          String employeeCPF,
         @NotBlank
-         String hardwareSerialNumber,
+        List<String> hardwareSerialNumber,
         @NotNull
          TypeMovement type,
          String observation

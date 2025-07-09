@@ -6,17 +6,27 @@ import br.com.raroacademy.rarohardwares.domain.hardwaremovement.dto.HardwareMove
 import br.com.raroacademy.rarohardwares.domain.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardwaremovement.entity.HardwareMovement;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
-import br.com.raroacademy.rarohardwares.repository.hardwaremovement.HardwareMovementRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
-import lombok.AllArgsConstructor;
+import br.com.raroacademy.rarohardwares.repository.hardwaremovement.HardwareMovementRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
 public class HardwareMovementService {
+
+
+//    .
+//    .
+//    Tempo De Uso
+//    .
+//    .
+
 
     private final EmployeeRepository employeeRepository;
     private final HardwareRepository hardwareRepository;
@@ -25,21 +35,51 @@ public class HardwareMovementService {
     public HardwareMovementResponseDTO registerHardwareMoviment (HardwareMovementRequestDTO dto) {
 
         Employee employee = employeeRepository.findById(dto.employeeCPF())
-                .orElseThrow(() -> new RuntimeException("Employee not found!"));
+                .orElseThrow(() -> new IllegalArgumentException("Employee not found!"));
 
-        Hardware hardware = hardwareRepository.findById(dto.hardwareSerialNumber())
-                .orElseThrow(() -> new RuntimeException("Hardware not found!"));
+        List<Hardware> hardwares = hardwareRepository.findByHardwareSerialNumber(dto.hardwareSerialNumber());
 
-        if(hardware.getAvailable() == false) {
-            throw new IllegalStateException("Hardware not available!");
+        StringBuilder hardwareNotFound = new StringBuilder();
+        StringBuilder hardwareUnavailable = new StringBuilder();
+        StringBuilder hardwareDamaged = new StringBuilder();
+
+        Set<String> serialFound = hardwares.stream()
+                .map(Hardware::getSerialNumber)
+                .collect(Collectors.toSet());
+
+        dto.hardwareSerialNumber().stream()
+                .filter(serial -> !serialFound.contains(serial))
+                .forEach(serial -> hardwareNotFound.append("- " + serial + "\n"));
+
+
+        hardwares.stream().filter(hardware -> !hardware.getAvailable())
+                .forEach(hardware -> hardwareUnavailable.append("- " + hardware.getSerialNumber() + "\n"));
+
+        hardwares.stream().filter(Hardware::getDamaged)
+                .forEach(hardware -> hardwareDamaged.append("- " + hardware.getSerialNumber() + "\n"));
+
+        StringBuilder error = new StringBuilder("Errors in hardwares validation:\n");
+
+        if (hardwareNotFound.length() > 0) {
+            error.append("\nHardwares not found:\n").append(hardwareNotFound);
         }
 
-        if(hardware.getDamaged() == false) {
-            throw new IllegalStateException("Hardware is damaged!");
+        if (hardwareUnavailable.length() > 0) {
+            error.append("\nHardwares unavaliable:\n").append(hardwareUnavailable);
+        }
+
+        if (hardwareDamaged.length() > 0) {
+            error.append("\nHardwares damaged:\n").append(hardwareDamaged);
+        }
+
+        boolean errorFound = (hardwareNotFound.length() > 0 || hardwareUnavailable.length() > 0 || hardwareDamaged.length() > 0);
+
+        if (errorFound) {
+            throw new IllegalStateException(error.toString());
         }
 
         HardwareMovement hardwareMovement = new HardwareMovement();
-        hardwareMovement.setHardware(hardware);
+        hardwareMovement.setHardware(hardwares);
         hardwareMovement.setEmployee(employee);
         hardwareMovement.setType(dto.type());
         hardwareMovement.setDateTime(LocalDateTime.now());
@@ -50,7 +90,7 @@ public class HardwareMovementService {
         return new HardwareMovementResponseDTO (
                 hardwareMovement.getId(),
                 employee.getName(),
-                hardware.getSerialNumber(),
+                dto.hardwareSerialNumber(),
                 hardwareMovement.getType(),
                 hardwareMovement.getDateTime(),
                 hardwareMovement.getObservation()
