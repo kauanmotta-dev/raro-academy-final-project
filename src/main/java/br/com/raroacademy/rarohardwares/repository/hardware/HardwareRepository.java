@@ -6,4 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface HardwareRepository extends JpaRepository<Hardware, String> {
+
+    Hardware findByHardwareSerialNumber (String serial);
 }

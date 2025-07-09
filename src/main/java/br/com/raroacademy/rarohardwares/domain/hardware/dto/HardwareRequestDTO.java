@@ -12,8 +12,9 @@ public record HardwareRequestDTO(
         String model,
         String brand,
         LocalDate dateAcquisition,
-        boolean damaged,
-        boolean active
+        String specifications,
+        Boolean damaged,
+        Boolean available
 
 ) {
 }

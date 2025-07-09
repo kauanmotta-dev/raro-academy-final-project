@@ -22,8 +22,8 @@ public class Hardware {
     private String brand;
     private LocalDate dateAcquisition;
     private String specifications;
-    private LocalDate usageTime;
-    private boolean damaged;
-    private boolean active;
+    private Integer usageTime;
+    private Boolean damaged;
+    private Boolean available;
 }
 
