@@ -1,6 +1,5 @@
 package br.com.raroacademy.rarohardwares.service.employee;
 
-import br.com.raroacademy.rarohardwares.client.address.CEPClient;
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.address.entity.Address;
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
@@ -9,6 +8,7 @@ import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeUpdateRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
+import br.com.raroacademy.rarohardwares.service.address.AddressService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -21,25 +21,26 @@ import java.util.List;
 public class EmployeeService {
 
     private final EmployeeRepository employeeRepository;
-    private final CEPClient cepClient;
+    private final AddressService addressService;
 
     public EmployeeResponseDTO createEmployee(EmployeeRequestDTO dto) {
-        AddressResponseDTO viaCep = cepClient.getCep(dto.cep());
+        AddressResponseDTO viaCep = addressService.findByCep(dto.zipCode());
 
         Address address = new Address();
-        address.setCep(dto.cep());
-        address.setLogradouro(viaCep.logradouro());
-        address.setBairro(viaCep.bairro());
+        address.setZipCode(dto.zipCode());
+        address.setStreet(viaCep.street());
+        address.setDistrict(viaCep.district());
         address.setUf(viaCep.uf());
-        address.setLocalidade(viaCep.localidade());
-        address.setEstado(viaCep.estado());
-        address.setRegiao(viaCep.regiao());
-        address.setComplemento(dto.complemento());
-        address.setUnidade(dto.numero());
+        address.setCity(viaCep.city());
+        address.setState(viaCep.state());
+        address.setRegion(viaCep.region());
+        address.setComplement(dto.complement());
+        address.setUnit(dto.unit());
 
         Employee employee = new Employee();
         employee.setCpf(dto.cpf());
         employee.setName(dto.name());
+        employee.setRequiredHardware(dto.requiredHardware());
         employee.setPhoneNumber(dto.phoneNumber());
         employee.setContractStart(LocalDate.now());
         employee.setActive(true);
@@ -52,15 +53,15 @@ public class EmployeeService {
 
         List<AddressResponseDTO> addressDTOs = new ArrayList<>();
         addressDTOs.add(new AddressResponseDTO(
-                address.getCep(),
-                address.getLogradouro(),
-                address.getComplemento(),
-                address.getUnidade(),
-                address.getBairro(),
-                address.getLocalidade(),
+                address.getZipCode(),
+                address.getStreet(),
+                address.getComplement(),
+                address.getUnit(),
+                address.getDistrict(),
+                address.getCity(),
                 address.getUf(),
-                address.getEstado(),
-                address.getRegiao()
+                address.getState(),
+                address.getRegion()
         ));
 
         return new EmployeeResponseDTO(
@@ -69,6 +70,7 @@ public class EmployeeService {
                 saved.getContractStart(),
                 saved.getContractTermination(),
                 addressDTOs,
+                saved.getRequiredHardware(),
                 saved.getActive()
         );
     }
@@ -78,9 +80,7 @@ public class EmployeeService {
     }
 
     public EmployeeResponseDTO getEmployeeByCPF(String cpf) {
-        Employee employee = employeeRepository.findById(cpf)
-                .orElseThrow(() -> new RuntimeException("Funcionário não encontrado"));
-
+        Employee employee = employeeRepository.findByEmployeeCPF(cpf);
         return mapToResponseDTO(employee);
     }
 
@@ -91,17 +91,17 @@ public class EmployeeService {
         if (dto.name() != null) employee.setName(dto.name());
         if (dto.phoneNumber() != null) employee.setPhoneNumber(dto.phoneNumber());
 
-        if (dto.cep() != null) {
-            AddressResponseDTO viaCep = cepClient.getCep(dto.cep());
+        if (dto.zipCode() != null) {
+            AddressResponseDTO viaCep = addressService.findByCep(dto.zipCode());
 
             AddressRequestDTO addressRequest = new AddressRequestDTO(
-                    dto.cep(),
-                    dto.numero(),
-                    dto.complemento()
+                    dto.zipCode(),
+                    dto.unit(),
+                    dto.complement()
 
             );
 
-            Address updatedAddress = Address.fromDTO(viaCep, addressRequest);
+            Address updatedAddress = Address.fromViaCepAndRequest(viaCep, addressRequest);
             updatedAddress.setEmployee(employee);
 
             employee.getAddresses().clear();
@@ -120,29 +120,30 @@ public class EmployeeService {
     }
 
 
-private EmployeeResponseDTO mapToResponseDTO(Employee employee) {
-    List<AddressResponseDTO> addressDTOs = employee.getAddresses().stream()
-            .map(a -> new AddressResponseDTO(
-                    a.getCep(),
-                    a.getLogradouro(),
-                    a.getComplemento(),
-                    a.getUnidade(),
-                    a.getBairro(),
-                    a.getLocalidade(),
-                    a.getUf(),
-                    a.getEstado(),
-                    a.getRegiao()
-            ))
-            .toList();
+    private EmployeeResponseDTO mapToResponseDTO(Employee employee) {
+        List<AddressResponseDTO> addressDTOs = employee.getAddresses().stream()
+                .map(a -> new AddressResponseDTO(
+                        a.getZipCode(),
+                        a.getStreet(),
+                        a.getComplement(),
+                        a.getUnit(),
+                        a.getDistrict(),
+                        a.getCity(),
+                        a.getUf(),
+                        a.getState(),
+                        a.getRegion()
+                ))
+                .toList();
 
-    return new EmployeeResponseDTO(
-            employee.getCpf(),
-            employee.getName(),
-            employee.getContractStart(),
-            employee.getContractTermination(),
-            addressDTOs,
-            employee.getActive()
-    );
-}
+        return new EmployeeResponseDTO(
+                employee.getCpf(),
+                employee.getName(),
+                employee.getContractStart(),
+                employee.getContractTermination(),
+                addressDTOs,
+                employee.getRequiredHardware(),
+                employee.getActive()
+        );
+    }
 }
 

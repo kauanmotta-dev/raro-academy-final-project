@@ -1,13 +1,24 @@
 package br.com.raroacademy.rarohardwares.domain.address.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public record AddressResponseDTO(
-        String cep,
-        String logradouro,
-        String complemento,
-        String unidade,
-        String bairro,
-        String localidade,
+        @JsonProperty("cep")
+        String zipCode,
+        @JsonProperty("logradouro")
+        String street,
+        @JsonProperty("complemento")
+        String complement,
+        @JsonProperty("unidade")
+        String unit,
+        @JsonProperty("bairro")
+        String district,
+        @JsonProperty("localidade")
+        String city,
+        @JsonProperty("uf")
         String uf,
-        String estado,
-        String regiao
+        @JsonProperty("estado")
+        String state,
+        @JsonProperty("regiao")
+        String region
 ) {}

@@ -23,29 +23,30 @@ public class Address {
     @JoinColumn(name = "employee_cpf")
     private Employee employee;
 
-    private String cep;
-    private String logradouro;
-    private String complemento;
-    private String unidade;
-    private String bairro;
-    private String localidade;
+    private String zipCode;
+    private String street;
+    private String complement;
+    private String unit;
+    private String district;
+    private String city;
     private String uf;
-    private String estado;
-    private String regiao;
+    private String state;
+    private String region;
 
-    public static Address fromDTO(AddressResponseDTO dto, AddressRequestDTO request) {
+
+    public static Address fromViaCepAndRequest(AddressResponseDTO dto, AddressRequestDTO request) {
         Address address = new Address();
-        address.setCep(dto.cep());
-        address.setLogradouro(dto.logradouro());
+        address.setZipCode(dto.zipCode());
+        address.setStreet(dto.street());
 
-        address.setComplemento(request.complemento());
-        address.setUnidade(request.unidade());
+        address.setComplement(request.complement());
+        address.setUnit(request.unit());
 
-        address.setBairro(dto.bairro());
-        address.setLocalidade(dto.localidade());
+        address.setDistrict(dto.district());
+        address.setCity(dto.city());
         address.setUf(dto.uf());
-        address.setEstado(dto.estado());
-        address.setRegiao(dto.regiao());
+        address.setState(dto.state());
+        address.setRegion(dto.region());
         return address;
     }
 
