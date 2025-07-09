@@ -12,7 +12,7 @@ public record HardwareMovementResponseDTO(
 
         Long id,
         String employeeName,
-        Hardware hardware,
+        String hardwareSerialNumber,
         TypeMovement type,
         LocalDateTime dateTime,
         String observation

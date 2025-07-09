@@ -9,9 +9,8 @@ public record HardwareResponseDTO(
         String brand,
         LocalDate dateAcquisition,
         String specifications,
-        LocalDate usageTime,
-        boolean damaged,
-        boolean active
-
+        Integer usageTime,
+        Boolean damaged,
+        Boolean available
 ) {
 }

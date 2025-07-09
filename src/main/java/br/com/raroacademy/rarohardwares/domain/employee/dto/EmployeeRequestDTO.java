@@ -7,7 +7,7 @@ import java.util.List;
 
 public record EmployeeRequestDTO(
         @NotBlank
-         int cpf,
+         String cpf,
 
         @NotBlank
          String name,

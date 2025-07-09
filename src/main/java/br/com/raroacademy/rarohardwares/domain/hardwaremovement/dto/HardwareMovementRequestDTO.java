@@ -4,13 +4,15 @@ import br.com.raroacademy.rarohardwares.domain.hardwaremovement.entity.TypeMovem
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
-public record RequestHardwareMovementDTO(
+import java.time.LocalDateTime;
+
+public record HardwareMovementRequestDTO(
 
         @NotNull
-         int employeeCPF,
+         String employeeCPF,
         @NotBlank
          String hardwareSerialNumber,
         @NotNull
-        TypeMovement type,
+         TypeMovement type,
          String observation
 ) {}
