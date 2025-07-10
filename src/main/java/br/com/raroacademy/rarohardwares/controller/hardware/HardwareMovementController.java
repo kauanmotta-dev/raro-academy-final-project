@@ -1,7 +1,7 @@
-package br.com.raroacademy.rarohardwares.controller.shipment;
+package br.com.raroacademy.rarohardwares.controller.hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
-import br.com.raroacademy.rarohardwares.service.hardware.hardwaremovement.HardwareMovementService;
+import br.com.raroacademy.rarohardwares.service.hardware.HardwareMovementService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.service.hardware.hardwaremovement;
+package br.com.raroacademy.rarohardwares.service.hardware;
 
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
@@ -8,12 +8,10 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentRequestDTO;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
-import br.com.raroacademy.rarohardwares.repository.hardwaremovement.HardwareMovementRepository;
-import br.com.raroacademy.rarohardwares.service.hardware.hardwareshipment.HardwareShipmentService;
+import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
@@ -34,7 +32,7 @@ public class HardwareMovementService {
     private final EmployeeRepository employeeRepository;
     private final HardwareRepository hardwareRepository;
     private final HardwareMovementRepository hardwareMovementRepository;
-    private final HardwareShipmentService hardwareRegistrationService;
+    private final HardwareShipmentService hardwareShipmentService;
 
     public HardwareMovementResponseDTO registerHardwareMoviment(HardwareMovementRequestDTO dto) {
 
@@ -86,29 +84,29 @@ public class HardwareMovementService {
         hardwareMovement.setHardware(hardwares);
         hardwareMovement.setEmployee(employee);
         hardwareMovement.setType(dto.type());
-        hardwareMovement.setDateTime(LocalDateTime.now());
+        hardwareMovement.setDateTimeRequest(LocalDateTime.now());
         hardwareMovement.setObservation(dto.observation());
 
         hardwareMovementRepository.save(hardwareMovement);
 
-        HardwareShipmentRequestDTO registrationDTO = new HardwareShipmentRequestDTO(
+        HardwareShipmentRequestDTO shipmentDTO = new HardwareShipmentRequestDTO(
                 dto.hardwareSerialNumber(),
                 dto.employeeCPF(),
-                hardwareMovement,
-                LocalDate.now(),
+                hardwareMovement.getId(),
+                null,
                 null,
                 null,
                 dto.observation()
         );
 
-        hardwareRegistrationService.registerHardwareMovement(registrationDTO);
+        hardwareShipmentService.registerHardwareMovement(shipmentDTO);
 
         return new HardwareMovementResponseDTO(
                 hardwareMovement.getId(),
                 employee.getName(),
                 dto.hardwareSerialNumber(),
                 hardwareMovement.getType(),
-                hardwareMovement.getDateTime(),
+                hardwareMovement.getDateTimeRequest(),
                 hardwareMovement.getObservation()
         );
     }
@@ -123,7 +121,7 @@ public class HardwareMovementService {
                 hardwareMovement.getEmployee().getName(),
                 hardwareMovement.getHardware().stream().map(Hardware::getSerialNumber).toList(),
                 hardwareMovement.getType(),
-                hardwareMovement.getDateTime(),
+                hardwareMovement.getDateTimeRequest(),
                 hardwareMovement.getObservation()
         );
 
@@ -144,7 +142,7 @@ public class HardwareMovementService {
                         hardwareMovement.getEmployee().getName(),
                         hardwareMovement.getHardware().stream().map(Hardware::getSerialNumber).toList(),
                         hardwareMovement.getType(),
-                        hardwareMovement.getDateTime(),
+                        hardwareMovement.getDateTimeRequest(),
                         hardwareMovement.getObservation()
                 )).toList();
     }
@@ -163,7 +161,7 @@ public class HardwareMovementService {
                         hardwareMovement.getEmployee().getName(),
                         hardwareMovement.getHardware().stream().map(Hardware::getSerialNumber).toList(),
                         hardwareMovement.getType(),
-                        hardwareMovement.getDateTime(),
+                        hardwareMovement.getDateTimeRequest(),
                         hardwareMovement.getObservation()
                 )).toList();
     }
@@ -192,7 +190,7 @@ public class HardwareMovementService {
         hardwareMovement.setHardware(hardwares);
         hardwareMovement.setType(updateRequest.type());
         hardwareMovement.setObservation(updateRequest.observation());
-        hardwareMovement.setDateTime(LocalDateTime.now());
+        hardwareMovement.setDateTimeRequest(LocalDateTime.now());
 
         hardwareMovementRepository.save(hardwareMovement);
 
@@ -201,7 +199,7 @@ public class HardwareMovementService {
                 employee.getName(),
                 hardwares.stream().map(Hardware::getSerialNumber).toList(),
                 hardwareMovement.getType(),
-                hardwareMovement.getDateTime(),
+                hardwareMovement.getDateTimeRequest(),
                 hardwareMovement.getObservation()
         );
     }

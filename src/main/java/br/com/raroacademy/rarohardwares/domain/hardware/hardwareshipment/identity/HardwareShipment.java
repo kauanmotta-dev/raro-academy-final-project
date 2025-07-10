@@ -15,7 +15,7 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "hardware_registration")
+@Table(name = "hardware_shipment")
 public class HardwareShipment {
 
     @Id
@@ -25,8 +25,13 @@ public class HardwareShipment {
     @ManyToOne
     private Employee employee;
 
-    @OneToMany
-    @JoinColumn(name = "hardware_registration_id")
+    @ManyToMany
+    @JoinTable(
+            name = "hardware_shipment_hardwares",
+            joinColumns = @JoinColumn(name = "hardware_shipment_id"),
+            inverseJoinColumns = @JoinColumn(name = "hardware_id")
+    )
+
     private List<Hardware> hardware;
 
     @ManyToOne

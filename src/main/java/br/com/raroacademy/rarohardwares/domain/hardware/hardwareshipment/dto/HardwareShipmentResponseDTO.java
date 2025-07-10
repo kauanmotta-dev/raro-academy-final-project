@@ -9,10 +9,10 @@ public record HardwareShipmentResponseDTO(
         Long id,
         String employeeName,
         List<String> hardwareSerialNumber,
-        HardwareMovement hardwareMovement,
+        Long hardwareMovement,
         LocalDate hardwareShipping,
-        LocalDate HardwareReceivedDate,
-        LocalDate HardwareReturnDate,
+        LocalDate hardwareReceivedDate,
+        LocalDate hardwareReturnDate,
         String observation
 ) {
 }

@@ -26,6 +26,6 @@ public class HardwareMovement {
     private List<Hardware> hardware;
     @Enumerated(EnumType.STRING)
     private TypeMovement type;
-    private LocalDateTime dateTime;
+    private LocalDateTime dateTimeRequest;
     private String observation;
 }

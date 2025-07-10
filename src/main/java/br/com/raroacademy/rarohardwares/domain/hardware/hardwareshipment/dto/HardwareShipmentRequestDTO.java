@@ -8,9 +8,9 @@ import java.util.List;
 public record HardwareShipmentRequestDTO(
         List<String> hardwareSerialNumber,
         String employeeCFP,
-        HardwareMovement hardwareMovement,
+        Long hardwareMovement,
         LocalDate hardwareShipping,
-        LocalDate HardwareReceivedDate,
-        LocalDate HardwareReturnDate,
+        LocalDate hardwareReceivedDate,
+        LocalDate hardwareReturnDate,
         String observation
 ){}

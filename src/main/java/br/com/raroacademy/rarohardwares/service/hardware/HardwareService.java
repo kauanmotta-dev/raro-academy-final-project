@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.service.hardware.hardware;
+package br.com.raroacademy.rarohardwares.service.hardware;
 
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareResponseDTO;
