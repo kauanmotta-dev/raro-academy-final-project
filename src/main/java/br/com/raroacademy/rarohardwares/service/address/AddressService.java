@@ -2,6 +2,8 @@ package br.com.raroacademy.rarohardwares.service.address;
 
 import br.com.raroacademy.rarohardwares.client.address.AddressClient;
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
+import br.com.raroacademy.rarohardwares.exceptions.address.InvalidZipCodeException;
+import feign.FeignException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,13 +17,15 @@ public class AddressService {
             AddressResponseDTO response = addressClient.getCep(cep);
 
             if (response.street() == null || response.city() == null) {
-                throw new RuntimeException("CEP inválido ou não encontrado.");
+                throw new InvalidZipCodeException("Invalid or incomplete zip code: " + cep);
             }
 
             return response;
 
+        } catch (FeignException.NotFound e) {
+            throw new InvalidZipCodeException("Zip code not found: " + cep);
         } catch (Exception e) {
-            throw new RuntimeException("Erro ao consultar o CEP: " + cep, e);
+            throw new RuntimeException("Unexpected error while verifying zip code: " + cep, e);
         }
     }
 }

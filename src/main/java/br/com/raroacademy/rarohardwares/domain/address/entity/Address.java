@@ -1,7 +1,5 @@
 package br.com.raroacademy.rarohardwares.domain.address.entity;
 
-import br.com.raroacademy.rarohardwares.domain.address.dto.AddressRequestDTO;
-import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

@@ -10,13 +10,11 @@ import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeUpdateRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.employee.mapper.EmployeeMapper;
-import br.com.raroacademy.rarohardwares.exceptions.address.InvalidZipCodeException;
 import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeAlreadyExistsException;
 import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractTerminationDateException;
 import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.service.address.AddressService;
-import feign.FeignException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -66,12 +64,7 @@ public class EmployeeService {
             throw new EmployeeAlreadyExistsException("There is already an employee with the CPF: " + dto.cpf());
         });
 
-        AddressResponseDTO viaCep;
-        try {
-            viaCep = addressService.findByCep(dto.zipCode());
-        } catch (FeignException.NotFound e) {
-            throw new InvalidZipCodeException("ZIP code not found: " + dto.zipCode());
-        }
+        AddressResponseDTO viaCep = addressService.findByCep(dto.zipCode());
 
         Address address = createAddressFromDTOAndViaCep(dto, viaCep);
         Employee employee = createEmployeeFromDTO(dto, address);
@@ -98,12 +91,7 @@ public class EmployeeService {
         if (dto.phoneNumber() != null) employee.setPhoneNumber(dto.phoneNumber());
 
         if (dto.zipCode() != null) {
-            AddressResponseDTO viaCep;
-            try {
-                viaCep = addressService.findByCep(dto.zipCode());
-            } catch (Exception e) {
-                throw new InvalidZipCodeException("CEP " + dto.zipCode() + " invalid or not found.");
-            }
+            AddressResponseDTO viaCep = addressService.findByCep(dto.zipCode());
 
             AddressRequestDTO addressRequest = new AddressRequestDTO(
                     dto.zipCode(),

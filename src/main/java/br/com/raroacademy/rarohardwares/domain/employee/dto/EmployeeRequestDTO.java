@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Pattern;
 import org.hibernate.validator.constraints.br.CPF;
 
 import java.time.LocalDate;
-import java.util.List;
 
 public record EmployeeRequestDTO(
         @NotBlank
