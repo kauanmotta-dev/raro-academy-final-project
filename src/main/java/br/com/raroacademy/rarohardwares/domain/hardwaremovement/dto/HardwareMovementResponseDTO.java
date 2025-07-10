@@ -7,12 +7,13 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public record HardwareMovementResponseDTO(
 
         Long id,
         String employeeName,
-        String hardwareSerialNumber,
+        List<String> hardwareSerialNumber,
         TypeMovement type,
         LocalDateTime dateTime,
         String observation

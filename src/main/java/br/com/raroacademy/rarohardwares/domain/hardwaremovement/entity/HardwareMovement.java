@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -22,7 +23,7 @@ public class HardwareMovement {
     @ManyToOne
     private Employee employee;
     @ManyToOne
-    private Hardware hardware;
+    private List<Hardware> hardware;
     @Enumerated(EnumType.STRING)
     private TypeMovement type;
     private LocalDateTime dateTime;

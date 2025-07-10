@@ -4,8 +4,10 @@ import br.com.raroacademy.rarohardwares.domain.hardware.entity.Hardware;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface HardwareRepository extends JpaRepository<Hardware, String> {
 
-    Hardware findByHardwareSerialNumber (String serial);
+    List<Hardware> findBySerialNumber(List<String> serial);
 }

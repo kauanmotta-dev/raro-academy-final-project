@@ -26,7 +26,7 @@ public class Employee {
     private LocalDate contractStart;
     private LocalDate contractTermination;
     private Address address;
-    private int phoneNumber;
+    private int telephone;
     private boolean ativo;
 
     @OneToMany

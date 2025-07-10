@@ -13,6 +13,6 @@ public record EmployeeRequestDTO(
          String name,
 
          List<AddressRequestDTO> addresses,
-         int phoneNumber
+         int telephone
 ) {}
 
