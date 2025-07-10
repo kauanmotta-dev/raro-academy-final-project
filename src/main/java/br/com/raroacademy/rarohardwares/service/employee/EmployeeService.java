@@ -138,17 +138,17 @@ public class EmployeeService {
         return employeeMapper.toResponseDTO(employeeRepository.save(employee));
     }
 
-    @Scheduled(cron = "0 0 0 * * MON")
-    @Transactional
-    public void deleteInactiveEmployeesOlderThanTwoYears() {
-        LocalDate twoYearsAgo = LocalDate.now().minusYears(2);
-        employeeRepository.deleteAllInactiveBefore(twoYearsAgo);
-    }
-
     public void deleteEmployee(String cpf) {
         Employee employee = employeeRepository.findByCpf(cpf)
                         .orElseThrow(() -> new EmployeeNotFoundException("Employee with CPF " + cpf + " not found."));
 
         employeeRepository.delete(employee);
+    }
+
+    @Scheduled(cron = "0 0 0 * * MON")
+    @Transactional
+    public void deleteInactiveEmployeesOlderThanTwoYears() {
+        LocalDate twoYearsAgo = LocalDate.now().minusYears(2);
+        employeeRepository.deleteAllInactiveBefore(twoYearsAgo);
     }
 }
