@@ -126,11 +126,12 @@ public class EmployeeService {
         return employeeMapper.toResponseDTO(employeeRepository.save(employee));
     }
 
-    public void deleteEmployee(String cpf) {
+    public String deleteEmployee(String cpf) {
         Employee employee = employeeRepository.findByCpf(cpf)
                         .orElseThrow(() -> new EmployeeNotFoundException("Employee with CPF " + cpf + " not found."));
 
         employeeRepository.delete(employee);
+        return "Employee has been deleted";
     }
 
     @Scheduled(cron = "0 0 0 * * MON")
