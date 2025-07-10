@@ -51,26 +51,43 @@ public class HardwareService {
         return responseDTO(hardware) ;
     }
 
-    public HardwareResponseDTO updateHardware (String hardwareSerialNumber, Boolean available, Boolean damaged){
+    public List<HardwareResponseDTO> updateHardware (List<String> hardwareSerialNumber, Boolean available, Boolean damaged){
 
-        Hardware hardware = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
-        hardware.setAvailable(available);
-        hardware.setDamaged(damaged);
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
 
-        hardwareRepository.save(hardware);
-
-        return responseDTO(hardware);
-    }
-
-    public void deleteHardware (String hardwareSerialNumber){
-
-        Hardware hardware = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
-
-        if (hardware == null){
-            throw new RuntimeException("Hardware not found!");
+        if (hardwares.isEmpty()){
+            throw new IllegalArgumentException("No Hardware Found!");
         }
 
-        hardwareRepository.delete(hardware);
+        hardwares.forEach(hardware -> {
+            hardware.setAvailable(available);
+            hardware.setDamaged(damaged);
+        });
+
+        hardwareRepository.saveAll(hardwares);
+
+        return hardwares.stream().map(this::responseDTO).toList();
+    }
+
+    public void deleteHardware (List<String> hardwareSerialNumber){
+
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
+
+        List<String> foundSerials = hardwares.stream()
+                .map(Hardware::getSerialNumber)
+                .toList();
+
+        List<String> notFoundSerials = hardwareSerialNumber.stream()
+                .filter(serial -> !foundSerials.contains(serial))
+                .toList();
+
+        if (!notFoundSerials.isEmpty()) {
+            StringBuilder errorMessage = new StringBuilder("Hardwares not found:\n");
+            notFoundSerials.forEach(serial -> errorMessage.append("- " + serial + "\n"));
+            throw new RuntimeException(errorMessage.toString());
+        }
+
+        hardwareRepository.deleteAll(hardwares);
     }
 
     public List<HardwareResponseDTO> findAllHardwares (){
@@ -79,13 +96,24 @@ public class HardwareService {
                 .collect(Collectors.toList());
     }
 
-    public HardwareResponseDTO findBySerialNumber (String hardwareSerialNumber){
-        Hardware hardware = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
+    public List<HardwareResponseDTO> findBySerialNumber (List<String> hardwareSerialNumber){
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
 
-        if(hardware == null){
-            throw new RuntimeException("Hardware not found!");
+        List<String> foundSerials = hardwares.stream()
+                .map(Hardware::getSerialNumber)
+                .toList();
+
+        List<String> notFoundSerials = hardwareSerialNumber.stream()
+                .filter(serial -> !foundSerials.contains(serial))
+                .toList();
+
+        if(!notFoundSerials.isEmpty()){
+            StringBuilder errorMessage = new StringBuilder("Hardwares not found:\n");
+            notFoundSerials.forEach(serial -> errorMessage.append("- " + serial + "\n"));
+            throw new RuntimeException(errorMessage.toString());
+
         }
 
-        return responseDTO(hardware);
+        return hardwares.stream().map(this::responseDTO).toList();
     }
 }

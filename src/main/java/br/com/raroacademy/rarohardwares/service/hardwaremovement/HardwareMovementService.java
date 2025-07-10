@@ -5,6 +5,7 @@ import br.com.raroacademy.rarohardwares.domain.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardwaremovement.dto.HardwareMovementRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardwaremovement.entity.HardwareMovement;
+import br.com.raroacademy.rarohardwares.domain.hardwaremovement.entity.TypeMovement;
 import br.com.raroacademy.rarohardwares.domain.hardwareregistration.dto.HardwareRegistrationRequestDTO;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -36,7 +38,7 @@ public class HardwareMovementService {
     private final HardwareMovementRepository hardwareMovementRepository;
     private final HardwareRegistrationService hardwareRegistrationService;
 
-    public HardwareMovementResponseDTO registerHardwareMoviment (HardwareMovementRequestDTO dto) {
+    public HardwareMovementResponseDTO registerHardwareMoviment(HardwareMovementRequestDTO dto) {
 
         Employee employee = employeeRepository.findById(dto.employeeCPF())
                 .orElseThrow(() -> new IllegalArgumentException("Employee not found!"));
@@ -100,10 +102,10 @@ public class HardwareMovementService {
                 null,
                 dto.observation()
         );
-        
+
         hardwareRegistrationService.registerHardwareMovement(registrationDTO);
 
-        return new HardwareMovementResponseDTO (
+        return new HardwareMovementResponseDTO(
                 hardwareMovement.getId(),
                 employee.getName(),
                 dto.hardwareSerialNumber(),
@@ -111,5 +113,113 @@ public class HardwareMovementService {
                 hardwareMovement.getDateTime(),
                 hardwareMovement.getObservation()
         );
+    }
+
+    public HardwareMovementResponseDTO findByHardwareMovementId(Long id) {
+
+        HardwareMovement hardwareMovement = hardwareMovementRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("HardwareMovement not found!"));
+
+        HardwareMovementResponseDTO response = new HardwareMovementResponseDTO(
+                hardwareMovement.getId(),
+                hardwareMovement.getEmployee().getName(),
+                hardwareMovement.getHardware().stream().map(Hardware::getSerialNumber).toList(),
+                hardwareMovement.getType(),
+                hardwareMovement.getDateTime(),
+                hardwareMovement.getObservation()
+        );
+
+        return response;
+    }
+
+    public List<HardwareMovementResponseDTO> findHardwareMovementByEmployeeCPF(String employeeCPF) {
+
+        List<HardwareMovement> hardwareMovementList = hardwareMovementRepository.findByCPF(employeeCPF);
+
+        if (hardwareMovementList.isEmpty()) {
+            throw new IllegalStateException("This CPF has no HardwareMovement!");
+        }
+
+        return hardwareMovementList.stream()
+                .map(hardwareMovement -> new HardwareMovementResponseDTO(
+                        hardwareMovement.getId(),
+                        hardwareMovement.getEmployee().getName(),
+                        hardwareMovement.getHardware().stream().map(Hardware::getSerialNumber).toList(),
+                        hardwareMovement.getType(),
+                        hardwareMovement.getDateTime(),
+                        hardwareMovement.getObservation()
+                )).toList();
+    }
+
+    public List<HardwareMovementResponseDTO> findAllHardwareMovement() {
+
+        List<HardwareMovement> hardwareMovementList = hardwareMovementRepository.findAll();
+
+        if (hardwareMovementList.isEmpty()) {
+            throw new IllegalStateException("There is not Hardware Movement!");
+        }
+
+        return hardwareMovementList.stream()
+                .map(hardwareMovement -> new HardwareMovementResponseDTO(
+                        hardwareMovement.getId(),
+                        hardwareMovement.getEmployee().getName(),
+                        hardwareMovement.getHardware().stream().map(Hardware::getSerialNumber).toList(),
+                        hardwareMovement.getType(),
+                        hardwareMovement.getDateTime(),
+                        hardwareMovement.getObservation()
+                )).toList();
+    }
+
+    public HardwareMovementResponseDTO updateHardwareMovement(Long HardwareMovementid, HardwareMovementRequestDTO updateRequest) {
+
+        HardwareMovement hardwareMovement = hardwareMovementRepository.findById(HardwareMovementid)
+                .orElseThrow(() -> new IllegalArgumentException("HardwareMovement with ID " + HardwareMovementid + " not found!"));
+
+        Employee employee = employeeRepository.findById(updateRequest.employeeCPF())
+                .orElseThrow(() -> new IllegalArgumentException("Employee with CPF " + updateRequest.employeeCPF() + " not found!"));
+
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(updateRequest.hardwareSerialNumber());
+        Set<String> foundSerials = hardwares.stream().map(Hardware::getSerialNumber).collect(Collectors.toSet());
+
+        StringBuilder notFoundSerials = new StringBuilder();
+        updateRequest.hardwareSerialNumber().stream()
+                .filter(serial -> !foundSerials.contains(serial))
+                .forEach(serial -> notFoundSerials.append("- " + serial + "\n"));
+
+        if (notFoundSerials.length() > 0) {
+            throw new IllegalArgumentException("The Serial Numbers were not found:\n" + notFoundSerials);
+        }
+
+        hardwareMovement.setEmployee(employee);
+        hardwareMovement.setHardware(hardwares);
+        hardwareMovement.setType(updateRequest.type());
+        hardwareMovement.setObservation(updateRequest.observation());
+        hardwareMovement.setDateTime(LocalDateTime.now());
+
+        hardwareMovementRepository.save(hardwareMovement);
+
+        return new HardwareMovementResponseDTO(
+                hardwareMovement.getId(),
+                employee.getName(),
+                hardwares.stream().map(Hardware::getSerialNumber).toList(),
+                hardwareMovement.getType(),
+                hardwareMovement.getDateTime(),
+                hardwareMovement.getObservation()
+        );
+    }
+
+    public void cancelHardwareMovement(Long hardwareMovementId){
+
+        HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
+                .orElseThrow(() -> new IllegalArgumentException("The Hardware Movement not found!"));
+
+
+//        .
+//        .
+//        NÃO FAZ NADA
+//        .
+//        .
+
+
     }
 }
