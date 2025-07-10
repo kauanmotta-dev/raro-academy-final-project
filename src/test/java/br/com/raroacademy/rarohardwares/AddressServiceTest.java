@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-public class CEPServiceTest {
+public class AddressServiceTest {
     @Mock
     private AddressClient addressClient;
 
@@ -22,18 +22,20 @@ public class CEPServiceTest {
     private AddressService addressService;
 
     @Test
-    public void deveRetornarCidadeCorretaParaOCep() {
+    public void mustReturnCorrectAddress() {
         // Arrange
         String zipCode = "01001-000";
-        AddressRequestDTO request = new AddressRequestDTO(zipCode,"12", "ap410B");
+        String unit = "12";
+        String complement = "AP410B";
+        AddressRequestDTO request = new AddressRequestDTO(zipCode,unit, complement);
 
         AddressResponseDTO mockResponse = new AddressResponseDTO(
                 "01001-000",
                 "Praça da Sé",
-                "ap410B",
+                "AP410B",
                 "12",
                 "Sé",
-                "Curitiba",
+                "São Paulo",
                 "SP",
                 "São Paulo",
                 "Sudeste"
@@ -42,9 +44,17 @@ public class CEPServiceTest {
         when(addressClient.getCep(zipCode)).thenReturn(mockResponse);
 
         // Act
-        AddressResponseDTO resposta = addressService.findByCep(request.zipCode());
+        AddressResponseDTO response = addressService.findByCep(request.zipCode());
 
         // Assert
-        assertEquals("São Paulo", resposta.city());
+        assertEquals("01001-000", response.zipCode());
+        assertEquals("Praça da Sé", response.street());
+        assertEquals("AP410B", response.complement());
+        assertEquals("12", response.unit());
+        assertEquals("Sé", response.district());
+        assertEquals("São Paulo", response.city());
+        assertEquals("SP", response.uf());
+        assertEquals("São Paulo", response.state());
+        assertEquals("Sudeste", response.region());
     }
 }

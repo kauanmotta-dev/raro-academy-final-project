@@ -28,7 +28,6 @@ public class Employee {
     private String phoneNumber;
     @Column(name = "required_hardware")
     private String requiredHardware;
-    private Boolean active;
     @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Address> addresses = new ArrayList<>();
 

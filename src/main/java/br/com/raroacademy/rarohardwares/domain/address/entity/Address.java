@@ -33,22 +33,5 @@ public class Address {
     private String state;
     private String region;
 
-
-    public static Address fromViaCepAndRequest(AddressResponseDTO dto, AddressRequestDTO request) {
-        Address address = new Address();
-        address.setZipCode(dto.zipCode());
-        address.setStreet(dto.street());
-
-        address.setComplement(request.complement());
-        address.setUnit(request.unit());
-
-        address.setDistrict(dto.district());
-        address.setCity(dto.city());
-        address.setUf(dto.uf());
-        address.setState(dto.state());
-        address.setRegion(dto.region());
-        return address;
-    }
-
 }
 
