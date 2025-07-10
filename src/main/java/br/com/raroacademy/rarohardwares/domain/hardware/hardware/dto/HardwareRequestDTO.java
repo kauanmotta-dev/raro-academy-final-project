@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.domain.hardware.dto;
+package br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto;
 
 import jakarta.validation.constraints.NotBlank;
 

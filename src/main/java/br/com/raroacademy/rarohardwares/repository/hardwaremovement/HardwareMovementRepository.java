@@ -1,6 +1,6 @@
 package br.com.raroacademy.rarohardwares.repository.hardwaremovement;
 
-import br.com.raroacademy.rarohardwares.domain.hardwaremovement.entity.HardwareMovement;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

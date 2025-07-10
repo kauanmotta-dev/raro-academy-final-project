@@ -7,11 +7,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/loans/{loanId}")
-public class ShippingController {
+@RequestMapping("/hardware-movement/{hardware-movement-id}")
+public class HardwareShipmentController {
 
     @Autowired
-    private ShippingService shippingService;
+    private HardwareShipmentService hardwareShipmentService;
 
     // A intenção desse Post aqui é registrar que os equipamentos saíram de BH!
     @PostMapping("/ship")

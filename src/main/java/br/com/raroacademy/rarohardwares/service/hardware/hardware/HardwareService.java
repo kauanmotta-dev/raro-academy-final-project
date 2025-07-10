@@ -1,8 +1,8 @@
-package br.com.raroacademy.rarohardwares.service.hardware;
+package br.com.raroacademy.rarohardwares.service.hardware.hardware;
 
-import br.com.raroacademy.rarohardwares.domain.hardware.dto.HardwareRequestDTO;
-import br.com.raroacademy.rarohardwares.domain.hardware.dto.HardwareResponseDTO;
-import br.com.raroacademy.rarohardwares.domain.hardware.entity.Hardware;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareRequestDTO;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareResponseDTO;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

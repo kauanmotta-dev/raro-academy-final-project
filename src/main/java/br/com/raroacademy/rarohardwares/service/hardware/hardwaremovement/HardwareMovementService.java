@@ -1,23 +1,21 @@
-package br.com.raroacademy.rarohardwares.service.hardwaremovement;
+package br.com.raroacademy.rarohardwares.service.hardware.hardwaremovement;
 
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
-import br.com.raroacademy.rarohardwares.domain.hardware.entity.Hardware;
-import br.com.raroacademy.rarohardwares.domain.hardwaremovement.dto.HardwareMovementRequestDTO;
-import br.com.raroacademy.rarohardwares.domain.hardwaremovement.dto.HardwareMovementResponseDTO;
-import br.com.raroacademy.rarohardwares.domain.hardwaremovement.entity.HardwareMovement;
-import br.com.raroacademy.rarohardwares.domain.hardwaremovement.entity.TypeMovement;
-import br.com.raroacademy.rarohardwares.domain.hardwareregistration.dto.HardwareRegistrationRequestDTO;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementRequestDTO;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentRequestDTO;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardwaremovement.HardwareMovementRepository;
-import br.com.raroacademy.rarohardwares.service.hardwareregistration.HardwareRegistrationService;
+import br.com.raroacademy.rarohardwares.service.hardware.hardwareshipment.HardwareShipmentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -36,7 +34,7 @@ public class HardwareMovementService {
     private final EmployeeRepository employeeRepository;
     private final HardwareRepository hardwareRepository;
     private final HardwareMovementRepository hardwareMovementRepository;
-    private final HardwareRegistrationService hardwareRegistrationService;
+    private final HardwareShipmentService hardwareRegistrationService;
 
     public HardwareMovementResponseDTO registerHardwareMoviment(HardwareMovementRequestDTO dto) {
 
@@ -93,7 +91,7 @@ public class HardwareMovementService {
 
         hardwareMovementRepository.save(hardwareMovement);
 
-        HardwareRegistrationRequestDTO registrationDTO = new HardwareRegistrationRequestDTO(
+        HardwareShipmentRequestDTO registrationDTO = new HardwareShipmentRequestDTO(
                 dto.hardwareSerialNumber(),
                 dto.employeeCPF(),
                 hardwareMovement,

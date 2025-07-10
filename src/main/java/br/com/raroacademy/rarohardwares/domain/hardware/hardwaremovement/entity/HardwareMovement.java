@@ -1,7 +1,7 @@
-package br.com.raroacademy.rarohardwares.domain.hardwaremovement.entity;
+package br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity;
 
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
-import br.com.raroacademy.rarohardwares.domain.hardware.entity.Hardware;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;

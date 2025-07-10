@@ -1,13 +1,13 @@
-package br.com.raroacademy.rarohardwares.service.hardwareregistration;
+package br.com.raroacademy.rarohardwares.service.hardware.hardwareshipment;
 
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
-import br.com.raroacademy.rarohardwares.domain.hardware.entity.Hardware;
-import br.com.raroacademy.rarohardwares.domain.hardwareregistration.dto.HardwareRegistrationRequestDTO;
-import br.com.raroacademy.rarohardwares.domain.hardwareregistration.dto.HardwareRegistrationResponseDTO;
-import br.com.raroacademy.rarohardwares.domain.hardwareregistration.identity.HardwareRegistration;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentRequestDTO;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
-import br.com.raroacademy.rarohardwares.repository.hardwareregistration.HardwareRegistrationRepository;
+import br.com.raroacademy.rarohardwares.repository.hardwareshipment.HardwareShipmentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,28 +15,28 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class HardwareRegistrationService {
+public class HardwareShipmentService {
 
-    private final HardwareRegistrationRepository hardwareRegistrationRepository;
+    private final HardwareShipmentRepository hardwareShipmentRepository;
     private final HardwareRepository hardwareRepository;
     private final EmployeeRepository employeeRepository;
 
-    public HardwareRegistrationResponseDTO registerHardwareMovement (HardwareRegistrationRequestDTO dto){
+    public HardwareShipmentResponseDTO registerHardwareMovement (HardwareShipmentRequestDTO dto){
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
 
         Employee employee = employeeRepository.findByCPF(dto.employeeCFP());
 
-        HardwareRegistration registration = new HardwareRegistration();
-        registration.setEmployee(employee);
-        registration.setHardware(hardwares);
-        registration.setHardwareMovement(dto.hardwareMovement());
-        registration.setObservation(dto.observation());
+        HardwareShipment shipment = new HardwareShipment();
+        shipment.setEmployee(employee);
+        shipment.setHardware(hardwares);
+        shipment.setHardwareMovement(dto.hardwareMovement());
+        shipment.setObservation(dto.observation());
 
-        hardwareRegistrationRepository.save(registration);
+        hardwareShipmentRepository.save(shipment);
 
-        return new HardwareRegistrationResponseDTO(
-                registration.getId(),
+        return new HardwareShipmentResponseDTO(
+                shipment.getId(),
                 employee.getName(),
                 dto.hardwareSerialNumber(),
                 dto.hardwareMovement(),
@@ -47,9 +47,9 @@ public class HardwareRegistrationService {
                 );
     }
 
-    public List<HardwareRegistrationResponseDTO> listAllRegistration(){
-        return hardwareRegistrationRepository.findAll().stream()
-                .map(register -> new HardwareRegistrationResponseDTO(
+    public List<HardwareShipmentResponseDTO> listAllShipment(){
+        return hardwareShipmentRepository.findAll().stream()
+                .map(register -> new HardwareShipmentResponseDTO(
                         register.getId(),
                         register.getEmployee().getName(),
                         register.getHardware().stream().map(Hardware::getSerialNumber).toList(),

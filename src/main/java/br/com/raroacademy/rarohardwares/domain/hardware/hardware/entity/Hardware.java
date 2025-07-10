@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.domain.hardware.entity;
+package br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
