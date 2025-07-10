@@ -7,6 +7,9 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.Har
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentRequestDTO;
+import br.com.raroacademy.rarohardwares.exception.hardware.EmployeeNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareMovementNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
@@ -17,8 +20,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-
-import static br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus.AVAILABLE;
 
 @Service
 @RequiredArgsConstructor
@@ -40,7 +41,7 @@ public class HardwareMovementService {
     public HardwareMovementResponseDTO registerHardwareMoviment(HardwareMovementRequestDTO dto) {
 
         Employee employee = employeeRepository.findById(dto.employeeCPF())
-                .orElseThrow(() -> new IllegalArgumentException("Employee not found!"));
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee not found!"));
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
 
@@ -73,7 +74,7 @@ public class HardwareMovementService {
         boolean errorFound = (hardwareNotFound.length() > 0 || hardwareUnavailable.length() > 0);
 
         if (errorFound) {
-            throw new IllegalStateException(error.toString());
+            throw new HardwareValidationException(error.toString());
         }
 
         HardwareMovement hardwareMovement = new HardwareMovement();
@@ -110,7 +111,7 @@ public class HardwareMovementService {
     public HardwareMovementResponseDTO findByHardwareMovementId(Long id) {
 
         HardwareMovement hardwareMovement = hardwareMovementRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("HardwareMovement not found!"));
+                .orElseThrow(() -> new HardwareMovementNotFoundException("HardwareMovement not found!"));
 
         HardwareMovementResponseDTO response = new HardwareMovementResponseDTO(
                 hardwareMovement.getId(),
@@ -129,7 +130,7 @@ public class HardwareMovementService {
         List<HardwareMovement> hardwareMovementList = hardwareMovementRepository.findByCPF(employeeCPF);
 
         if (hardwareMovementList.isEmpty()) {
-            throw new IllegalStateException("This CPF has no HardwareMovement!");
+            throw new EmployeeNotFoundException("This CPF has no HardwareMovement!");
         }
 
         return hardwareMovementList.stream()
@@ -148,7 +149,7 @@ public class HardwareMovementService {
         List<HardwareMovement> hardwareMovementList = hardwareMovementRepository.findAll();
 
         if (hardwareMovementList.isEmpty()) {
-            throw new IllegalStateException("There is not Hardware Movement!");
+            throw new HardwareMovementNotFoundException("There is not Hardware Movement!");
         }
 
         return hardwareMovementList.stream()
@@ -165,10 +166,10 @@ public class HardwareMovementService {
     public HardwareMovementResponseDTO updateHardwareMovement(Long HardwareMovementid, HardwareMovementRequestDTO updateRequest) {
 
         HardwareMovement hardwareMovement = hardwareMovementRepository.findById(HardwareMovementid)
-                .orElseThrow(() -> new IllegalArgumentException("HardwareMovement with ID " + HardwareMovementid + " not found!"));
+                .orElseThrow(() -> new HardwareMovementNotFoundException("HardwareMovement with ID " + HardwareMovementid + " not found!"));
 
         Employee employee = employeeRepository.findById(updateRequest.employeeCPF())
-                .orElseThrow(() -> new IllegalArgumentException("Employee with CPF " + updateRequest.employeeCPF() + " not found!"));
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee with CPF " + updateRequest.employeeCPF() + " not found!"));
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(updateRequest.hardwareSerialNumber());
         Set<String> foundSerials = hardwares.stream().map(Hardware::getSerialNumber).collect(Collectors.toSet());
@@ -179,7 +180,7 @@ public class HardwareMovementService {
                 .forEach(serial -> notFoundSerials.append("- " + serial + "\n"));
 
         if (notFoundSerials.length() > 0) {
-            throw new IllegalArgumentException("The Serial Numbers were not found:\n" + notFoundSerials);
+            throw new HardwaresNotFoundException("The Serial Numbers were not found:\n" + notFoundSerials);
         }
 
         hardwareMovement.setEmployee(employee);
@@ -203,7 +204,7 @@ public class HardwareMovementService {
     public void cancelHardwareMovement(Long hardwareMovementId){
 
         HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
-                .orElseThrow(() -> new IllegalArgumentException("The Hardware Movement not found!"));
+                .orElseThrow(() -> new HardwareMovementNotFoundException("The Hardware Movement not found!"));
 
 
 //        .

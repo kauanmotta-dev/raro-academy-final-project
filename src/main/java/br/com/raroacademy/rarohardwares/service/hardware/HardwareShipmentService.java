@@ -6,6 +6,8 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareMovementNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareShipmentNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
@@ -79,10 +81,10 @@ public class HardwareShipmentService {
     public void markAsShipped(Long hardwareMovementId){
 
         HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
-                .orElseThrow(() -> new IllegalStateException("Hardware Movement not found!"));
+                .orElseThrow(() -> new HardwareMovementNotFoundException("Hardware Movement not found!"));
 
         HardwareShipment hardwareShipment = hardwareShipmentRepository.findByHardwareMovement(hardwareMovement)
-                .orElseThrow(() -> new IllegalStateException("Hardware Shipment not found!"));
+                .orElseThrow(() -> new HardwareShipmentNotFoundException("Hardware Shipment not found!"));
 
         hardwareShipment.setHardwareShipping(LocalDate.now());
     }
@@ -91,10 +93,10 @@ public class HardwareShipmentService {
     public void markAsReceived (Long hardwareMovementId){
 
         HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
-                .orElseThrow(() -> new IllegalStateException("Hardware Movement not found!"));
+                .orElseThrow(() -> new HardwareMovementNotFoundException("Hardware Movement not found!"));
 
         HardwareShipment hardwareShipment = hardwareShipmentRepository.findByHardwareMovement(hardwareMovement)
-                .orElseThrow(() -> new IllegalStateException("Hardware Shipment not found!"));
+                .orElseThrow(() -> new HardwareShipmentNotFoundException("Hardware Shipment not found!"));
 
         hardwareShipment.setHardwareReceivedDate(LocalDate.now());
     }
@@ -102,10 +104,10 @@ public class HardwareShipmentService {
     public void markAsReturned (Long hardwareMovementId){
 
         HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
-                .orElseThrow(() -> new IllegalStateException("Hardware Movement not found!"));
+                .orElseThrow(() -> new HardwareMovementNotFoundException("Hardware Movement not found!"));
 
         HardwareShipment hardwareShipment = hardwareShipmentRepository.findByHardwareMovement(hardwareMovement)
-                .orElseThrow(() -> new IllegalStateException("Hardware Shipment not found!"));
+                .orElseThrow(() -> new HardwareShipmentNotFoundException("Hardware Shipment not found!"));
 
         hardwareShipment.setHardwareReceivedDate(LocalDate.now());
     }
@@ -113,10 +115,10 @@ public class HardwareShipmentService {
     public HardwareShipmentResponseDTO getHardwareMovementById (Long hardwareMovementId){
 
         HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
-                .orElseThrow(() -> new IllegalStateException("Hardware Movement not found!"));
+                .orElseThrow(() -> new HardwareMovementNotFoundException("Hardware Movement not found!"));
 
         HardwareShipment hardwareShipment = hardwareShipmentRepository.findByHardwareMovement(hardwareMovement)
-                .orElseThrow(() -> new IllegalStateException("Hardware Shipment not found!"));
+                .orElseThrow(() -> new HardwareShipmentNotFoundException("Hardware Shipment not found!"));
 
         return new HardwareShipmentResponseDTO(
                 hardwareShipment.getId(),
