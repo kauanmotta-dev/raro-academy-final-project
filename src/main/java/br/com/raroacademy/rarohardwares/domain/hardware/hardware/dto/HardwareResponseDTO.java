@@ -1,5 +1,7 @@
 package br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto;
 
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
+
 import java.time.LocalDate;
 
 public record HardwareResponseDTO(
@@ -10,7 +12,6 @@ public record HardwareResponseDTO(
         LocalDate dateAcquisition,
         String specifications,
         Integer usageTime,
-        Boolean damaged,
-        Boolean available
+        HardwareStatus status
 ) {
 }

@@ -29,7 +29,7 @@ public class HardwareShipmentController {
 
     // Se o colaborador tiver que efetuar a devolução de um equipamento, é por esse Post que isso será registrado.
 //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
-    //PORQUE DOS PARAMETROS ADICIONAIS?
+//    //PORQUE DOS PARAMETROS ADICIONAIS?
 //    @PostMapping("/return")
 //    public ResponseEntity<Void> markAsReturned(@PathVariable Long hardwareMovementId, @RequestBody ReturnRequestDTO returnRequest) {
 //        hardwareShipmentService.markAsReturned(hardwareMovementId, returnRequest.getLoanedHardwareRegistryIds()); // definir nome do méto.do depois!

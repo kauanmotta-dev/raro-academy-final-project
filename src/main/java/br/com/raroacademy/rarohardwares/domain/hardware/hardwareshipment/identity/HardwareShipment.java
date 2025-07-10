@@ -32,7 +32,7 @@ public class HardwareShipment {
             inverseJoinColumns = @JoinColumn(name = "hardware_id")
     )
 
-    private List<Hardware> hardware;
+    private Hardware hardware;
 
     @ManyToOne
     private HardwareMovement hardwareMovement;

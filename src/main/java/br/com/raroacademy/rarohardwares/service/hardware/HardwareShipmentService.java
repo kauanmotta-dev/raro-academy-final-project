@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -25,7 +26,7 @@ public class HardwareShipmentService {
     private final EmployeeRepository employeeRepository;
     private final HardwareMovementRepository hardwareMovementRepository;
 
-    protected HardwareShipmentResponseDTO registerHardwareMovement (HardwareShipmentRequestDTO dto){
+    protected List<HardwareShipmentResponseDTO> registerHardwareMovement (HardwareShipmentRequestDTO dto){
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
 
@@ -33,24 +34,31 @@ public class HardwareShipmentService {
 
         HardwareMovement movement = hardwareMovementRepository.findById(dto.hardwareMovement()).get();
 
-        HardwareShipment shipment = new HardwareShipment();
-        shipment.setEmployee(employee);
-        shipment.setHardware(hardwares);
-        shipment.setHardwareMovement(movement);
-        shipment.setObservation(dto.observation());
+        List<HardwareShipmentResponseDTO> responseDTO = new ArrayList<>();
 
-        hardwareShipmentRepository.save(shipment);
+        for (Hardware hardware : hardwares) {
+            HardwareShipment shipment = new HardwareShipment();
+            shipment.setEmployee(employee);
+            shipment.setHardware(hardware);
+            shipment.setHardwareMovement(movement);
+            shipment.setObservation(dto.observation());
 
-        return new HardwareShipmentResponseDTO(
-                shipment.getId(),
-                employee.getName(),
-                dto.hardwareSerialNumber(),
-                movement.getId(),
-                dto.hardwareShipping(),
-                null,
-                null,
-                dto.observation()
-                );
+
+            hardwareShipmentRepository.save(shipment);
+
+
+            responseDTO.add(new HardwareShipmentResponseDTO(
+            shipment.getId(),
+            employee.getName(),
+            hardware.getSerialNumber(),
+            movement.getId(),
+            dto.hardwareShipping(),
+            null,
+            null,
+            dto.observation()
+            ));
+        }
+        return responseDTO;
     }
 
     public List<HardwareShipmentResponseDTO> listAllShipment(){
@@ -58,7 +66,7 @@ public class HardwareShipmentService {
                 .map(register -> new HardwareShipmentResponseDTO(
                         register.getId(),
                         register.getEmployee().getName(),
-                        register.getHardware().stream().map(Hardware::getSerialNumber).toList(),
+                        register.getHardware().getSerialNumber(),
                         register.getHardwareMovement().getId(),
                         register.getHardwareShipping(),
                         register.getHardwareReceivedDate(),
@@ -113,7 +121,7 @@ public class HardwareShipmentService {
         return new HardwareShipmentResponseDTO(
                 hardwareShipment.getId(),
                 hardwareShipment.getEmployee().getName(),
-                hardwareShipment.getHardware().stream().map(Hardware::getSerialNumber).toList(),
+                hardwareShipment.getHardware().getSerialNumber(),
                 hardwareMovement.getId(),
                 hardwareShipment.getHardwareShipping(),
                 hardwareShipment.getHardwareReceivedDate(),

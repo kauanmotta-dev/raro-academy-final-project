@@ -3,6 +3,7 @@ package br.com.raroacademy.rarohardwares.service.hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -30,8 +31,7 @@ public class HardwareService {
                hardware.getDateAcquisition(),
                hardware.getSpecifications(),
                hardware.getUsageTime(),
-               hardware.getDamaged(),
-               hardware.getAvailable()
+               hardware.getStatus()
         );
     }
 
@@ -43,15 +43,14 @@ public class HardwareService {
         hardware.setBrand(dto.brand());
         hardware.setDateAcquisition(dto.dateAcquisition());
         hardware.setSpecifications(dto.specifications());
-        hardware.setDamaged(dto.damaged());
-        hardware.setAvailable(dto.available());
+        hardware.setStatus(dto.status());
 
         hardwareRepository.save(hardware);
 
         return responseDTO(hardware) ;
     }
 
-    public List<HardwareResponseDTO> updateHardware (List<String> hardwareSerialNumber, Boolean available, Boolean damaged){
+    public List<HardwareResponseDTO> updateHardware (List<String> hardwareSerialNumber, HardwareStatus status){
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
 
@@ -60,8 +59,7 @@ public class HardwareService {
         }
 
         hardwares.forEach(hardware -> {
-            hardware.setAvailable(available);
-            hardware.setDamaged(damaged);
+            hardware.setStatus(status);
         });
 
         hardwareRepository.saveAll(hardwares);

@@ -23,7 +23,6 @@ public class Hardware {
     private LocalDate dateAcquisition;
     private String specifications;
     private Integer usageTime;
-    private Boolean damaged;
-    private Boolean available;
+    private HardwareStatus status;
 }
 

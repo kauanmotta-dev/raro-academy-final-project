@@ -1,5 +1,6 @@
 package br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto;
 
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDate;
@@ -13,8 +14,6 @@ public record HardwareRequestDTO(
         String brand,
         LocalDate dateAcquisition,
         String specifications,
-        Boolean damaged,
-        Boolean available
-
+        HardwareStatus status
 ) {
 }
