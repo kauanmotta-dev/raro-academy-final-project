@@ -1,8 +1,7 @@
 package br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,5 +23,9 @@ public class Hardware {
     private String specifications;
     private Integer usageTime;
     private HardwareStatus status;
+
+    @ManyToOne
+    @JoinColumn(name = "id_type")
+    private HardwareTypes id_type;
 }
 
