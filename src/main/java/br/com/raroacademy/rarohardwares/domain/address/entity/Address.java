@@ -18,7 +18,7 @@ public class Address {
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "employee_cpf")
+    @JoinColumn(name = "employee_id")
     private Employee employee;
 
     private String zipCode;

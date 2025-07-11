@@ -33,31 +33,37 @@ public class EmployeeController {
         return ResponseEntity.ok(employees);
     }
 
-    @GetMapping("/{cpf}")
-    public ResponseEntity<EmployeeResponseDTO> getEmployeeByCpf(@PathVariable String cpf) {
-        EmployeeResponseDTO employee = employeeService.getEmployeeByCPF(cpf);
+    @GetMapping("/name/{name}")
+    public ResponseEntity<List<EmployeeResponseDTO>> getEmployeesByName(@PathVariable String name) {
+        List<EmployeeResponseDTO> employees = employeeService.getEmployeeByName(name);
+        return ResponseEntity.ok(employees);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<EmployeeResponseDTO> getEmployeeById(@PathVariable Long id) {
+        EmployeeResponseDTO employee = employeeService.getEmployeeById(id);
         return ResponseEntity.ok(employee);
     }
 
-    @PatchMapping("/{cpf}")
+    @PatchMapping("/{id}")
     public ResponseEntity<EmployeeResponseDTO> updateEmployee(
-            @PathVariable String cpf,
+            @PathVariable Long id,
             @RequestBody @Valid EmployeeUpdateRequestDTO dto) {
-        EmployeeResponseDTO updated = employeeService.updateEmployee(cpf, dto);
+        EmployeeResponseDTO updated = employeeService.updateEmployeeById(id, dto);
         return ResponseEntity.ok(updated);
     }
 
-    @PatchMapping("/{cpf}/inactive")
+    @PatchMapping("/{id}/inactive")
     public ResponseEntity<EmployeeResponseDTO> inactiveEmployee(
-            @PathVariable String cpf,
+            @PathVariable Long id,
             @RequestBody @Valid EmployeContractDTO dto) {
-        EmployeeResponseDTO updated = employeeService.inactiveEmployee(cpf, dto);
+        EmployeeResponseDTO updated = employeeService.inactiveEmployeeId(id, dto);
         return ResponseEntity.ok(updated);
     }
 
-    @DeleteMapping("/{cpf}")
-    public ResponseEntity<Void> deleteEmployee(@PathVariable String cpf) {
-        employeeService.deleteEmployee(cpf);
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteEmployee(@PathVariable Long id) {
+        employeeService.deleteEmployeeId(id);
         return ResponseEntity.noContent().build();
     }
 }

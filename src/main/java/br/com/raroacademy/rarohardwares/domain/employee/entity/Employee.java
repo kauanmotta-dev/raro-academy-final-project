@@ -18,6 +18,9 @@ import java.util.List;
 public class Employee {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(unique = true)
     private String cpf;
     private String name;
     @Column(name = "contract_start")

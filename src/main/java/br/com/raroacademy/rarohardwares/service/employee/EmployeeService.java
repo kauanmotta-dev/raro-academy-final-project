@@ -77,15 +77,23 @@ public class EmployeeService {
         return employeeRepository.findAll().stream().map(employeeMapper::toResponseDTO).toList();
     }
 
-    public EmployeeResponseDTO getEmployeeByCPF(String cpf) {
-        Employee employee = employeeRepository.findByCpf(cpf)
-                .orElseThrow(() -> new EmployeeNotFoundException("Employee with CPF: " + cpf + " not found."));
+    public EmployeeResponseDTO getEmployeeById(Long id) {
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
         return employeeMapper.toResponseDTO(employee);
     }
 
-    public EmployeeResponseDTO updateEmployee(String cpf, EmployeeUpdateRequestDTO dto) {
-        Employee employee = employeeRepository.findByCpf(cpf)
-                .orElseThrow(() -> new EmployeeNotFoundException("Employee with : " + cpf + " not found."));
+    public List<EmployeeResponseDTO> getEmployeeByName(String name) {
+        List<Employee> employee = employeeRepository.findByNameContaining(name);
+        if (employee.isEmpty()){
+            throw new EmployeeNotFoundException("No employee found with name: " + name);
+        }
+        return employee.stream().map(employeeMapper::toResponseDTO).toList();
+    }
+
+    public EmployeeResponseDTO updateEmployeeById(Long id, EmployeeUpdateRequestDTO dto) {
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID" + id + " not found."));
 
         if (dto.name() != null) employee.setName(dto.name());
         if (dto.phoneNumber() != null) employee.setPhoneNumber(dto.phoneNumber());
@@ -98,21 +106,19 @@ public class EmployeeService {
                     dto.unit(),
                     dto.complement()
             );
-
             Address updatedAddress = addressMapper.toEntity(viaCep, addressRequest);
             updatedAddress.setEmployee(employee);
 
             employee.getAddresses().clear();
             employee.getAddresses().add(updatedAddress);
         }
-
         Employee updated = employeeRepository.save(employee);
         return employeeMapper.toResponseDTO(updated);
     }
 
-    public EmployeeResponseDTO inactiveEmployee(String cpf, EmployeContractDTO dto) {
-        Employee employee = employeeRepository.findByCpf(cpf)
-                .orElseThrow(() -> new EmployeeNotFoundException("Employee with CPF " + cpf + " not found."));
+    public EmployeeResponseDTO inactiveEmployeeId(Long id, EmployeContractDTO dto) {
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
 
         if (dto.contractTermination() == null) {
             throw new InvalidContractTerminationDateException("Contract termination date must be provided.");
@@ -126,13 +132,14 @@ public class EmployeeService {
         return employeeMapper.toResponseDTO(employeeRepository.save(employee));
     }
 
-    public String deleteEmployee(String cpf) {
-        Employee employee = employeeRepository.findByCpf(cpf)
-                        .orElseThrow(() -> new EmployeeNotFoundException("Employee with CPF " + cpf + " not found."));
+    public String deleteEmployeeId(Long id) {
+        Employee employee = employeeRepository.findById(id)
+                        .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
 
         employeeRepository.delete(employee);
         return "Employee has been deleted";
     }
+
 
     @Scheduled(cron = "0 0 0 * * MON")
     @Transactional

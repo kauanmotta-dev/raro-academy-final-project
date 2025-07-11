@@ -7,10 +7,12 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
-public interface EmployeeRepository extends JpaRepository<Employee,String> {
+public interface EmployeeRepository extends JpaRepository<Employee,Long> {
     Optional<Employee> findByCpf(String cpf);
+    List<Employee> findByNameContaining(String name);
 
     @Modifying
     @Query("DELETE FROM Employee e WHERE e.contractTermination IS NOT NULL AND e.contractTermination < :limitDate")

@@ -21,6 +21,7 @@ public class EmployeeMapper {
                 .toList();
 
         return new EmployeeResponseDTO(
+                employee.getId(),
                 employee.getCpf(),
                 employee.getName(),
                 employee.getContractStart(),
