@@ -4,6 +4,7 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareReq
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareNotFoundException;
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import lombok.RequiredArgsConstructor;
@@ -56,7 +57,7 @@ public class HardwareService {
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
 
         if (hardwares.isEmpty()){
-            throw new HardwaresNotFoundException("Hardware not Found!");
+            throw new HardwareNotFoundException("Hardware not Found!");
         }
 
         hardwares.forEach(hardware -> {

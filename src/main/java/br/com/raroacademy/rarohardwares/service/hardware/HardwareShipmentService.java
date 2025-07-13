@@ -6,19 +6,22 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareMovementNotFoundException;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.mapper.HardwareShipmentMapper;
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareShipmentNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.InvalidDateException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class HardwareShipmentService {
@@ -27,12 +30,16 @@ public class HardwareShipmentService {
     private final HardwareRepository hardwareRepository;
     private final EmployeeRepository employeeRepository;
     private final HardwareMovementRepository hardwareMovementRepository;
+    private final HardwareShipmentMapper mapper;
+
 
     protected List<HardwareShipmentResponseDTO> registerHardwareMovement (HardwareShipmentRequestDTO dto){
+        log.info("Registering hardware shipment for employee CPF: {}", dto.employeeCPF());
+
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
 
-        Employee employee = employeeRepository.findByCPF(dto.employeeCFP());
+        Employee employee = employeeRepository.findByCPF(dto.employeeCPF());
 
         HardwareMovement movement = hardwareMovementRepository.findById(dto.hardwareMovement()).get();
 
@@ -44,91 +51,84 @@ public class HardwareShipmentService {
             shipment.setHardware(hardware);
             shipment.setHardwareMovement(movement);
             shipment.setObservation(dto.observation());
-
+            shipment.setHardwareShipping(dto.hardwareShipping());
 
             hardwareShipmentRepository.save(shipment);
+            log.info("Saved shipment with ID: {} for hardware serial: {}", shipment.getId(), hardware.getSerialNumber());
 
-
-            responseDTO.add(new HardwareShipmentResponseDTO(
-            shipment.getId(),
-            employee.getName(),
-            hardware.getSerialNumber(),
-            movement.getId(),
-            dto.hardwareShipping(),
-            null,
-            null,
-            dto.observation()
-            ));
+            responseDTO.add(mapper.toResponseDTO(shipment));
         }
+
+        log.info("Completed hardware shipment registration for employee CPF: {}", dto.employeeCPF());
         return responseDTO;
     }
 
-    public List<HardwareShipmentResponseDTO> listAllShipment(){
-        return hardwareShipmentRepository.findAll().stream()
-                .map(register -> new HardwareShipmentResponseDTO(
-                        register.getId(),
-                        register.getEmployee().getName(),
-                        register.getHardware().getSerialNumber(),
-                        register.getHardwareMovement().getId(),
-                        register.getHardwareShipping(),
-                        register.getHardwareReceivedDate(),
-                        register.getHardwareReturnDate(),
-                        register.getObservation()
-                )).toList();
+    public void markAsHardwareShipmentReceived(Long hardwareMovementId){
+        log.info("Marking shipments as received for HardwareMovement ID: {}", hardwareMovementId);
+
+        List<HardwareShipment> shipments = hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovementId);
+        if(shipments.isEmpty()){
+            log.warn("No shipments found for HardwareMovement ID: {}", hardwareMovementId);
+            throw new HardwareShipmentNotFoundException("Hardware Shipment not found!");
+        }
+
+        for(HardwareShipment shipment : shipments){
+            shipment.setHardwareReceivedDate(LocalDate.now());
+            if (shipment.getHardwareShipping() != null && shipment.getHardwareShipping().isAfter(shipment.getHardwareReceivedDate())) {
+                log.error("Received date {} is before shipping date {} for shipment ID {}", shipment.getHardwareReceivedDate(), shipment.getHardwareShipping(), shipment.getId());
+                throw new InvalidDateException("Received date cannot be before shipping date!");
+            }
+            log.info("Shipment ID {} marked as received with date {}", shipment.getId(), shipment.getHardwareReceivedDate());
+        }
+            hardwareShipmentRepository.saveAll(shipments);
     }
 
+    public void markAsHardwareShipmentReturned(Long hardwareMovementId){
+        log.info("Marking shipments as returned for HardwareMovement ID: {}", hardwareMovementId);
 
-    public void markAsShipped(Long hardwareMovementId){
+        List<HardwareShipment> shipments = hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovementId);
+        if(shipments.isEmpty()){
+            log.warn("No shipments found for HardwareMovement ID: {}", hardwareMovementId);
+            throw new HardwareShipmentNotFoundException("Hardware Shipment not found!");
+        }
 
-        HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
-                .orElseThrow(() -> new HardwareMovementNotFoundException("Hardware Movement not found!"));
+        for(HardwareShipment shipment : shipments){
+            shipment.setHardwareReturnDate(LocalDate.now());
+            if (shipment.getHardwareShipping() != null && shipment.getHardwareShipping().isAfter(shipment.getHardwareReturnDate())) {
+                log.error("Return date {} is before shipping date {} for shipment ID {}", shipment.getHardwareReturnDate(), shipment.getHardwareShipping(), shipment.getId());
+                throw new InvalidDateException("Return date cannot be before shipping date!");
+            }
+            log.info("Shipment ID {} marked as returned with date {}", shipment.getId(), shipment.getHardwareReturnDate());
+        }
 
-        HardwareShipment hardwareShipment = hardwareShipmentRepository.findByHardwareMovement(hardwareMovement)
-                .orElseThrow(() -> new HardwareShipmentNotFoundException("Hardware Shipment not found!"));
-
-        hardwareShipment.setHardwareShipping(LocalDate.now());
+        hardwareShipmentRepository.saveAll(shipments);
     }
 
+    public List<HardwareShipmentResponseDTO> getHardwareShipmentByHardwareMovementId(Long hardwareMovementId) {
+        log.info("Fetching shipments for HardwareMovement ID: {}", hardwareMovementId);
 
-    public void markAsReceived (Long hardwareMovementId){
+        List<HardwareShipment> shipments = hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovementId);
+        if (shipments.isEmpty()) {
+            log.warn("No shipments found for HardwareMovement ID: {}", hardwareMovementId);
+            throw new HardwareShipmentNotFoundException("Hardware Shipment not found!");
+        }
 
-        HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
-                .orElseThrow(() -> new HardwareMovementNotFoundException("Hardware Movement not found!"));
+        List<HardwareShipmentResponseDTO> responseDTO = shipments.stream()
+                .map(mapper::toResponseDTO)
+                .toList();
 
-        HardwareShipment hardwareShipment = hardwareShipmentRepository.findByHardwareMovement(hardwareMovement)
-                .orElseThrow(() -> new HardwareShipmentNotFoundException("Hardware Shipment not found!"));
-
-        hardwareShipment.setHardwareReceivedDate(LocalDate.now());
+        log.info("Found {} shipments for HardwareMovement ID: {}", responseDTO.size(), hardwareMovementId);
+        return responseDTO;
     }
 
-    public void markAsReturned (Long hardwareMovementId){
+    public List<HardwareShipmentResponseDTO> listAllShipment() {
+        log.info("Fetching all hardware shipments");
 
-        HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
-                .orElseThrow(() -> new HardwareMovementNotFoundException("Hardware Movement not found!"));
+        List<HardwareShipmentResponseDTO> allShipments = hardwareShipmentRepository.findAll().stream()
+                .map(mapper::toResponseDTO)
+                .toList();
 
-        HardwareShipment hardwareShipment = hardwareShipmentRepository.findByHardwareMovement(hardwareMovement)
-                .orElseThrow(() -> new HardwareShipmentNotFoundException("Hardware Shipment not found!"));
-
-        hardwareShipment.setHardwareReceivedDate(LocalDate.now());
-    }
-
-    public HardwareShipmentResponseDTO getHardwareMovementById (Long hardwareMovementId){
-
-        HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
-                .orElseThrow(() -> new HardwareMovementNotFoundException("Hardware Movement not found!"));
-
-        HardwareShipment hardwareShipment = hardwareShipmentRepository.findByHardwareMovement(hardwareMovement)
-                .orElseThrow(() -> new HardwareShipmentNotFoundException("Hardware Shipment not found!"));
-
-        return new HardwareShipmentResponseDTO(
-                hardwareShipment.getId(),
-                hardwareShipment.getEmployee().getName(),
-                hardwareShipment.getHardware().getSerialNumber(),
-                hardwareMovement.getId(),
-                hardwareShipment.getHardwareShipping(),
-                hardwareShipment.getHardwareReceivedDate(),
-                hardwareShipment.getHardwareReturnDate(),
-                hardwareShipment.getObservation()
-        );
+        log.info("Total shipments found: {}", allShipments.size());
+        return allShipments;
     }
 }

@@ -4,74 +4,166 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d5c59d68-9ffd-4096-8644-6c7550f880d6" name="Changes" comment="" />
+    <list default="true" id="1ff5dd63-9131-4e75-a640-65182a8a2cac" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Exception" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 7
 }</component>
-  <component name="ProjectId" id="2zbQjYcHCxZJ43m5IfBqagCyhHD" />
+  <component name="ProjectId" id="2zjmUxUFmXBjQzAqVEQrMmM3lEP" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-<<<<<<< HEAD
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Maven.EquipamentosRaros [clean].executor": "Run",
-    "Maven.EquipamentosRaros [install].executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.MarkAsHardwareShipmentReceivedShouldThrowHardwareMovementNotFoundException.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.MarkAsHardwareShipmentReceivedShouldThrowInvalidDateException.executor": "Debug",
+    "JUnit.HardwareShipmentServiceTest.MarkAsHardwareShipmentReturnedShouldThrowHardwareMovementNotFoundException.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.MarkAsHardwareShipmentReturnedShouldThrowInvalidDateException.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.getHardwareShipmentByHardwareMovementIdShouldThrowHardwareShipmentNotFoundException.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.shipmentReceivedShouldThrowHardwareMovementNotFoundException.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.shouldGetHardwareShipmentByHardwareMovementId.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.shouldListAllShipment.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.shouldListAllShipmentsNull.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.shouldMarkAsHardwareShipmentReceived.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.shouldMarkAsHardwareShipmentReturned.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.shouldMarkAsShipmentReceived.executor": "Run",
+    "JUnit.HardwareShipmentServiceTest.shouldRegisterHardwareMovement.executor": "Run",
+    "Maven.RaroHardwares [clean].executor": "Run",
     "Maven.RaroHardwares [install].executor": "Run",
+    "Maven.RaroHardwares [test].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "ignore.virus.scanning.warn.message": "true",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2"
+    "ignore.virus.scanning.warn.message": "true"
   }
 }]]></component>
-=======
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Maven.EquipamentosRaros [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.EquipamentosRaros [install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.RaroHardwares [install].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
-  }
-}</component>
->>>>>>> developer
-  <component name="RecentsManager">
-    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
-      <recent name="br.com.raroacademy.rarohardwares" />
-    </key>
-    <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="br.com.raroacademy.rarohardwares" />
-    </key>
-  </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="JUnit.HardwareShipmentServiceTest">
+    <configuration name="HardwareShipmentServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="RaroHardwares" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="br.com.raroacademy.rarohardwares.hardware.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="br.com.raroacademy.rarohardwares.hardware" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareShipmentServiceTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="HardwareShipmentServiceTest.MarkAsHardwareShipmentReceivedShouldThrowInvalidDateException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="RaroHardwares" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="br.com.raroacademy.rarohardwares.hardware.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="br.com.raroacademy.rarohardwares.hardware" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareShipmentServiceTest" />
+      <option name="METHOD_NAME" value="MarkAsHardwareShipmentReceivedShouldThrowInvalidDateException" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="HardwareShipmentServiceTest.MarkAsHardwareShipmentReturnedShouldThrowInvalidDateException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="RaroHardwares" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="br.com.raroacademy.rarohardwares.hardware.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="br.com.raroacademy.rarohardwares.hardware" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareShipmentServiceTest" />
+      <option name="METHOD_NAME" value="MarkAsHardwareShipmentReturnedShouldThrowInvalidDateException" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="HardwareShipmentServiceTest.shouldMarkAsHardwareShipmentReceived" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="RaroHardwares" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="br.com.raroacademy.rarohardwares.hardware.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="br.com.raroacademy.rarohardwares.hardware" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareShipmentServiceTest" />
+      <option name="METHOD_NAME" value="shouldMarkAsHardwareShipmentReceived" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="HardwareShipmentServiceTest.shouldRegisterHardwareMovement" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="RaroHardwares" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="br.com.raroacademy.rarohardwares.hardware.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="br.com.raroacademy.rarohardwares.hardware" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareShipmentServiceTest" />
+      <option name="METHOD_NAME" value="shouldRegisterHardwareMovement" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <module name="projeto-final-raro-academy" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="projeto-final-raro-academy" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.HardwareShipmentServiceTest" />
+        <item itemvalue="JUnit.HardwareShipmentServiceTest.shouldRegisterHardwareMovement" />
+        <item itemvalue="JUnit.HardwareShipmentServiceTest.shouldMarkAsHardwareShipmentReceived" />
+        <item itemvalue="JUnit.HardwareShipmentServiceTest.MarkAsHardwareShipmentReceivedShouldThrowInvalidDateException" />
+        <item itemvalue="JUnit.HardwareShipmentServiceTest.MarkAsHardwareShipmentReturnedShouldThrowInvalidDateException" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="d5c59d68-9ffd-4096-8644-6c7550f880d6" name="Changes" comment="" />
-      <created>1751997429039</created>
+      <changelist id="1ff5dd63-9131-4e75-a640-65182a8a2cac" name="Changes" comment="" />
+      <created>1752252876917</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1751997429039</updated>
+      <updated>1752252876917</updated>
     </task>
     <servers />
   </component>
@@ -79,11 +171,16 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/RaroHardwaresApplication.java</url>
-          <line>9</line>
-          <option name="timeStamp" value="1" />
+          <url>file://$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/service/hardware/HardwareShipmentService.java</url>
+          <line>66</line>
+          <option name="timeStamp" value="2" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
+    <watches-manager>
+      <configuration name="JUnit">
+        <watch expression="employee" />
+      </configuration>
+    </watches-manager>
   </component>
 </project>

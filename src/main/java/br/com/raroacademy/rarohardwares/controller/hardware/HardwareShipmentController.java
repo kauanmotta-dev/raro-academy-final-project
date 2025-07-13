@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/hardware-movement/{hardware-movement-id}")
 public class HardwareShipmentController {
@@ -13,17 +15,10 @@ public class HardwareShipmentController {
     @Autowired
     private HardwareShipmentService hardwareShipmentService;
 
-    // A intenção desse Post aqui é registrar que os equipamentos saíram de BH!
-    @PostMapping("/ship")
-    public ResponseEntity<Void> markAsShipped(@PathVariable Long hardwareMovementId) {
-        hardwareShipmentService.markAsShipped(hardwareMovementId); // definir nome do méto.do depois!
-        return ResponseEntity.ok().build();
-    }
-
     // Esse Post serve pro usuário registrar que os equipamentos chegaram até o endereço do colaborador.
     @PostMapping("/receive")
     public ResponseEntity<Void> markAsReceived(@PathVariable Long hardwareMovementId) {
-        hardwareShipmentService.markAsReceived(hardwareMovementId); // definir nome do méto.do depois!
+        hardwareShipmentService.markAsHardwareShipmentReceived(hardwareMovementId); // definir nome do méto.do depois!
         return ResponseEntity.ok().build();
     }
 
@@ -37,7 +32,7 @@ public class HardwareShipmentController {
 //    }
     @PostMapping("/return")
     public ResponseEntity<Void> markAsReturned(@PathVariable Long hardwareMovementId) {
-        hardwareShipmentService.markAsReturned(hardwareMovementId);
+        hardwareShipmentService.markAsHardwareShipmentReturned(hardwareMovementId);
         return ResponseEntity.ok().build();
     }
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -51,8 +46,8 @@ public class HardwareShipmentController {
 //    }
     //PRECISA DE UM HANDLER
     @GetMapping("/{hardwareMovementId}")
-    public ResponseEntity<HardwareShipmentResponseDTO> getHardwareShipmentByHardwareMovementId(@PathVariable Long hardwareMovementId) {
-        HardwareShipmentResponseDTO responseDTO = hardwareShipmentService.getHardwareMovementById(hardwareMovementId);
+    public ResponseEntity<List<HardwareShipmentResponseDTO>> getHardwareShipmentByHardwareMovementId(@PathVariable Long hardwareMovementId) {
+        List<HardwareShipmentResponseDTO> responseDTO = hardwareShipmentService.getHardwareShipmentByHardwareMovementId(hardwareMovementId);
                 return ResponseEntity.ok(responseDTO);
     }
 //-------------------------------------------------------------------------------------

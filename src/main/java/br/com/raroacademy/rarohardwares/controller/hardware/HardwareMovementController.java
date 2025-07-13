@@ -20,7 +20,7 @@ public class HardwareMovementController {
     // Esse méto.do deve criar um novo empréstimo, registrando especificamente quais equipamentos foram solicitados.
     @PostMapping
     public ResponseEntity<HardwareMovementResponseDTO> registerHardwareMovement(@RequestBody HardwareMovementRequestDTO hardwareMovementRequestDTO) {
-        HardwareMovementResponseDTO newHardwareMovement = hardwareMovementService.registerHardwareMoviment(hardwareMovementRequestDTO);
+        HardwareMovementResponseDTO newHardwareMovement = hardwareMovementService.makeHardwareMovement(hardwareMovementRequestDTO);
         return new ResponseEntity<>(newHardwareMovement, HttpStatus.CREATED);
     }
 
@@ -50,14 +50,4 @@ public class HardwareMovementController {
         HardwareMovementResponseDTO updatedHardwareMovement = hardwareMovementService.updateHardwareMovement(HardwareMovementId, updateRequest);
         return ResponseEntity.ok(updatedHardwareMovement);
     }
-
-    //MELHORAR NO SERVICE
-    // OBS.: Na prática o méto.do 'cancelLoan' não deve apagar do banco de dados o empréstimo; só mudar o status dos equipamentos atrelados a ele para refletir que estão livres.
-    // OBS2.: O cancelLoan só deve ser chamado depois que o equipamento efetivamente retornou pra BH.
-    @DeleteMapping("/{HardwareMovementId}")
-    public ResponseEntity<Void> cancelHardwareMovement(@PathVariable Long HardwareMovementId) {
-        hardwareMovementService.cancelHardwareMovement(HardwareMovementId);
-        return ResponseEntity.noContent().build();
-    }
-
 }
