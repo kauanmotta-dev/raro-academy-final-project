@@ -1,6 +1,5 @@
 package br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto;
 
-import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
@@ -12,7 +11,7 @@ public record HardwareShipmentRequestDTO(
         List<String> hardwareSerialNumber,
 
         @NotBlank(message = "The Employee CPF cannot be empty!")
-        String employeeCFP,
+        String employeeCPF,
 
         @NotNull(message = "The Hardware Movement cannot be empty!")
         Long hardwareMovement,
@@ -20,7 +19,6 @@ public record HardwareShipmentRequestDTO(
         @NotNull(message = "The shipping date is mandatory1")
         @PastOrPresent(message = "the shipping date cannot be in future!")
         LocalDate hardwareShipping,
-
 
         LocalDate hardwareReceivedDate,
         LocalDate hardwareReturnDate,

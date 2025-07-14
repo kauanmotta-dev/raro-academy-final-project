@@ -9,6 +9,5 @@ import java.util.List;
 @Repository
 public interface HardwareMovementRepository extends JpaRepository<HardwareMovement, Long> {
 
-    List<HardwareMovement> findByCPF (String cpf);
-    List<HardwareMovement> findBySerialNumber(List<String> HardwareSerialNumber);
+    List<HardwareMovement> findByEmployeeCpf(String cpf);
 }

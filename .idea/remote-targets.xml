@@ -2,7 +2,7 @@
 <project version="4">
   <component name="RemoteTargetsManager">
     <targets>
-      <target name="WSL" type="wsl" uuid="a73ed90b-145d-4496-90fb-10972551b57f">
+      <target name="WSL" type="wsl" uuid="e6b9b944-319e-4dcd-96b6-a4aa80362b42">
         <config>
           <option name="distributionMsId" value="Ubuntu" />
         </config>

@@ -25,13 +25,7 @@ public class HardwareShipment {
     @ManyToOne
     private Employee employee;
 
-    @ManyToMany
-    @JoinTable(
-            name = "hardware_shipment_hardwares",
-            joinColumns = @JoinColumn(name = "hardware_shipment_id"),
-            inverseJoinColumns = @JoinColumn(name = "hardware_id")
-    )
-
+    @ManyToOne
     private Hardware hardware;
 
     @ManyToOne

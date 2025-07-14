@@ -3,6 +3,7 @@ package br.com.raroacademy.rarohardwares.domain.employee.entity;
 import br.com.raroacademy.rarohardwares.domain.address.entity.Address;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -14,6 +15,7 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 @Table(name = "employees")
 public class Employee {
 
