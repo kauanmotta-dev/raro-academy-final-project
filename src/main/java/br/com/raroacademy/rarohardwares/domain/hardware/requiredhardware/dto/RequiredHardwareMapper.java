@@ -17,7 +17,7 @@ public class RequiredHardwareMapper {
 
     public static RequiredHardware requestDTOToRequiredHardware(RequiredHardwareRequestDTO dto) {
         RequiredHardware entity = new RequiredHardware();
-        Optional<Employee> employee = employeeRepository.findById(String.valueOf(dto.idEmployee())); // MUDAR QUANDO O ID DO EMPLOYEE FOR UM LONG
+        Optional<Employee> employee = employeeRepository.findById(dto.idEmployee());
         if (employee.isEmpty()) {
             throw new RuntimeException("The informed Employee ID does not exist");
         }
@@ -33,7 +33,7 @@ public class RequiredHardwareMapper {
 
     public static RequiredHardwareResponseDTO requiredHardwareToResponseDTO(RequiredHardware requiredHardware) {
         return new RequiredHardwareResponseDTO(requiredHardware.getIdRequiredHardware()
-                , requiredHardware.getIdEmployee().getCpf() // MUDAR QUANDO O ID DO EMPLOYEE FOR UM LONG
+                , requiredHardware.getIdEmployee().getId()
                 , requiredHardware.getIdHardwareTypes().getIdType()
                 , requiredHardware.getQuantityNeeded());
     }

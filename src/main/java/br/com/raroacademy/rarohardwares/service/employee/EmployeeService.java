@@ -37,7 +37,6 @@ public class EmployeeService {
         Employee employee = new Employee();
         employee.setCpf(dto.cpf());
         employee.setName(dto.name());
-        employee.setRequiredHardware(dto.requiredHardware());
         employee.setPhoneNumber(dto.phoneNumber());
         employee.setContractStart(dto.contractStart());
         address.setEmployee(employee);

@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -32,7 +33,7 @@ public class HardwareShipmentService {
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
 
-        Employee employee = employeeRepository.findByCPF(dto.employeeCFP());
+        Optional<Employee> employee = employeeRepository.findByCpf(dto.employeeCFP());
 
         HardwareMovement movement = hardwareMovementRepository.findById(dto.hardwareMovement()).get();
 

@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "required_hardware")
+@Table(name = "required_hardwares")
 public class RequiredHardware {
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)

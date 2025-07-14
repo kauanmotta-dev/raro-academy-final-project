@@ -40,7 +40,7 @@ public class HardwareMovementService {
 
     public HardwareMovementResponseDTO registerHardwareMoviment(HardwareMovementRequestDTO dto) {
 
-        Employee employee = employeeRepository.findById(dto.employeeCPF())
+        Employee employee = employeeRepository.findByCpf(dto.employeeCPF())
                 .orElseThrow(() -> new EmployeeNotFoundException("Employee not found!"));
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
@@ -168,7 +168,7 @@ public class HardwareMovementService {
         HardwareMovement hardwareMovement = hardwareMovementRepository.findById(HardwareMovementid)
                 .orElseThrow(() -> new HardwareMovementNotFoundException("HardwareMovement with ID " + HardwareMovementid + " not found!"));
 
-        Employee employee = employeeRepository.findById(updateRequest.employeeCPF())
+        Employee employee = employeeRepository.findByCpf(updateRequest.employeeCPF())
                 .orElseThrow(() -> new EmployeeNotFoundException("Employee with CPF " + updateRequest.employeeCPF() + " not found!"));
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(updateRequest.hardwareSerialNumber());

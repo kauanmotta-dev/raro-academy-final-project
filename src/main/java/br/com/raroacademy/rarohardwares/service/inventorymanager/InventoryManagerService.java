@@ -88,8 +88,8 @@ public class InventoryManagerService {
     }
 
     private List<RequiredHardware> getAllNewRequiredHardware(List<Employee> newEmployees) {
-        var allEmployeeIds = newEmployees.stream().map((Employee e) -> e.getCpf()); // Mudar depois para e.getIdEmployee
-        List<RequiredHardware> requiredHardwares = requiredHardwareRepository.findByIdEmployeeIn((List<Long>) allEmployeeIds); // No futuro, não vai precisar do typecasting do List<Long> aqui pois o allEmployeeIds já será uma List<Long>
+        var allEmployeeIds = newEmployees.stream().map((Employee e) -> e.getId());
+        List<RequiredHardware> requiredHardwares = requiredHardwareRepository.findByIdEmployeeIn(allEmployeeIds.toList());
 
         return requiredHardwares;
     }

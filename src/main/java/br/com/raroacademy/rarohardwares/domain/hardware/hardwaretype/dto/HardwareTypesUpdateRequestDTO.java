@@ -2,7 +2,6 @@ package br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.dto;
 
 
 import jakarta.validation.constraints.Min;
-import lombok.Data;
 
 public record HardwareTypesUpdateRequestDTO(
 
