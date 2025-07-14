@@ -1,6 +1,7 @@
 package br.com.raroacademy.rarohardwares.controller.inventorymanager;
 
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryManagerResponseDTO;
+import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.PredictShippingTimeDTO;
 import br.com.raroacademy.rarohardwares.service.inventorymanager.InventoryManagerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,6 +19,12 @@ public class InventoryManagerController {
     @GetMapping("/monthly-stock")
     public ResponseEntity<List<InventoryManagerResponseDTO>> checkMonthlyStock() {
         List<InventoryManagerResponseDTO> responseDTO = inventoryManagerService.checkMonthlyInventoryDemand();
+        return ResponseEntity.ok(responseDTO);
+    }
+
+    @GetMapping("/shipment/{Shipment_Id}")
+    public ResponseEntity<PredictShippingTimeDTO> predictShippingTime(@PathVariable Long Shipment_Id) {
+        PredictShippingTimeDTO responseDTO = inventoryManagerService.predictShippingTime(Shipment_Id);
         return ResponseEntity.ok(responseDTO);
     }
 }

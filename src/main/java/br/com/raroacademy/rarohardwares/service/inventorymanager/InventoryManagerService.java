@@ -10,6 +10,7 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.dto.Hardwar
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
 import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.RequiredHardware;
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryManagerResponseDTO;
+import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.PredictShippingTimeDTO;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
@@ -181,7 +182,7 @@ public class InventoryManagerService {
         }
     }
 
-    public Integer predictShippingTime(Long hardwareShipmentId) {
+    public PredictShippingTimeDTO predictShippingTime(Long hardwareShipmentId) {
         Optional<HardwareShipment> predictedShipping = hardwareShipmentRepository.findById(hardwareShipmentId);
         if (predictedShipping.isEmpty()) {
             throw new RuntimeException("The ID provided does not match any shipment.");
@@ -217,7 +218,8 @@ public class InventoryManagerService {
         if (isUndergoingSecurityCertification) {
             waitingTimeInDays += 30; // Assume-se que para uma máquina ser homologada deve levar mais 30 dias. Na verdade, talvez seja melhor criar um status pra isso com o enum de Hardware Status, já que na verdade se uma máquina "já está homologada" não tem por que demorar mais 30 dias (ou qualquer quantidade de dias na verdade) pra entregar.
         }
-        return waitingTimeInDays;
+        PredictShippingTimeDTO responseDTO = new PredictShippingTimeDTO(waitingTimeInDays);
+        return responseDTO;
     }
 
 }
