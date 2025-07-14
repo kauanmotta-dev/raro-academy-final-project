@@ -39,7 +39,7 @@ public class HardwareShipmentService {
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
 
-        Employee employee = employeeRepository.findByCPF(dto.employeeCPF());
+        Employee employee = employeeRepository.findByCPF(dto.employeeCPF()).get();
 
         HardwareMovement movement = hardwareMovementRepository.findById(dto.hardwareMovement()).get();
 

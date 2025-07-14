@@ -32,6 +32,22 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "JUnit.HardwareMovementServiceTest.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldFindByHardwareMovementIdSuccessfully.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldFindHardwareMovementsByEmployeeCPF.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldFindMovementsByEmployeeCPF.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldMakeHardwareMovementSuccessfully.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldReturnAllHardwareMovements.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldReturnEmptyListWhenNoMovementsExist.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldThrowEmployeeNotFoundExceptionWhenCPFNotFound.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldThrowEmployeeNotFoundExceptionWhenEmployeeCpfNotFound.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldThrowEmployeeNotFoundExceptionWhenFindHardwareMovementByEmployeeCPF.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldThrowExceptionWhenHardwareMovementIdNotFound.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldThrowHardwareMovementNotFoundExceptionWhenIdDoesNotExist.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldThrowHardwareNotFoundExceptionWhenHardwareSerialsNotFound.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldThrowHardwareValidationExceptionWhenHardwareNotFound.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldThrowHardwareValidationExceptionWhenHardwareUnavailable.executor": "Run",
+    "JUnit.HardwareMovementServiceTest.shouldUpdateHardwareMovementSuccessfully.executor": "Run",
     "JUnit.HardwareShipmentServiceTest.MarkAsHardwareShipmentReceivedShouldThrowHardwareMovementNotFoundException.executor": "Run",
     "JUnit.HardwareShipmentServiceTest.MarkAsHardwareShipmentReceivedShouldThrowInvalidDateException.executor": "Debug",
     "JUnit.HardwareShipmentServiceTest.MarkAsHardwareShipmentReturnedShouldThrowHardwareMovementNotFoundException.executor": "Run",
@@ -56,8 +72,8 @@
     "ignore.virus.scanning.warn.message": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.HardwareShipmentServiceTest">
-    <configuration name="HardwareShipmentServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="JUnit.HardwareMovementServiceTest">
+    <configuration name="HardwareMovementServiceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="RaroHardwares" />
       <extension name="coverage">
         <pattern>
@@ -66,13 +82,13 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="br.com.raroacademy.rarohardwares.hardware" />
-      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareShipmentServiceTest" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareMovementServiceTest" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="HardwareShipmentServiceTest.MarkAsHardwareShipmentReceivedShouldThrowInvalidDateException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="HardwareMovementServiceTest.shouldMakeHardwareMovementSuccessfully" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="RaroHardwares" />
       <extension name="coverage">
         <pattern>
@@ -81,14 +97,14 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="br.com.raroacademy.rarohardwares.hardware" />
-      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareShipmentServiceTest" />
-      <option name="METHOD_NAME" value="MarkAsHardwareShipmentReceivedShouldThrowInvalidDateException" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareMovementServiceTest" />
+      <option name="METHOD_NAME" value="shouldMakeHardwareMovementSuccessfully" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="HardwareShipmentServiceTest.MarkAsHardwareShipmentReturnedShouldThrowInvalidDateException" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="HardwareMovementServiceTest.shouldThrowEmployeeNotFoundExceptionWhenEmployeeCpfNotFound" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="RaroHardwares" />
       <extension name="coverage">
         <pattern>
@@ -97,14 +113,14 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="br.com.raroacademy.rarohardwares.hardware" />
-      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareShipmentServiceTest" />
-      <option name="METHOD_NAME" value="MarkAsHardwareShipmentReturnedShouldThrowInvalidDateException" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareMovementServiceTest" />
+      <option name="METHOD_NAME" value="shouldThrowEmployeeNotFoundExceptionWhenEmployeeCpfNotFound" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="HardwareShipmentServiceTest.shouldMarkAsHardwareShipmentReceived" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="HardwareMovementServiceTest.shouldThrowHardwareMovementNotFoundExceptionWhenIdDoesNotExist" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="RaroHardwares" />
       <extension name="coverage">
         <pattern>
@@ -113,14 +129,14 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="br.com.raroacademy.rarohardwares.hardware" />
-      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareShipmentServiceTest" />
-      <option name="METHOD_NAME" value="shouldMarkAsHardwareShipmentReceived" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareMovementServiceTest" />
+      <option name="METHOD_NAME" value="shouldThrowHardwareMovementNotFoundExceptionWhenIdDoesNotExist" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="HardwareShipmentServiceTest.shouldRegisterHardwareMovement" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="HardwareMovementServiceTest.shouldThrowHardwareNotFoundExceptionWhenHardwareSerialsNotFound" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="RaroHardwares" />
       <extension name="coverage">
         <pattern>
@@ -129,8 +145,8 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="br.com.raroacademy.rarohardwares.hardware" />
-      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareShipmentServiceTest" />
-      <option name="METHOD_NAME" value="shouldRegisterHardwareMovement" />
+      <option name="MAIN_CLASS_NAME" value="br.com.raroacademy.rarohardwares.hardware.HardwareMovementServiceTest" />
+      <option name="METHOD_NAME" value="shouldThrowHardwareNotFoundExceptionWhenHardwareSerialsNotFound" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -149,11 +165,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.HardwareShipmentServiceTest" />
-        <item itemvalue="JUnit.HardwareShipmentServiceTest.shouldRegisterHardwareMovement" />
-        <item itemvalue="JUnit.HardwareShipmentServiceTest.shouldMarkAsHardwareShipmentReceived" />
-        <item itemvalue="JUnit.HardwareShipmentServiceTest.MarkAsHardwareShipmentReceivedShouldThrowInvalidDateException" />
-        <item itemvalue="JUnit.HardwareShipmentServiceTest.MarkAsHardwareShipmentReturnedShouldThrowInvalidDateException" />
+        <item itemvalue="JUnit.HardwareMovementServiceTest" />
+        <item itemvalue="JUnit.HardwareMovementServiceTest.shouldMakeHardwareMovementSuccessfully" />
+        <item itemvalue="JUnit.HardwareMovementServiceTest.shouldThrowHardwareNotFoundExceptionWhenHardwareSerialsNotFound" />
+        <item itemvalue="JUnit.HardwareMovementServiceTest.shouldThrowEmployeeNotFoundExceptionWhenEmployeeCpfNotFound" />
+        <item itemvalue="JUnit.HardwareMovementServiceTest.shouldThrowHardwareMovementNotFoundExceptionWhenIdDoesNotExist" />
       </list>
     </recent_temporary>
   </component>
@@ -171,9 +187,9 @@
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/service/hardware/HardwareShipmentService.java</url>
-          <line>66</line>
-          <option name="timeStamp" value="2" />
+          <url>file://$PROJECT_DIR$/src/main/java/br/com/raroacademy/rarohardwares/service/hardware/HardwareMovementService.java</url>
+          <line>133</line>
+          <option name="timeStamp" value="7" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

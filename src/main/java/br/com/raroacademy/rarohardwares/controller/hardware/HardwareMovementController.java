@@ -2,6 +2,7 @@ package br.com.raroacademy.rarohardwares.controller.hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareMovementService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,15 +20,15 @@ public class HardwareMovementController {
 
     // Esse méto.do deve criar um novo empréstimo, registrando especificamente quais equipamentos foram solicitados.
     @PostMapping
-    public ResponseEntity<HardwareMovementResponseDTO> registerHardwareMovement(@RequestBody HardwareMovementRequestDTO hardwareMovementRequestDTO) {
+    public ResponseEntity<HardwareMovementResponseDTO> registerHardwareMovement(@RequestBody @Valid HardwareMovementRequestDTO hardwareMovementRequestDTO) {
         HardwareMovementResponseDTO newHardwareMovement = hardwareMovementService.makeHardwareMovement(hardwareMovementRequestDTO);
         return new ResponseEntity<>(newHardwareMovement, HttpStatus.CREATED);
     }
 
     // Deve encontrar um empréstimo por ID do empréstimo.
     @GetMapping("/{HardwareMovementId}")
-    public ResponseEntity<HardwareMovementResponseDTO> getHardwareMovementById(@PathVariable Long HardwareMovementId) {
-        HardwareMovementResponseDTO hardwareMovement = hardwareMovementService.findByHardwareMovementId(HardwareMovementId);
+    public ResponseEntity<HardwareMovementResponseDTO> getHardwareMovementById(@PathVariable Long hardwareMovementId) {
+        HardwareMovementResponseDTO hardwareMovement = hardwareMovementService.findByHardwareMovementId(hardwareMovementId);
         return ResponseEntity.ok(hardwareMovement);
     }
 
@@ -46,8 +47,8 @@ public class HardwareMovementController {
     }
 
     @PutMapping("/{HardwareMovementId}")
-    public ResponseEntity<HardwareMovementResponseDTO> updateHardwareMovement(@PathVariable Long HardwareMovementId, @RequestBody HardwareMovementRequestDTO updateRequest) {
-        HardwareMovementResponseDTO updatedHardwareMovement = hardwareMovementService.updateHardwareMovement(HardwareMovementId, updateRequest);
+    public ResponseEntity<HardwareMovementResponseDTO> updateHardwareMovement(@PathVariable Long hardwareMovementId, @RequestBody @Valid HardwareMovementRequestDTO updateRequest) {
+        HardwareMovementResponseDTO updatedHardwareMovement = hardwareMovementService.updateHardwareMovement(hardwareMovementId, updateRequest);
         return ResponseEntity.ok(updatedHardwareMovement);
     }
 }

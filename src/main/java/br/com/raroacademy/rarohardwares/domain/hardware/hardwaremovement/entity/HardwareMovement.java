@@ -24,7 +24,7 @@ public class HardwareMovement {
     private Long id;
     @ManyToOne
     private Employee employee;
-    @ManyToOne
+    @OneToMany
     private List<Hardware> hardware;
     @Enumerated(EnumType.STRING)
     private TypeMovement type;

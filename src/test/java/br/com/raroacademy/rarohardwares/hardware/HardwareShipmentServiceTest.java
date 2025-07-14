@@ -122,7 +122,7 @@ public class HardwareShipmentServiceTest {
                 hardwareMovement.getObservation()
         );
 
-        when(employeeRepository.findByCPF(employee.getCpf())).thenReturn(employee);
+        when(employeeRepository.findByCPF(employee.getCpf())).thenReturn(Optional.of(employee));
         when(hardwareRepository.findBySerialNumber(requestDTO.hardwareSerialNumber())).thenReturn(hardwares);
         when(hardwareMovementRepository.findById(hardwareMovement.getId())).thenReturn(Optional.of(hardwareMovement));
 

@@ -13,7 +13,7 @@ public record HardwareMovementRequestDTO(
          String employeeCPF,
         @NotEmpty(message = "The Hardware Serial Number cannot be empty!")
         List<String> hardwareSerialNumber,
-        @NotNull(message = "The Typo Movement is Mandatory")
+        @NotNull(message = "The Type Movement is Mandatory")
          TypeMovement type,
          String observation
 ) {}

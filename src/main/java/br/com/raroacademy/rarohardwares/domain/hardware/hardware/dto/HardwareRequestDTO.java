@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 
 public record HardwareRequestDTO(
-        @NotBlank(message = "O nome não pode estar em branco")
+        @NotBlank(message = "The name cannot be empty!")
         String serialNumber,
 
         @NotBlank

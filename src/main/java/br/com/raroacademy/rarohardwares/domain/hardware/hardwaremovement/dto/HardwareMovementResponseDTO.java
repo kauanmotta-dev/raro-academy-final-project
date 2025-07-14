@@ -11,6 +11,6 @@ public record HardwareMovementResponseDTO(
         String employeeName,
         List<String> hardwareSerialNumber,
         TypeMovement type,
-        LocalDateTime dateTimeResquest,
+        LocalDateTime dateTimeRequest,
         String observation
 ) {}
