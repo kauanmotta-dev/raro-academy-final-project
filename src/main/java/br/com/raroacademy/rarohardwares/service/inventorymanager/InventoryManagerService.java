@@ -1,56 +1,181 @@
 package br.com.raroacademy.rarohardwares.service.inventorymanager;
 
-import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeResponseDTO;
+import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.dto.HardwareAvailabilityResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
+import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.RequiredHardware;
+import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryManagerResponseDTO;
+import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
+import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
+import br.com.raroacademy.rarohardwares.repository.hardware.RequiredHardwareRepository;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareShipmentService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
+import java.util.Optional;
 
-@Autowired
-EmployeeService employeeService;
-
-@Autowired
-HardwareService hardwareService;
-
-@Autowired
-HardwareTypesService hardwareTypesService;
-
-@Autowired
-HardwareShipmentService hardwareShipmentService;
-
-@Autowired
-RequiredHardwareService requiredHardwareService;
-
-@Autowired
-EmailService emailService;
 
 public class InventoryManagerService {
+//    @Autowired
+//    EmployeeService employeeService;
 
-    // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU esgote o estoque mínimo de um tipo de equipamento
-    public List<RequiredHardwareResponseDTO> checkMonthlyInventoryDemand() {
+    @Autowired
+    HardwareService hardwareService;
 
-        //Usa méto.do do Service de Gustavo
-        List<EmployeeResponseDTO> newEmployees = employeeService.getEmployeesByContractStartThisMonth(Date currentDate);
-        List<RequiredHardwareResponseDTO> presentMonthRequiredHardwareTypes = requiredHardwareService.listAllMonthlyRequiredHardwareTypes(newEmployees);
-        // Descobrir como eu vou transformar uma lista de requiredHardwareService em algo quantificável. O system.out.println deve envolver um @Override no print talvez...?
-        // Aqui provavelmente vai ter que usar um lambda -- pesquisar como faz depois:
-        System.out.println("This month's new employees require the following equipment: " + hardwareTypesService.findListHardwareTypeById(monthlyRequiredHardwareTypes));
+    @Autowired
+    HardwareTypesService hardwareTypesService;
 
-        // Ver como fazer pra checar se, em cada hardwareType necessária no mês, existem itens disponíveis no estoque. Ativar gatilho de e-mail caso: A) não haja disponibilidade em estoque, *OU* B) caso seja necessário comprar para não ficar sem o estoque mínimo (pega o valor de Minimum_Stock para o ID_Type específico na tabela)
-        if (monthlyRequiredHardwareTypes >= hardwareTypesService.findAvailableHardwareTypeAmount() || requiredHardware) {
-            // Condição de disparo de alerta atingido! Imagino que o méto.do pra mandar e-mail deve receber como argumento um objeto do tipo HardwareTypes pra incluir em algum campo do e-mail que o equipamento X está em falta.
-            // usar o méto.do que Stefany está preparando:
-            emailService.notifyNeedForReplenishment(HardwareTypes scarceSupplyHardwareType);
-        }
+    @Autowired
+    HardwareTypesRepository hardwareTypesRepository;
 
-        return presentMonthRequiredHardwareTypes;
+    @Autowired
+    HardwareShipmentService hardwareShipmentService;
+
+    @Autowired
+    RequiredHardwareRepository requiredHardwareRepository;
+
+    @Autowired
+    HardwareRepository hardwareRepository;
+
+//    @Autowired
+//    RequiredHardwareService requiredHardwareService;
+//
+//    @Autowired
+//    EmailService emailService;
+
+    @Data
+    @AllArgsConstructor
+    private class InventoryIdTypeAndQuantity {
+        public long idType; // id 1, ou seja, mouse
+        public int quantity; // eu preciso de 7
     }
 
-    public Integer predictShippingTime (Long id_Loan) {
+    // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU esgote o estoque mínimo de um tipo de equipamento
+    public List<InventoryManagerResponseDTO> checkMonthlyInventoryDemand() {
+
+        List<Employee> newEmployees = getNewEmployees();
+        List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware(newEmployees);
+        List<InventoryIdTypeAndQuantity> inventoryIdTypeAndQuantityList = addEachTypeIdQuantity(requiredHardwares);
+        List<InventoryManagerResponseDTO> responseDto = verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
+        return responseDto;
+
+
+//        // VER DISPONIBILIDADE NO ESTOQUE
+//        // VERIFICAR MINIMUM STOCK
+//        if (monthlyRequiredHardwareTypes >= hardwareTypesService.findAvailableHardwareTypeAmount() || requiredHardware) {
+//            // Condição de disparo de alerta atingido! Imagino que o méto.do pra mandar e-mail deve receber como argumento um objeto do tipo HardwareTypes pra incluir em algum campo do e-mail que o equipamento X está em falta.
+//            // usar o méto.do que Stefany está preparando:
+//            emailService.notifyNeedForReplenishment(scarceSupplyHardwareType);
+//        }
+//
+//        return presentMonthRequiredHardwareTypes;
+    }
+
+    //Usa méto.do do Service de Gustavo
+    private List<Employee> getNewEmployees() {
+        // var currentDate = new Date();
+        // List<Employee> newEmployees = employeeService.getEmployeesByContractStartThisMonth(currentDate);
+        Employee mockedEmployee = new Employee();
+        List<Employee> newEmployees = List.of(mockedEmployee);
+        return newEmployees.stream().toList();
+    }
+
+    private List<RequiredHardware> getAllNewRequiredHardware(List<Employee> newEmployees) {
+        var allEmployeeIds = newEmployees.stream().map((Employee e) -> e.getCpf()); // Mudar depois para e.getIdEmployee
+        List<RequiredHardware> requiredHardwares = requiredHardwareRepository.findByIdEmployeeIn((List<Long>) allEmployeeIds); // No futuro, não vai precisar do typecasting do List<Long> aqui pois o allEmployeeIds já será uma List<Long>
+
+        return requiredHardwares;
+    }
+
+    private List<InventoryIdTypeAndQuantity> addEachTypeIdQuantity(List<RequiredHardware> requiredHardwares) {
+        List<InventoryIdTypeAndQuantity> inventoryIdTypeAndQuantityList = List.of(); // Lista vazia
+
+        for (RequiredHardware requiredHardware : requiredHardwares) {
+            InventoryIdTypeAndQuantity currentRequiredHardwareTypeQuantity = new InventoryIdTypeAndQuantity(requiredHardware.getIdHardwareTypes().getIdType(), requiredHardware.getQuantityNeeded());
+            Optional<InventoryIdTypeAndQuantity> optionalInventoryIdTypeAndQuantity = inventoryIdTypeAndQuantityList
+                    .stream()
+                    .filter((InventoryIdTypeAndQuantity i) -> i.getIdType() == currentRequiredHardwareTypeQuantity.getIdType())
+                    .findFirst();
+
+            if (optionalInventoryIdTypeAndQuantity.isPresent()) {
+                InventoryIdTypeAndQuantity inventoryIdTypeAndQuantity = optionalInventoryIdTypeAndQuantity.get();
+                int oldQuantity = inventoryIdTypeAndQuantity.getQuantity();
+                int currentQuantity = currentRequiredHardwareTypeQuantity.getQuantity();
+                inventoryIdTypeAndQuantity.setQuantity(oldQuantity + currentQuantity);
+            } else {
+                inventoryIdTypeAndQuantityList.add(currentRequiredHardwareTypeQuantity);
+            }
+        }
+
+        return inventoryIdTypeAndQuantityList;
+
+    }
+
+    private List<InventoryManagerResponseDTO> verifyIfTypeIdStockMeetsDemand(List<InventoryIdTypeAndQuantity> inventoryIdTypeAndQuantityList) {
+        List<InventoryManagerResponseDTO> responseDTOList = List.of();
+
+        for (InventoryIdTypeAndQuantity inventoryIdTypeAndQuantity : inventoryIdTypeAndQuantityList) {
+            Long type_id = (long) inventoryIdTypeAndQuantity.getIdType();
+
+            HardwareAvailabilityResponseDTO dto = findAvailableHardwareTypeAmount(type_id);
+            int availableAmount = dto.availableAmount();
+
+            boolean isStockEnough = availableAmount >= inventoryIdTypeAndQuantity.getQuantity();
+            if (isStockEnough) {
+                // Deu tudo certo
+                boolean isMinimumStockEnforced = isMinimumStockEnforcedForTypeId(dto, inventoryIdTypeAndQuantity.getQuantity());
+                if (!isMinimumStockEnforced) {
+                    Integer currentStock = dto.availableAmount() - inventoryIdTypeAndQuantity.getQuantity();
+                    Integer amountToBuy = dto.hardwareTypes().getMinimumStock() - currentStock;
+                    InventoryManagerResponseDTO hardwareTypeDTO = new InventoryManagerResponseDTO(type_id, dto.hardwareTypes().getName(), dto.availableAmount(), amountToBuy);
+                    responseDTOList.add(hardwareTypeDTO);
+                }
+
+            } else {
+                Integer currentStock = dto.availableAmount() - inventoryIdTypeAndQuantity.getQuantity();
+                Integer amountToBuy = dto.hardwareTypes().getMinimumStock() - currentStock;
+                InventoryManagerResponseDTO hardwareTypeDTO = new InventoryManagerResponseDTO(type_id, dto.hardwareTypes().getName(), dto.availableAmount(), amountToBuy);
+                responseDTOList.add(hardwareTypeDTO);
+
+            }
+        }
+        boolean isThereAnyHardwareToBuy = responseDTOList.size() > 0;
+        if (isThereAnyHardwareToBuy) {
+            // Condição de disparo de alerta atingido! Imagino que o méto.do pra mandar e-mail deve receber como argumento um objeto do tipo HardwareTypes pra incluir em algum campo do e-mail que o equipamento X está em falta.
+            // usar o méto.do que Stefany está preparando:
+            // emailService.notifyNeedForReplenishment(scarceSupplyHardwareType);
+        }
+        return responseDTOList;
+    }
+
+    private HardwareAvailabilityResponseDTO findAvailableHardwareTypeAmount(Long hardwareTypeId) {
+        Optional<HardwareTypes> entity = hardwareTypesRepository.findById(hardwareTypeId);
+        hardwareTypesService.checkForHardwareTypeExistence(entity);
+
+        List<Hardware> availableHardware = hardwareRepository.findById_type_IdAndStatus(hardwareTypeId, HardwareStatus.AVAILABLE);
+        List<String> availableHardwaresById = availableHardware.stream().map((hardware) -> hardware.getSerialNumber()).toList(); // OBS.: SERIAL NUMBER NÃO É UMA CHAVE PRIMÁRIA! Tem que mudar a tabela no arquivo Hardware.java pra ficar em linha com o MER. (O número de série identifica um equipamento dentro de uma fabricante, mas como vários equipamentos diferentes são armazenados na tabela Hardware, nada impede que duas fabricantes criem equipamentos com o mesmo número de série)
+        HardwareAvailabilityResponseDTO response = new HardwareAvailabilityResponseDTO(availableHardware.size(), entity.get(), availableHardwaresById);
+        return response;
+    }
+
+    private boolean isMinimumStockEnforcedForTypeId(HardwareAvailabilityResponseDTO dto, Integer quantityNeeded) {
+        Integer minimumStock = dto.hardwareTypes().getMinimumStock();
+        boolean isMinimumStockEnough = dto.availableAmount() - quantityNeeded >= minimumStock;
+        if (!isMinimumStockEnough) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public Integer predictShippingTime(Long id_Loan) {
         HardwareMovement predictedShipping = hardwareShipmentService.getHardwareMovementById(id_Loan);
         String region = predictedShipping.getRegion();
 

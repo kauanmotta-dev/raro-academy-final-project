@@ -14,7 +14,7 @@ public class HardwareTypes {
 
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Long id_type;
+        private Long idType;
         private String name;
-        private Integer minimum_stock;
+        private Integer minimumStock;
     }

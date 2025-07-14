@@ -26,6 +26,6 @@ public class Hardware {
 
     @ManyToOne
     @JoinColumn(name = "id_type")
-    private HardwareTypes id_type;
+    private HardwareTypes idType;
 }
 

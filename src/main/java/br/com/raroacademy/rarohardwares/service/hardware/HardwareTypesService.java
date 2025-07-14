@@ -26,17 +26,6 @@ public class HardwareTypesService {
         return response;
     }
 
-    // Mover isso para InventoryManagerService
-    public HardwareAvailabilityResponseDTO findAvailableHardwareTypeAmount (Long hardwareTypeId) {
-        Optional<HardwareTypes> entity = hardwareTypesRepository.findById(hardwareTypeId);
-        checkForHardwareTypeExistence(entity);
-
-        List<Hardware> availableHardware = hardwareRepository.findById_type_IdAndStatus(hardwareTypeId, HardwareStatus.AVAILABLE);
-        List<String> availableHardwaresById = availableHardware.stream().map((hardware)->hardware.getSerialNumber()).toList(); // OBS.: SERIAL NUMBER NÃO É UMA CHAVE PRIMÁRIA! Tem que mudar a tabela no arquivo Hardware.java pra ficar em linha com o MER. (O número de série identifica um equipamento dentro de uma fabricante, mas como vários equipamentos diferentes são armazenados na tabela Hardware, nada impede que duas fabricantes criem equipamentos com o mesmo número de série)
-        HardwareAvailabilityResponseDTO response = new HardwareAvailabilityResponseDTO(availableHardware.size(), entity.get(), availableHardwaresById);
-        return response;
-    }
-
     public HardwareTypesResponseDTO findHardwareTypeById (Long typeId) {
         Optional<HardwareTypes> entity = hardwareTypesRepository.findById(typeId);
         checkForHardwareTypeExistence(entity);
@@ -64,23 +53,23 @@ public class HardwareTypesService {
         Optional<HardwareTypes> entity = hardwareTypesRepository.findById(id);
         checkForHardwareTypeExistence(entity);
         HardwareTypes validEntity = HardwareTypesMapper.requestDTOToHardwareTypes(dto);
-        validEntity.setId_type(id);
+        validEntity.setIdType(id);
         HardwareTypes updated = hardwareTypesRepository.save(validEntity);
         HardwareTypesResponseDTO response = HardwareTypesMapper.hardwareTypesToResponseDTO(updated);
         return response;
     }
 
-    private void checkForHardwareTypeExistence (Optional<HardwareTypes> entity) {
+    public void checkForHardwareTypeExistence (Optional<HardwareTypes> entity) {
         if (entity.isEmpty()) {
             throw new RuntimeException("The informed Hardware Type ID does not exist");
         }
     }
 
-    private HardwareTypesResponseDTO () {
-
-    }
-
-    public String findListHardwareTypeById(List<RequiredHardwareTypes> monthlyRequiredHardwareTypes) {
-        //Fazer depois
-    }
+//    private HardwareTypesResponseDTO () {
+//
+//    }
+//
+//    public String findListHardwareTypeById(List<RequiredHardwareTypes> monthlyRequiredHardwareTypes) {
+//        //Fazer depois
+//    }
 }
