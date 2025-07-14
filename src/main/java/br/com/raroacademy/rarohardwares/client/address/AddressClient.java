@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 @FeignClient(name = "cepClient", url = "https://viacep.com.br")
-public interface CEPClient {
-    @GetMapping("/ws/{cep}/json/")
-    AddressResponseDTO getCep(@PathVariable String cep);
+public interface AddressClient {
+    @GetMapping("/ws/{zipCode}/json/")
+    AddressResponseDTO getCep(@PathVariable String zipCode);
 }

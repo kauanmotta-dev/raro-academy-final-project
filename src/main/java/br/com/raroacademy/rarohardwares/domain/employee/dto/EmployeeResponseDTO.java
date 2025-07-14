@@ -6,12 +6,11 @@ import java.time.LocalDate;
 import java.util.List;
 
 public record EmployeeResponseDTO (
+        Long id,
         String cpf,
         String name,
         LocalDate contractStart,
         LocalDate contractTermination,
-        List<AddressResponseDTO> adresses,
-        boolean active
-
+        List<AddressResponseDTO> adresses
 ) {
 }
