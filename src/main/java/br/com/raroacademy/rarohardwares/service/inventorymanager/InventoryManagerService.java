@@ -4,11 +4,14 @@ import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.dto.HardwareAvailabilityResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
 import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.RequiredHardware;
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryManagerResponseDTO;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
+import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.RequiredHardwareRepository;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareService;
@@ -43,6 +46,9 @@ public class InventoryManagerService {
 
     @Autowired
     HardwareRepository hardwareRepository;
+
+    @Autowired
+    HardwareShipmentRepository hardwareShipmentRepository;
 
 //    @Autowired
 //    RequiredHardwareService requiredHardwareService;
@@ -175,9 +181,17 @@ public class InventoryManagerService {
         }
     }
 
-    public Integer predictShippingTime(Long id_Loan) {
-        HardwareMovement predictedShipping = hardwareShipmentService.getHardwareMovementById(id_Loan);
-        String region = predictedShipping.getRegion();
+    public Integer predictShippingTime(Long hardwareShipmentId) {
+        Optional<HardwareShipment> predictedShipping = hardwareShipmentRepository.findById(hardwareShipmentId);
+        if (predictedShipping.isEmpty()) {
+            throw new RuntimeException("The ID provided does not match any shipment.");
+        }
+        String region = predictedShipping
+                .get()
+                .getEmployee()
+                .getAddresses()
+                .get(0)
+                .getRegion();
 
         Integer waitingTimeInDays;
         switch (region) {
@@ -197,10 +211,10 @@ public class InventoryManagerService {
                 waitingTimeInDays = 14;
                 break;
             default:
-                System.out.println("Unspecified Region given.");
-                break;
+                throw new RuntimeException("Unspecified Region given.");
         }
-        if (hardwareService.isSecurityCertified(hardwareShipmentService.getHardwareIdByLoan_Id())) {
+        Boolean isUndergoingSecurityCertification = predictedShipping.get().getHardware().getStatus() == HardwareStatus.UNDERGOING_SECURITY_CERTIFICATION;
+        if (isUndergoingSecurityCertification) {
             waitingTimeInDays += 30; // Assume-se que para uma máquina ser homologada deve levar mais 30 dias. Na verdade, talvez seja melhor criar um status pra isso com o enum de Hardware Status, já que na verdade se uma máquina "já está homologada" não tem por que demorar mais 30 dias (ou qualquer quantidade de dias na verdade) pra entregar.
         }
         return waitingTimeInDays;
