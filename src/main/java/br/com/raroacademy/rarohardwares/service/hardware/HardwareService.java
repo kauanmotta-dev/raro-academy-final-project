@@ -20,7 +20,9 @@ public class HardwareService {
 //    .
 //    .
 //   CALCULAR TEMPO DE USO
+//    encontrar por status
 //    .
+
 //    .
 
     private final HardwareRepository hardwareRepository;
@@ -84,7 +86,7 @@ public class HardwareService {
         if (!notFoundSerials.isEmpty()) {
             StringBuilder errorMessage = new StringBuilder("Hardwares not found:\n");
             notFoundSerials.forEach(serial -> errorMessage.append("- " + serial + "\n"));
-            throw new RuntimeException(errorMessage.toString());
+            throw new HardwareNotFoundException(errorMessage.toString());
         }
 
         hardwareRepository.deleteAll(hardwares);

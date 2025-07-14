@@ -1,8 +1,6 @@
 package br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -25,6 +23,7 @@ public class Hardware {
     private LocalDate dateAcquisition;
     private String specifications;
     private Integer usageTime;
+    @Enumerated(EnumType.STRING)
     private HardwareStatus status;
 }
 
