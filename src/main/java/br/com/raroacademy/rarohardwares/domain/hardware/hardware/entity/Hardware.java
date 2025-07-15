@@ -1,0 +1,28 @@
+package br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDate;
+
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Table(name = "hardware")
+public class Hardware {
+
+    @Id
+    private String serialNumber;
+    private String model;
+    private String brand;
+    private LocalDate dateAcquisition;
+    private String specifications;
+    private Integer usageTime;
+    @Enumerated(EnumType.STRING)
+    private HardwareStatus status;
+}
+
