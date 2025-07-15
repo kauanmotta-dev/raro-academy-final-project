@@ -12,30 +12,39 @@ import java.time.LocalDate;
 public record EmployeeRequestDTO(
 
         @NotBlank
-        @CPF(message = "Invalid CPF")
-        @Pattern(regexp = "\\d{11}", message = "CPF must contain only numbers")
-        @Schema(description = "Employee CPF", example = "12345678910")
+        @CPF(message = "Invalid CPF format")
+        @Pattern(regexp = "\\d{11}", message = "CPF must contain exactly 11 numeric digits")
+        @Schema(description = "Brazilian individual taxpayer registry number (CPF)", example = "12345678910")
         String cpf,
+
         @NotBlank
-        @Schema(description = "Employee name", example = "José dos Santos")
+        @Schema(description = "Full name of the employee", example = "José dos Santos")
         String name,
-        @NotNull(message = "Contract start date must not be null")
+
+        @NotNull(message = "Contract start date is required")
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
-        @Schema(description = "Employee date start contract", example = "10/07/2024")
+        @Schema(description = "Start date of the employee's contract in dd/MM/yyyy format", example = "10/07/2024")
         LocalDate contractStart,
+
         @NotBlank
-        @Schema(description = "Employee zipcode address", example = "81000000")
+        @Schema(description = "ZIP code of the employee's residence", example = "81000000")
         String zipCode,
-        @Schema(description = "Residence number", example = "10")
+
+        @Schema(description = "Residence or building number", example = "10")
         String unit,
-        @Schema(description = "Complement of employee address", example = "House 2")
+
+        @Schema(description = "Additional address information", example = "House 2")
         String complement,
-        @Pattern(regexp = "\\(\\d{2}\\) \\d{5}-\\d{4}|\\(\\d{2}\\) \\d{4}-\\d{4}",
-                message = "Invalid phone format. Use (99) 99999-9999 or (99) 9999-9999")
-        @Schema(description = "Employee number phone", example = "(99) 99999-9999")
+
+        @Pattern(
+                regexp = "\\(\\d{2}\\) \\d{5}-\\d{4}|\\(\\d{2}\\) \\d{4}-\\d{4}",
+                message = "Invalid phone number format. Use (99) 99999-9999 or (99) 9999-9999"
+        )
+        @Schema(description = "Employee's contact phone number", example = "(11) 98765-4321")
         String phoneNumber,
+
         @NotBlank
-        @Schema(description = "Employee required work hardware", example = "Computer, Monitor, Smartphone IOS")
+        @Schema(description = "List of hardware required for the employee to perform their work", example = "Laptop, Monitor, iPhone")
         String requiredHardware
 ) {
 }

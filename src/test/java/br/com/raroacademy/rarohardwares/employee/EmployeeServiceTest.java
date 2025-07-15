@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares;
+package br.com.raroacademy.rarohardwares.employee;
 
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.address.entity.Address;

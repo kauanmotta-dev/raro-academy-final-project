@@ -1,19 +1,15 @@
-package br.com.raroacademy.rarohardwares;
+package br.com.raroacademy.rarohardwares.address;
 
 import br.com.raroacademy.rarohardwares.client.address.AddressClient;
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
 import br.com.raroacademy.rarohardwares.exceptions.address.InvalidZipCodeException;
 import br.com.raroacademy.rarohardwares.service.address.AddressService;
-import feign.FeignException;
-import feign.Request;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;

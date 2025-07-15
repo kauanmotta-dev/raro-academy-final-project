@@ -120,15 +120,15 @@ public class EmployeeService {
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
 
-        if (dto.contractTermination() == null) {
+        LocalDate terminationDate = dto.contractTermination();
+
+        if (terminationDate == null) {
             throw new InvalidContractTerminationDateException("Contract termination date must be provided.");
+        } else if (terminationDate.isBefore(employee.getContractStart())) {
+            throw new InvalidContractTerminationDateException("Contract termination date must be after the contract start date.");
         }
 
-        else if (dto.contractTermination().isBefore(employee.getContractStart())) {
-            throw new InvalidContractTerminationDateException("Contract end date must be after the start date.");
-        }
-
-        employee.setContractTermination(dto.contractTermination());
+        employee.setContractTermination(terminationDate);
         return employeeMapper.toResponseDTO(employeeRepository.save(employee));
     }
 

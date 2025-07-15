@@ -114,7 +114,7 @@ public class EmployeeController {
             @ApiResponse(responseCode = "400", description = "Invalid termination date", content = @Content),
             @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content)
     })
-    @DeleteMapping("/{id}/inactive")
+    @PatchMapping("/{id}/inactive")
     public ResponseEntity<EmployeeResponseDTO> inactiveEmployee(
             @PathVariable Long id,
             @RequestBody @Valid EmployeContractDTO dto) {
