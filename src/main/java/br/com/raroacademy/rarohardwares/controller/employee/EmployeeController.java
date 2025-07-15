@@ -87,15 +87,16 @@ public class EmployeeController {
     }
 
     @Operation(
-            summary = "Update employee data",
-            description = "Updates the name, phone, or address of an employee"
+            summary = "Replace employee data",
+            description = "Replaces name, phone, required hardware and address of an employee"
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Employee successfully updated",
                     content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class))),
-            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content)
+            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content),
+            @ApiResponse(responseCode = "400", description = "Validation error", content = @Content)
     })
-    @PatchMapping("/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<EmployeeResponseDTO> updateEmployee(
             @PathVariable Long id,
             @RequestBody @Valid EmployeeUpdateRequestDTO dto) {
