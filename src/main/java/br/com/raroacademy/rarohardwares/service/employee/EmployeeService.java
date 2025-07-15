@@ -139,12 +139,4 @@ public class EmployeeService {
         employeeRepository.delete(employee);
         return "Employee has been deleted";
     }
-
-
-    @Scheduled(cron = "0 0 0 * * MON")
-    @Transactional
-    public void deleteInactiveEmployeesOlderThanTwoYears() {
-        LocalDate twoYearsAgo = LocalDate.now().minusYears(2);
-        employeeRepository.deleteAllInactiveBefore(twoYearsAgo);
-    }
 }

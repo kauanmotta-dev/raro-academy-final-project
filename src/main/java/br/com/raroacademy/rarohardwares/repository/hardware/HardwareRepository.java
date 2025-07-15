@@ -10,6 +10,6 @@ import java.util.List;
 @Repository
 public interface HardwareRepository extends JpaRepository<Hardware, String> {
 
-    List<Hardware> findBySerialNumber(List<String> serial);
+    List<Hardware> findBySerialNumberIn(List<String> serial_number);
     List<Hardware> findByStatus(HardwareStatus status);
 }

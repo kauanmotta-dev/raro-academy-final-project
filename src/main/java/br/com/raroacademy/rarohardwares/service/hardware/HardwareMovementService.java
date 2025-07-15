@@ -7,7 +7,7 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.Har
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.mapper.HardwareMovementMapper;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.EmployeeNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
 import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareMovementNotFoundException;
 import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareNotFoundException;
 import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareValidationException;
@@ -52,10 +52,10 @@ public class HardwareMovementService {
         Employee employee = employeeRepository.findByCpf(dto.employeeCPF())
                 .orElseThrow(() -> {
                     log.error("Employee with CPF {} not found", dto.employeeCPF());
-                    return new EmployeeNotFoundException("Employee not found!");
+                    return new br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException("Employee not found!");
                 });
 
-        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumberIn(dto.hardwareSerialNumber());
 
         StringBuilder hardwareNotFound = new StringBuilder();
         StringBuilder hardwareUnavailable = new StringBuilder();
@@ -125,7 +125,7 @@ public class HardwareMovementService {
 
         if (hardwareMovementList.isEmpty()) {
             log.warn("No hardware movements found for CPF: {}", employeeCPF);
-            throw new EmployeeNotFoundException("This CPF has no HardwareMovement!");
+            throw new br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException("This CPF has no HardwareMovement!");
         }
 
         return hardwareMovementList.stream()
@@ -162,7 +162,7 @@ public class HardwareMovementService {
                     return new EmployeeNotFoundException("Employee with CPF " + updateRequest.employeeCPF() + " not found!");
                 });
 
-        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(updateRequest.hardwareSerialNumber());
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumberIn(updateRequest.hardwareSerialNumber());
         Set<String> foundSerials = hardwares.stream().map(Hardware::getSerialNumber).collect(Collectors.toSet());
 
         StringBuilder notFoundSerials = new StringBuilder();
