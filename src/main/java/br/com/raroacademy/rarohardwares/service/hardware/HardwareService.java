@@ -4,6 +4,7 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareReq
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.mapper.HardwareMapper;
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareNotFoundException;
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
@@ -22,21 +23,13 @@ public class HardwareService {
 //   CALCULAR TEMPO DE USO
 //    encontrar por status
 //    .
-
 //    .
 
     private final HardwareRepository hardwareRepository;
+    private final HardwareMapper mapper;
 
     private HardwareResponseDTO responseDTO (Hardware hardware){
-        return new HardwareResponseDTO(
-               hardware.getSerialNumber(),
-               hardware.getModel(),
-               hardware.getBrand(),
-               hardware.getDateAcquisition(),
-               hardware.getSpecifications(),
-               hardware.getUsageTime(),
-               hardware.getStatus()
-        );
+        return mapper.toResponse(hardware);
     }
 
     public HardwareResponseDTO registerHardware (HardwareRequestDTO dto){
@@ -48,6 +41,10 @@ public class HardwareService {
         hardware.setDateAcquisition(dto.dateAcquisition());
         hardware.setSpecifications(dto.specifications());
         hardware.setStatus(dto.status());
+
+        if (hardwareRepository.existsById(dto.serialNumber())) {
+            throw new HardwareValidationException("Hardware with serial number " + dto.serialNumber() + " already exists.");
+        }
 
         hardwareRepository.save(hardware);
 
@@ -62,6 +59,10 @@ public class HardwareService {
             throw new HardwareNotFoundException("Hardware not Found!");
         }
 
+        if (status == null) {
+            throw new HardwareValidationException("Hardware status must be provided.");
+        }
+
         hardwares.forEach(hardware -> {
             hardware.setStatus(status);
         });
@@ -73,7 +74,12 @@ public class HardwareService {
 
     public void deleteHardware (List<String> hardwareSerialNumber){
 
+        if (hardwareSerialNumber == null || hardwareSerialNumber.isEmpty()) {
+            throw new HardwareValidationException("No serials provided for deletion.");
+        }
+
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
+
 
         List<String> foundSerials = hardwares.stream()
                 .map(Hardware::getSerialNumber)
@@ -99,6 +105,11 @@ public class HardwareService {
     }
 
     public List<HardwareResponseDTO> findBySerialNumber (List<String> hardwareSerialNumber){
+
+        if (hardwareSerialNumber == null || hardwareSerialNumber.isEmpty()) {
+            throw new HardwareValidationException("Serial list cannot be empty.");
+        }
+
         List<Hardware> hardwares = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
 
         List<String> foundSerials = hardwares.stream()
@@ -115,7 +126,6 @@ public class HardwareService {
             throw new HardwareValidationException(errorMessage.toString());
 
         }
-
         return hardwares.stream().map(this::responseDTO).toList();
     }
 }

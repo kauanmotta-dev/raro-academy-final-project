@@ -33,25 +33,20 @@ public class HardwareShipmentService {
     private final HardwareShipmentMapper mapper;
 
 
-    protected List<HardwareShipmentResponseDTO> registerHardwareMovement (HardwareShipmentRequestDTO dto){
-        log.info("Registering hardware shipment for employee CPF: {}", dto.employeeCPF());
+    protected List<HardwareShipmentResponseDTO> registerHardwareMovement (HardwareMovement hardwareMovement){
+        log.info("Registering hardware shipment for employee CPF: {}", hardwareMovement.getEmployee().getCpf());
 
-
-        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
-
-        Employee employee = employeeRepository.findByCPF(dto.employeeCPF()).get();
-
-        HardwareMovement movement = hardwareMovementRepository.findById(dto.hardwareMovement()).get();
+        List<Hardware> hardwares = hardwareMovement.getHardware();
 
         List<HardwareShipmentResponseDTO> responseDTO = new ArrayList<>();
 
         for (Hardware hardware : hardwares) {
             HardwareShipment shipment = new HardwareShipment();
-            shipment.setEmployee(employee);
+            shipment.setEmployee(hardwareMovement.getEmployee());
             shipment.setHardware(hardware);
-            shipment.setHardwareMovement(movement);
-            shipment.setObservation(dto.observation());
-            shipment.setHardwareShipping(dto.hardwareShipping());
+            shipment.setHardwareMovement(hardwareMovement);
+            shipment.setObservation(hardwareMovement.getObservation());
+            shipment.setHardwareShipping(LocalDate.now());
 
             hardwareShipmentRepository.save(shipment);
             log.info("Saved shipment with ID: {} for hardware serial: {}", shipment.getId(), hardware.getSerialNumber());
@@ -59,7 +54,7 @@ public class HardwareShipmentService {
             responseDTO.add(mapper.toResponseDTO(shipment));
         }
 
-        log.info("Completed hardware shipment registration for employee CPF: {}", dto.employeeCPF());
+        log.info("Completed hardware shipment registration for employee CPF: {}", hardwareMovement.getEmployee().getCpf());
         return responseDTO;
     }
 

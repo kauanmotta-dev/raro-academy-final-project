@@ -110,25 +110,25 @@ public class HardwareShipmentServiceTest {
     @Test
     void shouldRegisterHardwareMovement() throws Exception {
 
-        List<Hardware> hardwares = List.of(hardware1, hardware2);
+        hardwareMovement.setEmployee(employee);
+        hardwareMovement.setHardware(List.of(hardware1, hardware2));
+        hardwareMovement.setObservation("Teste com reflection");
 
-        HardwareShipmentRequestDTO requestDTO = new HardwareShipmentRequestDTO(
-                List.of(hardware1.getSerialNumber(), hardware2.getSerialNumber()),
-                employee.getCpf(),
-                hardwareMovement.getId(),
-                LocalDate.now(),
-                null,
-                null,
-                hardwareMovement.getObservation()
-        );
+        when(hardwareShipmentRepository.save(any(HardwareShipment.class)))
+                .thenAnswer(invocation -> {
+                    HardwareShipment s = invocation.getArgument(0);
+                    if (s.getHardware().equals(hardware1)) s.setId(1L);
+                    if (s.getHardware().equals(hardware2)) s.setId(2L);
+                    return s;
+                });
 
-        when(employeeRepository.findByCPF(employee.getCpf())).thenReturn(Optional.of(employee));
-        when(hardwareRepository.findBySerialNumber(requestDTO.hardwareSerialNumber())).thenReturn(hardwares);
-        when(hardwareMovementRepository.findById(hardwareMovement.getId())).thenReturn(Optional.of(hardwareMovement));
-
-        Method method = HardwareShipmentService.class.getDeclaredMethod("registerHardwareMovement", HardwareShipmentRequestDTO.class);
+        Method method = HardwareShipmentService.class.getDeclaredMethod("registerHardwareMovement", HardwareMovement.class);
         method.setAccessible(true);
-        List<HardwareShipmentResponseDTO> responseDTOList = (List<HardwareShipmentResponseDTO>) method.invoke(hardwareShipmentService, requestDTO);
+
+        @SuppressWarnings("unchecked")
+        List<HardwareShipmentResponseDTO> responseDTOList =
+                (List<HardwareShipmentResponseDTO>) method.invoke(hardwareShipmentService, new Object[]{hardwareMovement});
+
         HardwareShipmentResponseDTO responseDTO1 = responseDTOList.get(0);
         HardwareShipmentResponseDTO responseDTO2 = responseDTOList.get(1);
 
@@ -144,7 +144,6 @@ public class HardwareShipmentServiceTest {
         assertEquals(7L, responseDTO2.employeeId());
         assertEquals(74L, responseDTO2.hardwareMovement());
         assertEquals("7BWX8000Y", responseDTO2.hardwareSerialNumber());
-
     }
 
     @Test

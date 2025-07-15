@@ -100,20 +100,8 @@ public class HardwareMovementService {
         hardwareMovementRepository.save(hardwareMovement);
         log.info("Hardware movement registered with ID: {}", hardwareMovement.getId());
 
-
-        HardwareShipmentRequestDTO shipmentDTO = new HardwareShipmentRequestDTO(
-                dto.hardwareSerialNumber(),
-                dto.employeeCPF(),
-                hardwareMovement.getId(),
-                null,
-                null,
-                null,
-                dto.observation()
-        );
-
-        hardwareShipmentService.registerHardwareMovement(shipmentDTO);
+        hardwareShipmentService.registerHardwareMovement(hardwareMovement);
         log.info("Shipment registration started for movement ID: {}", hardwareMovement.getId());
-
 
         return HardwareMovementMapper.toResponseDTO(hardwareMovement);
     }
