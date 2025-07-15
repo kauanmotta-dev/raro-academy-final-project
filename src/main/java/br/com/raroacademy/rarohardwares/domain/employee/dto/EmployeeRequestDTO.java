@@ -1,5 +1,6 @@
 package br.com.raroacademy.rarohardwares.domain.employee.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -10,7 +11,6 @@ import java.time.LocalDate;
 
 public record EmployeeRequestDTO(
 
-
         @NotBlank
         @CPF(message = "Invalid CPF")
         @Pattern(regexp = "\\d{11}", message = "CPF must contain only numbers")
@@ -20,7 +20,8 @@ public record EmployeeRequestDTO(
         @Schema(description = "Employee name", example = "José dos Santos")
         String name,
         @NotNull(message = "Contract start date must not be null")
-        @Schema(description = "Employee date start contract", example = "2024-07-10")
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
+        @Schema(description = "Employee date start contract", example = "10/07/2024")
         LocalDate contractStart,
         @NotBlank
         @Schema(description = "Employee zipcode address", example = "81000000")
