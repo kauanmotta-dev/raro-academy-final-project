@@ -53,7 +53,7 @@ public class HardwareService {
 
     public List<HardwareResponseDTO> updateHardware (List<String> hardwareSerialNumber, HardwareStatus status){
 
-        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumberIn(hardwareSerialNumber);
 
         if (hardwares.isEmpty()){
             throw new HardwareNotFoundException("Hardware not Found!");
@@ -78,7 +78,7 @@ public class HardwareService {
             throw new HardwareValidationException("No serials provided for deletion.");
         }
 
-        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumberIn(hardwareSerialNumber);
 
 
         List<String> foundSerials = hardwares.stream()
@@ -110,7 +110,7 @@ public class HardwareService {
             throw new HardwareValidationException("Serial list cannot be empty.");
         }
 
-        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(hardwareSerialNumber);
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumberIn(hardwareSerialNumber);
 
         List<String> foundSerials = hardwares.stream()
                 .map(Hardware::getSerialNumber)

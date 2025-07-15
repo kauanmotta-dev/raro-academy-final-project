@@ -92,7 +92,7 @@ public class HardwareServiceTest {
     void shouldUpdateStatusOfMultipleHardware() {
 
         List<Hardware> listHardware = List.of(hardware1, hardware2);
-        when(hardwareRepository.findBySerialNumber(List.of("SN001", "SN002"))).thenReturn(listHardware);
+        when(hardwareRepository.findBySerialNumberIn(List.of("SN001", "SN002"))).thenReturn(listHardware);
 
         List<HardwareResponseDTO> listResponses = hardwareService.updateHardware(
                 List.of("SN001", "SN002"), HardwareStatus.UNAVAILABLE
@@ -107,7 +107,7 @@ public class HardwareServiceTest {
     @Test
     void shouldThrowExceptionIfNoHardwareFoundInUpdateHardware() {
 
-        when(hardwareRepository.findBySerialNumber(List.of("INVALID1", "INVALID2")))
+        when(hardwareRepository.findBySerialNumberIn(List.of("INVALID1", "INVALID2")))
                 .thenReturn(List.of());
 
 
@@ -122,7 +122,7 @@ public class HardwareServiceTest {
     void shouldThrowExceptionIfStatusIsNullInUpdateHardware() {
 
 
-        when(hardwareRepository.findBySerialNumber(List.of("SN001"))).thenReturn(List.of(hardware1));
+        when(hardwareRepository.findBySerialNumberIn(List.of("SN001"))).thenReturn(List.of(hardware1));
 
 
         assertThrows(HardwareValidationException.class, () ->
@@ -138,7 +138,7 @@ public class HardwareServiceTest {
         List<String> serials = List.of("SN001", "SN002");
         List<Hardware> found = List.of(hardware1, hardware2);
 
-        when(hardwareRepository.findBySerialNumber(serials)).thenReturn(found);
+        when(hardwareRepository.findBySerialNumberIn(serials)).thenReturn(found);
 
         assertDoesNotThrow(() -> hardwareService.deleteHardware(serials));
 
@@ -151,7 +151,7 @@ public class HardwareServiceTest {
         List<String> serials = List.of("SN001", "SN002");
         List<Hardware> onlyOneFound = List.of(hardware1);
 
-        when(hardwareRepository.findBySerialNumber(serials)).thenReturn(onlyOneFound);
+        when(hardwareRepository.findBySerialNumberIn(serials)).thenReturn(onlyOneFound);
 
         assertThrows(HardwareNotFoundException.class, () -> hardwareService.deleteHardware(serials));
         verify(hardwareRepository, never()).deleteAll(any());
@@ -203,13 +203,13 @@ public class HardwareServiceTest {
         List<String> inputSerials = List.of("SN001", "SN002");
         List<Hardware> found = List.of(hardware1, hardware2);
 
-        when(hardwareRepository.findBySerialNumber(inputSerials)).thenReturn(found);
+        when(hardwareRepository.findBySerialNumberIn(inputSerials)).thenReturn(found);
 
         List<HardwareResponseDTO> responses = hardwareService.findBySerialNumber(inputSerials);
 
         assertEquals(2, responses.size());
         assertEquals("SN001", responses.getFirst().serialNumber());
-        verify(hardwareRepository).findBySerialNumber(inputSerials);
+        verify(hardwareRepository).findBySerialNumberIn(inputSerials);
     }
 
     @Test
@@ -218,7 +218,7 @@ public class HardwareServiceTest {
         List<String> inputSerials = List.of("SN001", "SN002");
         List<Hardware> foundOnlyOne = List.of(hardware1);
 
-        when(hardwareRepository.findBySerialNumber(inputSerials)).thenReturn(foundOnlyOne);
+        when(hardwareRepository.findBySerialNumberIn(inputSerials)).thenReturn(foundOnlyOne);
 
 
         HardwareValidationException exception = assertThrows(HardwareValidationException.class, () ->
@@ -226,7 +226,7 @@ public class HardwareServiceTest {
         );
 
         assertTrue(exception.getMessage().contains("SN002"));
-        verify(hardwareRepository).findBySerialNumber(inputSerials);
+        verify(hardwareRepository).findBySerialNumberIn(inputSerials);
     }
 
     @Test
@@ -240,7 +240,7 @@ public class HardwareServiceTest {
                 hardwareService.findBySerialNumber(null)
         );
 
-        verify(hardwareRepository, never()).findBySerialNumber(any());
+        verify(hardwareRepository, never()).findBySerialNumberIn(any());
     }
 
 }

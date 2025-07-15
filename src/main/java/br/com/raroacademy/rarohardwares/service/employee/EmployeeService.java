@@ -93,25 +93,25 @@ public class EmployeeService {
 
     public EmployeeResponseDTO updateEmployeeById(Long id, EmployeeUpdateRequestDTO dto) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID" + id + " not found."));
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
 
-        if (dto.name() != null) employee.setName(dto.name());
-        if (dto.phoneNumber() != null) employee.setPhoneNumber(dto.phoneNumber());
+        employee.setName(dto.name());
+        employee.setPhoneNumber(dto.phoneNumber());
+        employee.setRequiredHardware(dto.requiredHardware());
 
-        if (dto.zipCode() != null) {
-            AddressResponseDTO viaCep = addressService.findByCep(dto.zipCode());
+        AddressResponseDTO viaCep = addressService.findByCep(dto.zipCode());
 
-            AddressRequestDTO addressRequest = new AddressRequestDTO(
-                    dto.zipCode(),
-                    dto.unit(),
-                    dto.complement()
-            );
-            Address updatedAddress = addressMapper.toEntity(viaCep, addressRequest);
-            updatedAddress.setEmployee(employee);
+        AddressRequestDTO addressRequest = new AddressRequestDTO(
+                dto.zipCode(),
+                dto.unit(),
+                dto.complement()
+        );
+        Address updatedAddress = addressMapper.toEntity(viaCep, addressRequest);
+        updatedAddress.setEmployee(employee);
 
-            employee.getAddresses().clear();
-            employee.getAddresses().add(updatedAddress);
-        }
+        employee.getAddresses().clear();
+        employee.getAddresses().add(updatedAddress);
+
         Employee updated = employeeRepository.save(employee);
         return employeeMapper.toResponseDTO(updated);
     }
@@ -124,7 +124,7 @@ public class EmployeeService {
             throw new InvalidContractTerminationDateException("Contract termination date must be provided.");
         }
 
-        if (dto.contractTermination().isBefore(employee.getContractStart())) {
+        else if (dto.contractTermination().isBefore(employee.getContractStart())) {
             throw new InvalidContractTerminationDateException("Contract end date must be after the start date.");
         }
 
@@ -138,13 +138,5 @@ public class EmployeeService {
 
         employeeRepository.delete(employee);
         return "Employee has been deleted";
-    }
-
-
-    @Scheduled(cron = "0 0 0 * * MON")
-    @Transactional
-    public void deleteInactiveEmployeesOlderThanTwoYears() {
-        LocalDate twoYearsAgo = LocalDate.now().minusYears(2);
-        employeeRepository.deleteAllInactiveBefore(twoYearsAgo);
     }
 }
