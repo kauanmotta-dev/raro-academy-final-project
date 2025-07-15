@@ -18,31 +18,31 @@ public class EmailService {
         message.setTo(recipient);
         message.setSubject(subject);
         message.setText(body);
-        message.setFrom("seuemail@gmail.com");
+        message.setFrom("youremail@gmail.com");
         mailSender.send(message);
     }
 
     public void sendRecoveryPasswordEmail(User user, String token) {
-        String link = "https://sistema.com.br/usuario/resetar-senha?token=" + token;
-        String subject = "Recuperação de senha";
+        String link = "https://system.com.br/user/reset-password?token=" + token;
+        String subject = "Password recovery";
         String body = """
-                      Ol\u00e1,
-                      
-                      Recebemos sua solicita\u00e7\u00e3o de redefini\u00e7\u00e3o de senha.
-                      Clique no link abaixo para redefinir sua senha. O link \u00e9 v\u00e1lido por 2 horas:
-                      
-                      """
-                + link + "\n\nSe você não solicitou, ignore este email.";
+                Hello,
+                
+                We received your password reset request.
+                Click the link below to reset your password. The link is valid for 2 hours:
+                
+                """
+                + link + "\n\nIf you did not request it, please ignore this email.";
 
         sendEmail(user.getEmail(), subject, body);
     }
 
     public void sendConfirmationEmail(User user) {
-        String link = "https://sistema.com.br/usuario/ativar?token=" + user.getConfirmationToken();
-        String subject = "Ativação de conta";
-        String body = "Olá " + user.getName() + ",\n\n"
-                + "Obrigado por se registrar! Por favor, ative sua conta clicando no link abaixo:\n\n"
-                + link + "\n\nSe você não se registrou, ignore este email.";
+        String link = "https://system.com.br/user/activate?token=" + user.getConfirmationToken();
+        String subject = "Account activation";
+        String body = "Hello " + user.getName() + ",\n\n"
+                + "Thank you for registering! Please activate your account by clicking the link below:\n\n"
+                + link + "\n\nIf you have not registered, please ignore this email.";
 
         sendEmail(user.getEmail(), subject, body);
     }

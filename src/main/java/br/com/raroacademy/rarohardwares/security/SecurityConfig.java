@@ -1,5 +1,7 @@
 package br.com.raroacademy.rarohardwares.security;
 
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
+import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -29,7 +31,10 @@ public class SecurityConfig {
                         "/user/forgot-password",
                         "/user/reset-password",
                         "/user/confirm",
-                        "/user/login"
+                        "/user/login",
+                        "/v3/api-docs/**",
+                        "/swagger-ui/**",
+                        "/swagger-ui.html"
                 ).permitAll()
                 .anyRequest().authenticated()
                 )
