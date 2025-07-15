@@ -37,6 +37,7 @@ public class HardwareMovementService {
 //    UPDATE DE OUTRA PESSOA
 //    enviar para funcionario off
 //    enviar dois para um
+//    verificar estoque
 //    .
 //    .
 
