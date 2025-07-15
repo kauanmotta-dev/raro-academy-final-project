@@ -3,12 +3,11 @@ package br.com.raroacademy.rarohardwares.hardware;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
-import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.mapper.HardwareShipmentMapper;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareShipmentNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.InvalidDateException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.InvalidDateException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
@@ -20,15 +19,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.junit.jupiter.MockitoSettings;
-import org.mockito.quality.Strictness;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.lang.reflect.Method;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -69,7 +64,7 @@ public class HardwareShipmentServiceTest {
         employee.setId(7L);
         employee.setCpf("999.999.999-99");
         employee.setName("Employee");
-        employee.setAtivo(true);
+        employee.setContractTermination(null);
 
         hardware1 = new Hardware();
         hardware1.setSerialNumber("1A000X");

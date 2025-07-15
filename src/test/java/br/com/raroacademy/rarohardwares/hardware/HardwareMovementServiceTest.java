@@ -7,10 +7,10 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.Har
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.TypeMovement;
-import br.com.raroacademy.rarohardwares.exception.hardware.EmployeeNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareMovementNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.EmployeeNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareMovementNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
@@ -64,7 +64,7 @@ public class HardwareMovementServiceTest {
         employee.setId(7L);
         employee.setCpf("999.999.999-99");
         employee.setName("Employee");
-        employee.setAtivo(true);
+        employee.setContractTermination(null);
         employeeRepository.save(employee);
 
         hardware1 = new Hardware();
@@ -93,7 +93,7 @@ public class HardwareMovementServiceTest {
         hardware1.setStatus(HardwareStatus.AVAILABLE);
         hardware2.setStatus(HardwareStatus.AVAILABLE);
 
-        when(employeeRepository.findByCPF("999.999.999-99")).thenReturn(Optional.of(employee));
+        when(employeeRepository.findByCpf("999.999.999-99")).thenReturn(Optional.of(employee));
         when(hardwareRepository.findBySerialNumber(List.of("1A000X", "7BWX8000Y"))).thenReturn(List.of(hardware1, hardware2));
         when(hardwareMovementRepository.save(any())).thenAnswer(i -> i.getArgument(0)); // salvar retorna o objeto salvo
 
@@ -111,7 +111,7 @@ public class HardwareMovementServiceTest {
     @Test
     void shouldThrowEmployeeNotFoundExceptionWhenCPFNotFound() {
 
-        when(employeeRepository.findByCPF("999.999.999-99")).thenReturn(Optional.empty());
+        when(employeeRepository.findByCpf("999.999.999-99")).thenReturn(Optional.empty());
 
         assertThrows(EmployeeNotFoundException.class, () -> hardwareMovementService.makeHardwareMovement(baseRequest));
     }
@@ -119,7 +119,7 @@ public class HardwareMovementServiceTest {
     @Test
     void shouldThrowHardwareValidationExceptionWhenHardwareNotFound() {
 
-        when(employeeRepository.findByCPF("999.999.999-99")).thenReturn(Optional.of(employee));
+        when(employeeRepository.findByCpf("999.999.999-99")).thenReturn(Optional.of(employee));
         when(hardwareRepository.findBySerialNumber(List.of("1A000X", "7BWX8000Y"))).thenReturn(List.of());
 
         assertThrows(HardwareValidationException.class, () -> hardwareMovementService.makeHardwareMovement(baseRequest));
@@ -130,7 +130,7 @@ public class HardwareMovementServiceTest {
 
         hardware1.setStatus(HardwareStatus.DAMAGED);
 
-        when(employeeRepository.findByCPF("999.999.999-99")).thenReturn(Optional.of(employee));
+        when(employeeRepository.findByCpf("999.999.999-99")).thenReturn(Optional.of(employee));
         when(hardwareRepository.findBySerialNumber(List.of("1A000X", "7BWX8000Y"))).thenReturn(List.of(hardware1));
 
         assertThrows(HardwareValidationException.class, () -> hardwareMovementService.makeHardwareMovement(baseRequest));
@@ -230,7 +230,7 @@ public class HardwareMovementServiceTest {
         );
 
         when(hardwareMovementRepository.findById(id)).thenReturn(Optional.of(existingMovement));
-        when(employeeRepository.findByCPF(employee.getCpf())).thenReturn(Optional.of(employee));
+        when(employeeRepository.findByCpf(employee.getCpf())).thenReturn(Optional.of(employee));
         when(hardwareRepository.findBySerialNumber(updateRequest.hardwareSerialNumber())).thenReturn(List.of(hardware1));
         when(hardwareMovementRepository.save(any(HardwareMovement.class))).thenAnswer(i -> i.getArgument(0));
 
@@ -273,7 +273,7 @@ public class HardwareMovementServiceTest {
         );
 
         when(hardwareMovementRepository.findById(hardwareMovement.getId())).thenReturn(Optional.of(hardwareMovement));
-        when(employeeRepository.findByCPF(updateRequest.employeeCPF())).thenReturn(Optional.empty());
+        when(employeeRepository.findByCpf(updateRequest.employeeCPF())).thenReturn(Optional.empty());
 
         assertThrows(EmployeeNotFoundException.class,
                 () -> hardwareMovementService.updateHardwareMovement(hardwareMovement.getId(), updateRequest)
@@ -292,7 +292,7 @@ public class HardwareMovementServiceTest {
         );
 
         when(hardwareMovementRepository.findById(hardwareMovement.getId())).thenReturn(Optional.of(hardwareMovement));
-        when(employeeRepository.findByCPF(employee.getCpf())).thenReturn(Optional.of(employee));
+        when(employeeRepository.findByCpf(employee.getCpf())).thenReturn(Optional.of(employee));
         when(hardwareRepository.findBySerialNumber(requestedSerials)).thenReturn(List.of(hardware1));
 
         assertThrows(HardwareNotFoundException.class,

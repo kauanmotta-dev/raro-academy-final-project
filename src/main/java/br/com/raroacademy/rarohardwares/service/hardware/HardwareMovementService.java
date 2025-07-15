@@ -7,11 +7,10 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.Har
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.mapper.HardwareMovementMapper;
-import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentRequestDTO;
-import br.com.raroacademy.rarohardwares.exception.hardware.EmployeeNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareMovementNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.EmployeeNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareMovementNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
@@ -50,7 +49,7 @@ public class HardwareMovementService {
     public HardwareMovementResponseDTO makeHardwareMovement(HardwareMovementRequestDTO dto) {
         log.info("Starting hardware movement for employee CPF: {}", dto.employeeCPF());
 
-        Employee employee = employeeRepository.findByCPF(dto.employeeCPF())
+        Employee employee = employeeRepository.findByCpf(dto.employeeCPF())
                 .orElseThrow(() -> {
                     log.error("Employee with CPF {} not found", dto.employeeCPF());
                     return new EmployeeNotFoundException("Employee not found!");
@@ -157,7 +156,7 @@ public class HardwareMovementService {
                     return new HardwareMovementNotFoundException("HardwareMovement with ID " + hardwareMovementId + " not found!");
                 });
 
-        Employee employee = employeeRepository.findByCPF(updateRequest.employeeCPF())
+        Employee employee = employeeRepository.findByCpf(updateRequest.employeeCPF())
                 .orElseThrow(() -> {
                     log.error("Employee with CPF {} not found for update", updateRequest.employeeCPF());
                     return new EmployeeNotFoundException("Employee with CPF " + updateRequest.employeeCPF() + " not found!");
