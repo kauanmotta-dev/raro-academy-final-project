@@ -1,11 +1,15 @@
 package br.com.raroacademy.rarohardwares.domain.user.entity;
 
-import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.time.LocalDateTime;
 
 @Entity
 @Data
@@ -13,7 +17,6 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Table(name = "users")
 public class User {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
@@ -22,5 +25,7 @@ public class User {
     private String password;
     private String resetPasswordToken;
     private LocalDateTime resetPasswordExpiresAt;
-
+    private String confirmationToken;
+    private LocalDateTime confirmationTokenExpiresAt;
+    private Boolean active;
 }
