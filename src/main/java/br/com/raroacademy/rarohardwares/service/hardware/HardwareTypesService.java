@@ -1,10 +1,7 @@
 package br.com.raroacademy.rarohardwares.service.hardware;
 
-import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
-import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.dto.*;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
-import br.com.raroacademy.rarohardwares.exception.hardware.genericvalidation.StringValidation;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
 import org.springframework.beans.factory.annotation.Autowired;

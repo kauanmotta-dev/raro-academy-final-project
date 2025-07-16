@@ -1,6 +1,11 @@
 br\com\raroacademy\rarohardwares\employee\EmployeeServiceTest.class
+br\com\raroacademy\service\user\UserLoginServiceTest.class
+br\com\raroacademy\service\user\UserRecoveryServiceTest.class
+br\com\raroacademy\rarohardwares\hardware\HardwareShipmentServiceTest.class
+br\com\raroacademy\rarohardwares\address\AddressServiceTest.class
 br\com\raroacademy\rarohardwares\RaroHardwaresApplicationTests.class
 br\com\raroacademy\rarohardwares\hardware\HardwareMovementServiceTest.class
 br\com\raroacademy\rarohardwares\hardware\HardwareServiceTest.class
-br\com\raroacademy\rarohardwares\hardware\HardwareShipmentServiceTest.class
-br\com\raroacademy\rarohardwares\address\AddressServiceTest.class
+br\com\raroacademy\service\user\UserCreationServiceTest.class
+br\com\raroacademy\service\user\UserUpdateServiceTest.class
+br\com\raroacademy\service\user\UserConfirmationServiceTest.class

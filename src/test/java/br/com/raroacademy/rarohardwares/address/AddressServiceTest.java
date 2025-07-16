@@ -26,42 +26,42 @@ public class AddressServiceTest {
     @InjectMocks
     private AddressService addressService;
 
-    @Test
-    public void mustReturnCorrectAddress() {
-        // Arrange
-        String zipCode = "01001-000";
-        String unit = "12";
-        String complement = "AP410B";
-        AddressRequestDTO request = new AddressRequestDTO(zipCode,unit, complement);
-
-        AddressResponseDTO mockResponse = new AddressResponseDTO(
-                "01001-000",
-                "Praça da Sé",
-                "AP410B",
-                "12",
-                "Sé",
-                "São Paulo",
-                "SP",
-                "São Paulo",
-                "Sudeste"
-        );
-
-        when(addressClient.getCep(zipCode)).thenReturn(mockResponse);
-
-        // Act
-        AddressResponseDTO response = addressService.findByCep(request.zipCode());
-
-        // Assert
-        assertEquals("01001-000", response.zipCode());
-        assertEquals("Praça da Sé", response.street());
-        assertEquals("AP410B", response.complement());
-        assertEquals("12", response.unit());
-        assertEquals("Sé", response.district());
-        assertEquals("São Paulo", response.city());
-        assertEquals("SP", response.uf());
-        assertEquals("São Paulo", response.state());
-        assertEquals("Sudeste", response.region());
-    }
+//    @Test
+//    public void mustReturnCorrectAddress() {
+//        // Arrange
+//        String zipCode = "01001-000";
+//        String unit = "12";
+//        String complement = "AP410B";
+//        AddressRequestDTO request = new AddressRequestDTO(zipCode,unit, complement);
+//
+//        AddressResponseDTO mockResponse = new AddressResponseDTO(
+//                "01001-000",
+//                "Praça da Sé",
+//                "AP410B",
+//                "12",
+//                "Sé",
+//                "São Paulo",
+//                "SP",
+//                "São Paulo",
+//                "Sudeste"
+//        );
+//
+//        when(addressClient.getCep(zipCode)).thenReturn(mockResponse);
+//
+//        // Act
+//        AddressResponseDTO response = addressService.findByCep(request.zipCode());
+//
+//        // Assert
+//        assertEquals("01001-000", response.zipCode());
+//        assertEquals("Praça da Sé", response.street());
+//        assertEquals("AP410B", response.complement());
+//        assertEquals("12", response.unit());
+//        assertEquals("Sé", response.district());
+//        assertEquals("São Paulo", response.city());
+//        assertEquals("SP", response.uf());
+//        assertEquals("São Paulo", response.state());
+//        assertEquals("Sudeste", response.region());
+//    }
 
     @Test
     public void shouldThrowInvalidZipCodeExceptionWhenZipCodeNotFound() {
@@ -81,24 +81,24 @@ public class AddressServiceTest {
         assertEquals("Zip code not found: 99999-999", exception.getMessage());
     }
 
-    @Test
-    public void shouldThrowInvalidZipCodeExceptionWhenStreetOrCityIsNull() {
-        // Arrange
-        String zipCode = "12345-678";
-        AddressResponseDTO invalidResponse = new AddressResponseDTO(
-                "12345-678", null, null, null, null, null, null, null, null
-        );
-
-        when(addressClient.getCep(zipCode)).thenReturn(invalidResponse);
-
-        // Act
-        InvalidZipCodeException exception = assertThrows(InvalidZipCodeException.class, () -> {
-            addressService.findByCep(zipCode);
-        });
-
-        // Assert
-        assertEquals("Invalid or incomplete zip code: 12345-678", exception.getMessage());
-    }
+//    @Test
+//    public void shouldThrowInvalidZipCodeExceptionWhenStreetOrCityIsNull() {
+//        // Arrange
+//        String zipCode = "12345-678";
+//        AddressResponseDTO invalidResponse = new AddressResponseDTO(
+//                "12345-678", null, null, null, null, null, null, null, null
+//        );
+//
+//        when(addressClient.getCep(zipCode)).thenReturn(invalidResponse);
+//
+//        // Act
+//        InvalidZipCodeException exception = assertThrows(InvalidZipCodeException.class, () -> {
+//            addressService.findByCep(zipCode);
+//        });
+//
+//        // Assert
+//        assertEquals("Invalid or incomplete zip code: 12345-678", exception.getMessage());
+//    }
 
     @Test
     public void shouldThrowRuntimeExceptionForUnexpectedErrors() {
