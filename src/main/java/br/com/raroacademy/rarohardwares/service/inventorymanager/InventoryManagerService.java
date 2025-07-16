@@ -1,5 +1,15 @@
 package br.com.raroacademy.rarohardwares.service.inventorymanager;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
@@ -13,15 +23,10 @@ import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.RequiredHardwareRepository;
+import br.com.raroacademy.rarohardwares.service.email.EmailService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareShipmentService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
-import org.springframework.beans.factory.annotation.Autowired;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.*;
 
 
 public class InventoryManagerService {
@@ -55,16 +60,16 @@ public class InventoryManagerService {
 //    @Autowired
 //    RequiredHardwareService requiredHardwareService;
 //
-//    @Autowired
-//    EmailService emailService;
+   @Autowired
+   EmailService emailService;
 
     // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
-    public List<InventoryManagerResponseDTO> checkMonthlyInventoryDemand() {
+    public List<InventoryManagerResponseDTO> checkMonthlyInventoryDemand(String userEmail) {
 
         List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware();
 
         Map<Long, Integer> inventoryIdTypeAndQuantityList = addEachTypeIdQuantity(requiredHardwares);
-        List<InventoryManagerResponseDTO> responseDto = verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
+        List<InventoryManagerResponseDTO> responseDto = verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList, userEmail);
         return responseDto;
     }
 
@@ -98,7 +103,7 @@ public class InventoryManagerService {
 
     }
 
-    private List<InventoryManagerResponseDTO> verifyIfTypeIdStockMeetsDemand(Map<Long, Integer> inventoryIdTypeAndQuantityMap) {
+    private List<InventoryManagerResponseDTO> verifyIfTypeIdStockMeetsDemand(Map<Long, Integer> inventoryIdTypeAndQuantityMap, String userEmail) {
         List<InventoryManagerResponseDTO> responseDTOList = List.of();
 
         inventoryIdTypeAndQuantityMap.entrySet().forEach((Map.Entry<Long, Integer> eachOne) -> {
@@ -131,7 +136,7 @@ public class InventoryManagerService {
         if (isThereAnyHardwareToBuy) {
             // Condição de disparo de alerta atingido! Imagino que o méto.do pra mandar e-mail deve receber como argumento um objeto do tipo HardwareTypes pra incluir em algum campo do e-mail que o equipamento X está em falta.
             // usar o méto.do que Stefany está preparando:
-            // emailService.notifyNeedForReplenishment(scarceSupplyHardwareType);
+            emailService.notifyNeedForReplenishment(userEmail);
         }
         return responseDTOList;
     }
