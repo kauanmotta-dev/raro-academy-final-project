@@ -21,8 +21,13 @@ public class Hardware {
     private String brand;
     private LocalDate dateAcquisition;
     private String specifications;
+    private LocalDate dateOutOfCommission;
     private Integer usageTime;
     @Enumerated(EnumType.STRING)
     private HardwareStatus status;
+
+    @ManyToOne
+    @JoinColumn(name = "id_type")
+    private HardwareTypes idType;
 }
 
