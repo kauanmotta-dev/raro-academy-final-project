@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.exception.hardware;
+package br.com.raroacademy.rarohardwares.exceptions.hardware;
 
 public class HardwareValidationException extends RuntimeException {
   public HardwareValidationException(String message) {

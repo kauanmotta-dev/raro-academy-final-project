@@ -3,12 +3,11 @@ package br.com.raroacademy.rarohardwares.hardware;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
-import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.mapper.HardwareShipmentMapper;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareShipmentNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.InvalidDateException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.InvalidDateException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
@@ -20,15 +19,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.mockito.junit.jupiter.MockitoSettings;
-import org.mockito.quality.Strictness;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.lang.reflect.Method;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -69,7 +64,7 @@ public class HardwareShipmentServiceTest {
         employee.setId(7L);
         employee.setCpf("999.999.999-99");
         employee.setName("Employee");
-        employee.setAtivo(true);
+        employee.setContractTermination(null);
 
         hardware1 = new Hardware();
         hardware1.setSerialNumber("1A000X");
@@ -110,25 +105,25 @@ public class HardwareShipmentServiceTest {
     @Test
     void shouldRegisterHardwareMovement() throws Exception {
 
-        List<Hardware> hardwares = List.of(hardware1, hardware2);
+        hardwareMovement.setEmployee(employee);
+        hardwareMovement.setHardware(List.of(hardware1, hardware2));
+        hardwareMovement.setObservation("Teste com reflection");
 
-        HardwareShipmentRequestDTO requestDTO = new HardwareShipmentRequestDTO(
-                List.of(hardware1.getSerialNumber(), hardware2.getSerialNumber()),
-                employee.getCpf(),
-                hardwareMovement.getId(),
-                LocalDate.now(),
-                null,
-                null,
-                hardwareMovement.getObservation()
-        );
+        when(hardwareShipmentRepository.save(any(HardwareShipment.class)))
+                .thenAnswer(invocation -> {
+                    HardwareShipment s = invocation.getArgument(0);
+                    if (s.getHardware().equals(hardware1)) s.setId(1L);
+                    if (s.getHardware().equals(hardware2)) s.setId(2L);
+                    return s;
+                });
 
-        when(employeeRepository.findByCPF(employee.getCpf())).thenReturn(Optional.of(employee));
-        when(hardwareRepository.findBySerialNumber(requestDTO.hardwareSerialNumber())).thenReturn(hardwares);
-        when(hardwareMovementRepository.findById(hardwareMovement.getId())).thenReturn(Optional.of(hardwareMovement));
-
-        Method method = HardwareShipmentService.class.getDeclaredMethod("registerHardwareMovement", HardwareShipmentRequestDTO.class);
+        Method method = HardwareShipmentService.class.getDeclaredMethod("registerHardwareMovement", HardwareMovement.class);
         method.setAccessible(true);
-        List<HardwareShipmentResponseDTO> responseDTOList = (List<HardwareShipmentResponseDTO>) method.invoke(hardwareShipmentService, requestDTO);
+
+        @SuppressWarnings("unchecked")
+        List<HardwareShipmentResponseDTO> responseDTOList =
+                (List<HardwareShipmentResponseDTO>) method.invoke(hardwareShipmentService, new Object[]{hardwareMovement});
+
         HardwareShipmentResponseDTO responseDTO1 = responseDTOList.get(0);
         HardwareShipmentResponseDTO responseDTO2 = responseDTOList.get(1);
 
@@ -144,7 +139,6 @@ public class HardwareShipmentServiceTest {
         assertEquals(7L, responseDTO2.employeeId());
         assertEquals(74L, responseDTO2.hardwareMovement());
         assertEquals("7BWX8000Y", responseDTO2.hardwareSerialNumber());
-
     }
 
     @Test

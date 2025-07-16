@@ -7,11 +7,10 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.Har
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.mapper.HardwareMovementMapper;
-import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentRequestDTO;
-import br.com.raroacademy.rarohardwares.exception.hardware.EmployeeNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareMovementNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareMovementNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
@@ -37,6 +36,7 @@ public class HardwareMovementService {
 //    UPDATE DE OUTRA PESSOA
 //    enviar para funcionario off
 //    enviar dois para um
+//    verificar estoque
 //    .
 //    .
 
@@ -52,10 +52,10 @@ public class HardwareMovementService {
         Employee employee = employeeRepository.findByCpf(dto.employeeCPF())
                 .orElseThrow(() -> {
                     log.error("Employee with CPF {} not found", dto.employeeCPF());
-                    return new EmployeeNotFoundException("Employee not found!");
+                    return new br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException("Employee not found!");
                 });
 
-        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumberIn(dto.hardwareSerialNumber());
 
         StringBuilder hardwareNotFound = new StringBuilder();
         StringBuilder hardwareUnavailable = new StringBuilder();
@@ -100,20 +100,8 @@ public class HardwareMovementService {
         hardwareMovementRepository.save(hardwareMovement);
         log.info("Hardware movement registered with ID: {}", hardwareMovement.getId());
 
-
-        HardwareShipmentRequestDTO shipmentDTO = new HardwareShipmentRequestDTO(
-                dto.hardwareSerialNumber(),
-                dto.employeeCPF(),
-                hardwareMovement.getId(),
-                null,
-                null,
-                null,
-                dto.observation()
-        );
-
-        hardwareShipmentService.registerHardwareMovement(shipmentDTO);
+        hardwareShipmentService.registerHardwareMovement(hardwareMovement);
         log.info("Shipment registration started for movement ID: {}", hardwareMovement.getId());
-
 
         return HardwareMovementMapper.toResponseDTO(hardwareMovement);
     }
@@ -137,7 +125,7 @@ public class HardwareMovementService {
 
         if (hardwareMovementList.isEmpty()) {
             log.warn("No hardware movements found for CPF: {}", employeeCPF);
-            throw new EmployeeNotFoundException("This CPF has no HardwareMovement!");
+            throw new br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException("This CPF has no HardwareMovement!");
         }
 
         return hardwareMovementList.stream()
@@ -174,7 +162,7 @@ public class HardwareMovementService {
                     return new EmployeeNotFoundException("Employee with CPF " + updateRequest.employeeCPF() + " not found!");
                 });
 
-        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(updateRequest.hardwareSerialNumber());
+        List<Hardware> hardwares = hardwareRepository.findBySerialNumberIn(updateRequest.hardwareSerialNumber());
         Set<String> foundSerials = hardwares.stream().map(Hardware::getSerialNumber).collect(Collectors.toSet());
 
         StringBuilder notFoundSerials = new StringBuilder();

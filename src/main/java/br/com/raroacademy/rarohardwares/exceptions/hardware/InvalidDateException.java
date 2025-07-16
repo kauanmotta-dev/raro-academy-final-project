@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.exception.hardware;
+package br.com.raroacademy.rarohardwares.exceptions.hardware;
 
 public class InvalidDateException extends RuntimeException {
     public InvalidDateException(String message) {

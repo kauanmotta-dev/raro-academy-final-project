@@ -3,7 +3,6 @@ package br.com.raroacademy.rarohardwares.domain.employee.entity;
 import br.com.raroacademy.rarohardwares.domain.address.entity.Address;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -15,7 +14,6 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
 @Table(name = "employees")
 public class Employee {
 
@@ -31,6 +29,8 @@ public class Employee {
     private LocalDate contractTermination;
     @Column(name = "phone_number")
     private String phoneNumber;
+    @Column(name = "required_hardware")
+    private String requiredHardware;
     @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Address> addresses = new ArrayList<>();
 

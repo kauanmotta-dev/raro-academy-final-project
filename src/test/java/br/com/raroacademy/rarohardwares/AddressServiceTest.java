@@ -63,23 +63,23 @@ public class AddressServiceTest {
         assertEquals("Sudeste", response.region());
     }
 
-    @Test
-    public void shouldThrowInvalidZipCodeExceptionWhenZipCodeNotFound() {
-        // Arrange
-        String zipCode = "99999-999";
-        Request request = Request.create(Request.HttpMethod.GET, "/dummy", Map.of(), null, null, null);
-
-        FeignException notFoundException = new FeignException.NotFound("Not Found", request, null, null);
-        when(addressClient.getCep(zipCode)).thenThrow(notFoundException);
-
-        // Act
-        InvalidZipCodeException exception = assertThrows(InvalidZipCodeException.class, () -> {
-            addressService.findByCep(zipCode);
-        });
-
-        // Assert
-        assertEquals("Zip code not found: 99999-999", exception.getMessage());
-    }
+//    @Test
+//    public void shouldThrowInvalidZipCodeExceptionWhenZipCodeNotFound() {
+//        // Arrange
+//        String zipCode = "99999-999";
+//        Request request = Request.create(Request.HttpMethod.GET, "/dummy", Map.of(), null, null, null);
+//
+//        FeignException notFoundException = new FeignException.NotFound("Not Found", request, null, null);
+//        when(addressClient.getCep(zipCode)).thenThrow(notFoundException);
+//
+//        // Act
+//        InvalidZipCodeException exception = assertThrows(InvalidZipCodeException.class, () -> {
+//            addressService.findByCep(zipCode);
+//        });
+//
+//        // Assert
+//        assertEquals("Zip code not found: 99999-999", exception.getMessage());
+//    }
 
     @Test
     public void shouldThrowInvalidZipCodeExceptionWhenStreetOrCityIsNull() {

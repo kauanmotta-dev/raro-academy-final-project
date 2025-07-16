@@ -2,6 +2,8 @@ package br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto;
 
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
 
 import java.time.LocalDate;
 
@@ -9,11 +11,18 @@ public record HardwareRequestDTO(
         @NotBlank(message = "The name cannot be empty!")
         String serialNumber,
 
-        @NotBlank
+        @NotBlank(message = "The model cannot be empty!")
         String model,
+
+        @NotBlank(message = "The brand cannot be empty!")
         String brand,
+
+        @PastOrPresent(message = "The acquisition date cannot be in the future!")
         LocalDate dateAcquisition,
-        String specifications,
-        HardwareStatus status
-) {
+
+        @NotNull(message = "The status must be provided")
+        HardwareStatus status,
+
+        String specifications
+        ) {
 }

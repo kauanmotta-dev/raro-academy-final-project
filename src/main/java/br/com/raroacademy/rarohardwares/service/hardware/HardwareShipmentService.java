@@ -1,17 +1,15 @@
 package br.com.raroacademy.rarohardwares.service.hardware;
 
-import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
-import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.mapper.HardwareShipmentMapper;
-import br.com.raroacademy.rarohardwares.exception.hardware.HardwareShipmentNotFoundException;
-import br.com.raroacademy.rarohardwares.exception.hardware.InvalidDateException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.InvalidDateException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
-import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
+import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,7 +18,6 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Slf4j
 @Service
@@ -34,25 +31,20 @@ public class HardwareShipmentService {
     private final HardwareShipmentMapper mapper;
 
 
-    protected List<HardwareShipmentResponseDTO> registerHardwareMovement (HardwareShipmentRequestDTO dto){
-        log.info("Registering hardware shipment for employee CPF: {}", dto.employeeCPF());
+    protected List<HardwareShipmentResponseDTO> registerHardwareMovement (HardwareMovement hardwareMovement){
+        log.info("Registering hardware shipment for employee CPF: {}", hardwareMovement.getEmployee().getCpf());
 
-
-        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
-
-        Optional<Employee> employee = employeeRepository.findByCpf(dto.employeeCPF());
-
-        HardwareMovement movement = hardwareMovementRepository.findById(dto.hardwareMovement()).get();
+        List<Hardware> hardwares = hardwareMovement.getHardware();
 
         List<HardwareShipmentResponseDTO> responseDTO = new ArrayList<>();
 
         for (Hardware hardware : hardwares) {
             HardwareShipment shipment = new HardwareShipment();
-            shipment.setEmployee(employee);
+            shipment.setEmployee(hardwareMovement.getEmployee());
             shipment.setHardware(hardware);
-            shipment.setHardwareMovement(movement);
-            shipment.setObservation(dto.observation());
-            shipment.setHardwareShipping(dto.hardwareShipping());
+            shipment.setHardwareMovement(hardwareMovement);
+            shipment.setObservation(hardwareMovement.getObservation());
+            shipment.setHardwareShipping(LocalDate.now());
 
             hardwareShipmentRepository.save(shipment);
             log.info("Saved shipment with ID: {} for hardware serial: {}", shipment.getId(), hardware.getSerialNumber());
@@ -60,7 +52,7 @@ public class HardwareShipmentService {
             responseDTO.add(mapper.toResponseDTO(shipment));
         }
 
-        log.info("Completed hardware shipment registration for employee CPF: {}", dto.employeeCPF());
+        log.info("Completed hardware shipment registration for employee CPF: {}", hardwareMovement.getEmployee().getCpf());
         return responseDTO;
     }
 

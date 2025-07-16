@@ -4,6 +4,7 @@ import br.com.raroacademy.rarohardwares.exceptions.address.InvalidZipCodeExcepti
 import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeAlreadyExistsException;
 import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractTerminationDateException;
 import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -51,5 +52,30 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidZipCodeException.class)
     public ResponseEntity<String> handleInvalidZipCode(InvalidZipCodeException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(HardwareNotFoundException.class)
+    public ResponseEntity<String> handleHardwareNotFound(HardwareNotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(HardwareMovementNotFoundException.class)
+    public ResponseEntity<String> handleMovementNotFound(HardwareMovementNotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(HardwareShipmentNotFoundException.class)
+    public ResponseEntity<String> handleShipmentNotFound(HardwareShipmentNotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(HardwareValidationException.class)
+    public ResponseEntity<String> handleValidationException(HardwareValidationException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(InvalidDateException.class)
+    public ResponseEntity<String> handleInvalidDateException(InvalidDateException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
 }

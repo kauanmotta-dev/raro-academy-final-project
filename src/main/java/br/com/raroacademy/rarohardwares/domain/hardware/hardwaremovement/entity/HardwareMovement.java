@@ -15,7 +15,6 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Builder
 @Table(name ="hardware_movement")
 public class HardwareMovement {
 
