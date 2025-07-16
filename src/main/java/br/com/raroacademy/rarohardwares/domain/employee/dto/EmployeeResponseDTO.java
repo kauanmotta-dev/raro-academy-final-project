@@ -11,7 +11,6 @@ public record EmployeeResponseDTO (
         String name,
         LocalDate contractStart,
         LocalDate contractTermination,
-        List<AddressResponseDTO> adresses,
-        String requiredHardware
+        List<AddressResponseDTO> adresses
 ) {
 }

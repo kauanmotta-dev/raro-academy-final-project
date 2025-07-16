@@ -4,5 +4,6 @@ public enum HardwareStatus {
     AVAILABLE,
     UNAVAILABLE,
     MAINTENANCE,
-    DAMAGED
+    DAMAGED,
+    UNDERGOING_SECURITY_CERTIFICATION
 }
