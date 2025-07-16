@@ -36,9 +36,8 @@ public class EmailService {
 
     private static final String LOW_STOCK_SUBJECT = "Low Stock";
     private static final String LOW_STOCK_BODY = """
-            Hello,
-            
-            The product stock is low. Please restock as soon as possible.:
+            WARNING,
+             Please restock as soon as possible.
             """;
 
     private static final String RECOVERY_URL = "http://127.0.0.1:8081/user/reset-password?resetToken=";
