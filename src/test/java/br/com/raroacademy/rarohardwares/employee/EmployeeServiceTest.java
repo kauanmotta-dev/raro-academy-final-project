@@ -7,7 +7,7 @@ import br.com.raroacademy.rarohardwares.domain.employee.dto.*;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.employee.mapper.EmployeeMapper;
 import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractTerminationDateException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractDateException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.service.address.AddressService;
 import br.com.raroacademy.rarohardwares.service.employee.EmployeeService;
@@ -116,11 +116,11 @@ class EmployeeServiceTest {
         Employee employee = new Employee();
         employee.setId(employeeId);
         employee.setContractStart(LocalDate.of(2024, 7, 1));
-        EmployeContractDTO dto = new EmployeContractDTO(LocalDate.of(2024, 6, 30));
+        EmployeInactivateDTO dto = new EmployeInactivateDTO(LocalDate.of(2024, 6, 30));
         when(employeeRepository.findById(employeeId)).thenReturn(Optional.of(employee));
 
         // Act & Assert
-        assertThrows(InvalidContractTerminationDateException.class,
+        assertThrows(InvalidContractDateException.class,
                 () -> employeeService.inactiveEmployeeId(employeeId, dto));
     }
 
@@ -133,7 +133,7 @@ class EmployeeServiceTest {
         Employee employee = new Employee();
         employee.setId(employeeId);
         employee.setContractStart(start);
-        EmployeContractDTO dto = new EmployeContractDTO(end);
+        EmployeInactivateDTO dto = new EmployeInactivateDTO(end);
 
         when(employeeRepository.findById(employeeId)).thenReturn(Optional.of(employee));
         when(employeeRepository.save(employee)).thenReturn(employee);
@@ -217,7 +217,7 @@ class EmployeeServiceTest {
     void shouldThrowWhenInactivatingNonExistentEmployee() {
         // Arrange
         Long id = 123L;
-        EmployeContractDTO dto = new EmployeContractDTO(LocalDate.now());
+        EmployeInactivateDTO dto = new EmployeInactivateDTO(LocalDate.now());
         when(employeeRepository.findById(id)).thenReturn(Optional.empty());
 
         // Act & Assert
@@ -231,11 +231,11 @@ class EmployeeServiceTest {
         Employee employee = new Employee();
         employee.setId(id);
         employee.setContractStart(LocalDate.of(2024, 1, 1));
-        EmployeContractDTO dto = new EmployeContractDTO(null);
+        EmployeInactivateDTO dto = new EmployeInactivateDTO(null);
         when(employeeRepository.findById(id)).thenReturn(Optional.of(employee));
 
         // Act & Assert
-        assertThrows(InvalidContractTerminationDateException.class, () -> employeeService.inactiveEmployeeId(id, dto));
+        assertThrows(InvalidContractDateException.class, () -> employeeService.inactiveEmployeeId(id, dto));
     }
 
     @Test

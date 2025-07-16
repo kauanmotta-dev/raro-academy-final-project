@@ -17,6 +17,7 @@ import br.com.raroacademy.rarohardwares.service.hardware.HardwareService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareShipmentService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -24,6 +25,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 
+@Service
 public class InventoryManagerService {
 //    @Autowired
 //    EmployeeService employeeService;
@@ -31,8 +33,8 @@ public class InventoryManagerService {
     @Autowired
     HardwareService hardwareService;
 
-    @Autowired
-    HardwareTypes hardwareTypes;
+//    @Autowired
+//    HardwareTypes hardwareTypes;
 
     @Autowired
     HardwareTypesService hardwareTypesService;
@@ -140,7 +142,7 @@ public class InventoryManagerService {
         Optional<HardwareTypes> entity = hardwareTypesRepository.findById(hardwareTypeId);
         hardwareTypesService.checkForHardwareTypeExistence(entity);
 
-        List<Hardware> availableHardware = hardwareRepository.findById_type_IdTypeAndStatus(hardwareTypeId, HardwareStatus.AVAILABLE);
+        List<Hardware> availableHardware = hardwareRepository.findByIdType_IdTypeAndStatus(hardwareTypeId, HardwareStatus.AVAILABLE);
         List<String> availableHardwaresById = availableHardware.stream().map((hardware) -> hardware.getSerialNumber()).toList(); // OBS.: SERIAL NUMBER NÃO É UMA CHAVE PRIMÁRIA! Tem que mudar a tabela no arquivo Hardware.java pra ficar em linha com o MER. (O número de série identifica um equipamento dentro de uma fabricante, mas como vários equipamentos diferentes são armazenados na tabela Hardware, nada impede que duas fabricantes criem equipamentos com o mesmo número de série)
         HardwareAvailabilityResponseDTO response = new HardwareAvailabilityResponseDTO(availableHardware.size(), entity.get(), availableHardwaresById);
         return response;
@@ -220,7 +222,8 @@ public class InventoryManagerService {
             LocalDate sixMonthsAgo = LocalDate.now().minusMonths(6);
 
             Double avgRestockTime = calculateAverageRestockTime(hardwareIdType, sixMonthsAgo);
-            Double avgConsumptionTime = calculateAverageStockConsumptionTime(hardwareTypes, sixMonthsAgo);
+//          Double avgConsumptionTime = calculateAverageStockConsumptionTime(hardwareTypes, sixMonthsAgo);
+            Double avgConsumptionTime = calculateAverageStockConsumptionTime(hardwareType, sixMonthsAgo);
             Map<String, Integer> avgShippingTime = getShippingTimeByRegion();
             Double defectiveRate = calculateDefectiveRate(hardwareIdType);
 
@@ -234,7 +237,7 @@ public class InventoryManagerService {
         }
 
         private Double calculateAverageRestockTime (Long hardwareTypeId, LocalDate sinceDate){
-            List<Hardware> allHardwaresOfCurrentType = hardwareRepository.findById_type_IdType(hardwareTypeId);
+            List<Hardware> allHardwaresOfCurrentType = hardwareRepository.findByIdType_IdType(hardwareTypeId);
             Integer quantityOfHardware = allHardwaresOfCurrentType.size();
             if (quantityOfHardware == 0) {
                 return 0.0;

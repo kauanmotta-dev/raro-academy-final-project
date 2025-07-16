@@ -9,26 +9,27 @@ import br.com.raroacademy.rarohardwares.repository.stockcontrolrepository.StockC
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
-@Service
-@RequiredArgsConstructor
-public class StockControlService {
-
-    private final StockControlRepository stockControlRepository;
-    private final HardwareRepository hardwareRepository;
-
-    public StockControlResponseDTO updateStock (StockControlRequestDTO dto){
-        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
-
-        StockControl stock = stockControlRepository.findByHardware(hardwares);
-        if( stock == null) {
-            new StockControl();
-            stock.setHardware(hardwares);
-            stock.setQuantity(dto.quantity());
-            stock.setMinimumQuantity(dto.minimumQuantity());
-            stock.setLastEntryDate(LocalDate.now());
-            //atualizar com atributos do StockControl
-        }
-    }
-}
+//@Service
+//@RequiredArgsConstructor
+//public class StockControlService {
+//
+//    private final StockControlRepository stockControlRepository;
+//    private final HardwareRepository hardwareRepository;
+//
+//    public StockControlResponseDTO updateStock (StockControlRequestDTO dto){
+//        List<Hardware> hardwares = hardwareRepository.findBySerialNumber(dto.hardwareSerialNumber());
+//
+//        StockControl stock = stockControlRepository.findByHardware(hardwares);
+//        if( stock == null) {
+//            new StockControl();
+//            stock.setHardware(hardwares);
+//            stock.setQuantity(dto.quantity());
+//            stock.setMinimumQuantity(dto.minimumQuantity());
+//            stock.setLastEntryDate(LocalDate.now());
+//            //atualizar com atributos do StockControl
+//        }
+//    }
+//}

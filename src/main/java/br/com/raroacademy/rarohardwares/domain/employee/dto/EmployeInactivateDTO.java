@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 
-public record EmployeContractDTO (
+public record EmployeInactivateDTO(
 
         @NotNull(message = "Contract termination date must be provided")
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")

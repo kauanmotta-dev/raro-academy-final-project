@@ -8,10 +8,12 @@ import br.com.raroacademy.rarohardwares.exception.hardware.genericvalidation.Str
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class HardwareTypesService {
 
     @Autowired

@@ -2,7 +2,8 @@ package br.com.raroacademy.rarohardwares.exceptions;
 
 import br.com.raroacademy.rarohardwares.exceptions.address.InvalidZipCodeException;
 import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeAlreadyExistsException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractTerminationDateException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeReactivationException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractDateException;
 import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
 import br.com.raroacademy.rarohardwares.exceptions.hardware.*;
 import org.springframework.http.HttpStatus;
@@ -43,9 +44,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleEmployeAlreadyExists(EmployeeAlreadyExistsException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
+    @ExceptionHandler(EmployeeReactivationException.class)
+    public ResponseEntity<String> handleEmployeeReactivationException(EmployeeReactivationException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
 
-    @ExceptionHandler(InvalidContractTerminationDateException.class)
-    public ResponseEntity<String> handleEmployeeContractTerminationDateBeforeStart(InvalidContractTerminationDateException ex) {
+    @ExceptionHandler(InvalidContractDateException.class)
+    public ResponseEntity<String> handleInvalidContractDateException(InvalidContractDateException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
 

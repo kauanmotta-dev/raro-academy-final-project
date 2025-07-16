@@ -34,5 +34,8 @@ public class Employee {
     @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Address> addresses = new ArrayList<>();
 
+    public boolean isInactive() {
+        return this.contractTermination != null && !this.contractTermination.isAfter(LocalDate.now());
+    }
 }
 

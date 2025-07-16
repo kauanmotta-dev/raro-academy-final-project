@@ -6,7 +6,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 public record AddressResponseDTO(
 
         @Schema(description = "Postal code of the address", example = "01311-300")
-        String zipCode,
+                String zipCode,
 
         @Schema(description = "Street name", example = "Avenida Paulista")
         String street,
@@ -29,6 +29,7 @@ public record AddressResponseDTO(
         @Schema(description = "Full state name", example = "São Paulo")
         String state,
 
-        @Schema(description = "Geographic region", example = "Southeast")
+        @Schema(description = "Geographic region", example = "Centro-Oeste")
         String region
+
 ) {}

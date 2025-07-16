@@ -1,6 +1,6 @@
-br\com\raroacademy\rarohardwares\AddressServiceTest.class
+br\com\raroacademy\rarohardwares\employee\EmployeeServiceTest.class
 br\com\raroacademy\rarohardwares\RaroHardwaresApplicationTests.class
-br\com\raroacademy\rarohardwares\EmployeeServiceTest.class
 br\com\raroacademy\rarohardwares\hardware\HardwareMovementServiceTest.class
 br\com\raroacademy\rarohardwares\hardware\HardwareServiceTest.class
 br\com\raroacademy\rarohardwares\hardware\HardwareShipmentServiceTest.class
+br\com\raroacademy\rarohardwares\address\AddressServiceTest.class
