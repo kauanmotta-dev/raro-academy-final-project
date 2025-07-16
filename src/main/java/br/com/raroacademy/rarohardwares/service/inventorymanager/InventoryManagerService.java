@@ -282,7 +282,7 @@ public class InventoryManagerService {
             List<Hardware> allHardwaresOfCurrentType = hardwareRepository.findByDateAcquisitionAfterAndIdType(sinceDate, hardwareType);
             int quantityOfHardware = allHardwaresOfCurrentType.size();
             if (quantityOfHardware == 0) {
-                throw new RuntimeException("There are no hardware of the given type in this span of time.")
+                throw new RuntimeException("There are no hardware of the given type in this span of time.");
             }
 
             int totalTimeOfMonths = 0;
