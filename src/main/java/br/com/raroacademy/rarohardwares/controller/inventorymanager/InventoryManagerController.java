@@ -1,15 +1,19 @@
 package br.com.raroacademy.rarohardwares.controller.inventorymanager;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryManagerResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryStatisticsResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.PredictShippingTimeDTO;
 import br.com.raroacademy.rarohardwares.service.inventorymanager.InventoryManagerService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/inventory-manager")
@@ -19,7 +23,8 @@ public class InventoryManagerController {
 
     @GetMapping("/monthly-stock")
     public ResponseEntity<List<InventoryManagerResponseDTO>> checkMonthlyStock() {
-        List<InventoryManagerResponseDTO> responseDTO = inventoryManagerService.checkMonthlyInventoryDemand();
+        var userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
+        List<InventoryManagerResponseDTO> responseDTO = inventoryManagerService.checkMonthlyInventoryDemand(userEmail);
         return ResponseEntity.ok(responseDTO);
     }
 

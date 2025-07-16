@@ -68,8 +68,7 @@ public class EmailService {
         sendEmail(user.getEmail(), CONFIRMATION_SUBJECT, body);
     }
 
-    public void notifyNeedForReplenishment() {
-        // Para terminar quando for mergeado codigo na developer
-        sendEmail("email", LOW_STOCK_SUBJECT, LOW_STOCK_BODY);
+    public void notifyNeedForReplenishment(String userEmail) {
+        sendEmail(userEmail, LOW_STOCK_SUBJECT, LOW_STOCK_BODY);
     }
 }
