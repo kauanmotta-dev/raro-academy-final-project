@@ -23,7 +23,7 @@ public class Hardware {
     private String brand;
     private LocalDate dateAcquisition;
     private String specifications;
-    private Integer usageTime;
+    private LocalDate dateOutOfCommission;
     private HardwareStatus status;
 
     @ManyToOne
