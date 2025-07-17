@@ -9,7 +9,6 @@ import java.util.Map;
 import java.util.Optional;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
@@ -41,7 +40,7 @@ public class InventoryManagerService {
     String userEmail = "gustavo_lucio99@hotmail.com";
 
     // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
-    public List<InventoryManagerResponseDTO> checkMonthlyInventoryDemand() {
+    public List<InventoryManagerResponseDTO> checkInventoryDemand() {
 
         List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware();
 
@@ -75,7 +74,6 @@ public class InventoryManagerService {
                 inventoryIdTypeAndQuantityMap.put(currentIdType, currentQuantity);
             }
         }
-
         return inventoryIdTypeAndQuantityMap;
 
     }
@@ -133,9 +131,9 @@ public class InventoryManagerService {
         boolean isMinimumStockEnough = dto.availableAmount() - quantityNeeded >= minimumStock;
         if (!isMinimumStockEnough) {
             return true;
-        } else {
-            return false;
         }
+            return false;
+
     }
 
     public PredictShippingTimeDTO predictShippingTime(Long hardwareShipmentId) {
@@ -191,7 +189,6 @@ public class InventoryManagerService {
             return responseDTO;
 
     }
-
 
         public InventoryStatisticsResponseDTO getHardwareStatistics (Long hardwareIdType){
 
@@ -279,6 +276,5 @@ public class InventoryManagerService {
             double result = (double) (totalTimeOfMonths / quantityOfHardware);
             return result;
         }
-
     }
 
