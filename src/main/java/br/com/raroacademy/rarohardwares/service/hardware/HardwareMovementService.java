@@ -29,6 +29,7 @@ import java.util.stream.Collectors;
 public class HardwareMovementService {
 
 
+
 //    .
 //    .
 //    Tempo De Uso
@@ -37,6 +38,7 @@ public class HardwareMovementService {
 //    enviar para funcionario off
 //    enviar dois para um
 //    verificar estoque
+//    MOVIMENTAÇÃO PARA MANUTENÇÃO
 //    .
 //    .
 

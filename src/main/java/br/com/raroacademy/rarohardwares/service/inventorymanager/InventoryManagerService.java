@@ -9,7 +9,6 @@ import java.util.Map;
 import java.util.Optional;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
@@ -179,9 +178,9 @@ public class InventoryManagerService {
         }
 
         long daysSpentInTransit = 0;
-        Boolean isTransitInbound = predictedShipping.get().getHardwareShipping() != null;
+        Boolean isTransitInbound = predictedShipping.get().getHardwareShippingDate() != null;
         if (isTransitInbound) {
-            daysSpentInTransit = ChronoUnit.DAYS.between(LocalDateTime.now(), predictedShipping.get().getHardwareShipping());
+            daysSpentInTransit = ChronoUnit.DAYS.between(LocalDateTime.now(), predictedShipping.get().getHardwareShippingDate());
         } else {
             daysSpentInTransit = ChronoUnit.DAYS.between(LocalDateTime.now(), predictedShipping.get().getHardwareMovement().getDateTimeRequest());
         }

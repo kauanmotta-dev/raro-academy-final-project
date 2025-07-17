@@ -13,8 +13,8 @@ public class HardwareShipmentMapper {
                 shipment.getEmployee().getId(),
                 shipment.getHardware().getSerialNumber(),
                 shipment.getHardwareMovement().getId(),
-                shipment.getHardwareShipping(),
-                shipment.getHardwareReceivedDate(),
+                shipment.getHardwareShippingDate(),
+                shipment.getHardwareEmployeeReceivedDate(),
                 shipment.getHardwareReturnDate(),
                 shipment.getObservation()
         );
