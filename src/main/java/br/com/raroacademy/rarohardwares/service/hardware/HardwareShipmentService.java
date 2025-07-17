@@ -46,6 +46,7 @@ public class HardwareShipmentService {
             shipment.setObservation(hardwareMovement.getObservation());
             shipment.setHardwareShipping(LocalDate.now());
 
+
             hardwareShipmentRepository.save(shipment);
             log.info("Saved shipment with ID: {} for hardware serial: {}", shipment.getId(), hardware.getSerialNumber());
 

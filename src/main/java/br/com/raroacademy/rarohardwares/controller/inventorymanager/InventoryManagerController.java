@@ -24,7 +24,7 @@ public class InventoryManagerController {
     @GetMapping("/monthly-stock")
     public ResponseEntity<List<InventoryManagerResponseDTO>> checkMonthlyStock() {
         var userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
-        List<InventoryManagerResponseDTO> responseDTO = inventoryManagerService.checkMonthlyInventoryDemand();
+        List<InventoryManagerResponseDTO> responseDTO = inventoryManagerService.checkInventoryDemand();
         return ResponseEntity.ok(responseDTO);
     }
 
