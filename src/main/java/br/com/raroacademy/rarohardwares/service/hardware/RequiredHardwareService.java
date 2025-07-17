@@ -11,19 +11,24 @@ import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.RequiredHardwareRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+@Service
+@RequiredArgsConstructor
 public class RequiredHardwareService {
 
-    @Autowired
-    RequiredHardwareRepository requiredHardwareRepository;
+    private final RequiredHardwareRepository requiredHardwareRepository;
+    private final RequiredHardwareMapper requiredHardwareMapper;
+
 
     public RequiredHardwareResponseDTO createRequiredHardware(RequiredHardwareRequestDTO dto) {
-        RequiredHardware entity = RequiredHardwareMapper.requestDTOToRequiredHardware(dto);
-        RequiredHardware created = requiredHardwareRepository.save(entity);
-        RequiredHardwareResponseDTO response = RequiredHardwareMapper.requiredHardwareToResponseDTO(created);
+        RequiredHardware entity = requiredHardwareMapper.requestDTOToRequiredHardware(dto);
+        requiredHardwareRepository.save(entity);
+        RequiredHardwareResponseDTO response = requiredHardwareMapper.requiredHardwareToResponseDTO(entity);
         return response;
     }
 
@@ -31,7 +36,7 @@ public class RequiredHardwareService {
         Optional<RequiredHardware> entity = requiredHardwareRepository.findById(typeId);
         checkForRequiredHardwareExistence(entity);
 
-        RequiredHardwareResponseDTO response = RequiredHardwareMapper.requiredHardwareToResponseDTO(entity.get());
+        RequiredHardwareResponseDTO response = requiredHardwareMapper.requiredHardwareToResponseDTO(entity.get());
         return response;
     }
 
@@ -42,10 +47,10 @@ public class RequiredHardwareService {
     public RequiredHardwareResponseDTO updateRequiredHardware(Long id, RequiredHardwareRequestDTO dto) {
         Optional<RequiredHardware> entity = requiredHardwareRepository.findById(id);
         checkForRequiredHardwareExistence(entity);
-        RequiredHardware validEntity = RequiredHardwareMapper.requestDTOToRequiredHardware(dto);
+        RequiredHardware validEntity = requiredHardwareMapper.requestDTOToRequiredHardware(dto);
         validEntity.setIdRequiredHardware(id);
         RequiredHardware updated = requiredHardwareRepository.save(validEntity);
-        RequiredHardwareResponseDTO response = RequiredHardwareMapper.requiredHardwareToResponseDTO(updated);
+        RequiredHardwareResponseDTO response = requiredHardwareMapper.requiredHardwareToResponseDTO(updated);
         return response;
     }
 

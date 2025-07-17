@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import br.com.raroacademy.rarohardwares.controller.user.dto.CreateUserRequestDTO;
+import br.com.raroacademy.rarohardwares.domain.user.dto.CreateUserRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.user.email.Email;
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;

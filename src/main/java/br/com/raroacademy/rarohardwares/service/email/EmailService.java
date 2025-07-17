@@ -1,5 +1,6 @@
 package br.com.raroacademy.rarohardwares.service.email;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Service;
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
 
 @Service
+@RequiredArgsConstructor
 public class EmailService {
 
     private static final String FROM_EMAIL = "seuemail@gmail.com";
@@ -36,16 +38,14 @@ public class EmailService {
 
     private static final String LOW_STOCK_SUBJECT = "Low Stock";
     private static final String LOW_STOCK_BODY = """
-            Hello,
-            
-            The product stock is low. Please restock as soon as possible.:
+            WARNING,
+             Please restock as soon as possible.
             """;
 
     private static final String RECOVERY_URL = "http://127.0.0.1:8081/user/reset-password?resetToken=";
     private static final String CONFIRMATION_URL = "http://127.0.0.1:8081/user/confirm?token=";
 
-    @Autowired
-    private JavaMailSender mailSender;
+    private final JavaMailSender mailSender;
 
     private void sendEmail(final String recipient, final String subject, final String body) {
         SimpleMailMessage message = new SimpleMailMessage();

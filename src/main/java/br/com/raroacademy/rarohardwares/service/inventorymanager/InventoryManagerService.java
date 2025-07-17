@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
@@ -24,47 +25,23 @@ import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepo
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.RequiredHardwareRepository;
 import br.com.raroacademy.rarohardwares.service.email.EmailService;
-import br.com.raroacademy.rarohardwares.service.hardware.HardwareService;
-import br.com.raroacademy.rarohardwares.service.hardware.HardwareShipmentService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
+import org.springframework.stereotype.Service;
 
-
+@Service
+@RequiredArgsConstructor
 public class InventoryManagerService {
-//    @Autowired
-//    EmployeeService employeeService;
 
-    @Autowired
-    HardwareService hardwareService;
-
-    @Autowired
-    HardwareTypes hardwareTypes;
-
-    @Autowired
-    HardwareTypesService hardwareTypesService;
-
-    @Autowired
-    HardwareTypesRepository hardwareTypesRepository;
-
-    @Autowired
-    HardwareShipmentService hardwareShipmentService;
-
-    @Autowired
-    RequiredHardwareRepository requiredHardwareRepository;
-
-    @Autowired
-    HardwareRepository hardwareRepository;
-
-    @Autowired
-    HardwareShipmentRepository hardwareShipmentRepository;
-
-//    @Autowired
-//    RequiredHardwareService requiredHardwareService;
-//
-   @Autowired
-   EmailService emailService;
+    private final HardwareTypesService hardwareTypesService;
+    private final HardwareTypesRepository hardwareTypesRepository;
+    private final RequiredHardwareRepository requiredHardwareRepository;
+    private final HardwareRepository hardwareRepository;
+    private final HardwareShipmentRepository hardwareShipmentRepository;
+    private final EmailService emailService;
+    String userEmail = "gustavo_lucio99@hotmail.com";
 
     // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
-    public List<InventoryManagerResponseDTO> checkMonthlyInventoryDemand(String userEmail) {
+    public List<InventoryManagerResponseDTO> checkMonthlyInventoryDemand() {
 
         List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware();
 
@@ -145,7 +122,7 @@ public class InventoryManagerService {
         Optional<HardwareTypes> entity = hardwareTypesRepository.findById(hardwareTypeId);
         hardwareTypesService.checkForHardwareTypeExistence(entity);
 
-        List<Hardware> availableHardware = hardwareRepository.findById_type_IdTypeAndStatus(hardwareTypeId, HardwareStatus.AVAILABLE);
+        List<Hardware> availableHardware = hardwareRepository.findByIdType_IdType(hardwareTypeId);
         List<String> availableHardwaresById = availableHardware.stream().map((hardware) -> hardware.getSerialNumber()).toList(); // OBS.: SERIAL NUMBER NÃO É UMA CHAVE PRIMÁRIA! Tem que mudar a tabela no arquivo Hardware.java pra ficar em linha com o MER. (O número de série identifica um equipamento dentro de uma fabricante, mas como vários equipamentos diferentes são armazenados na tabela Hardware, nada impede que duas fabricantes criem equipamentos com o mesmo número de série)
         HardwareAvailabilityResponseDTO response = new HardwareAvailabilityResponseDTO(availableHardware.size(), entity.get(), availableHardwaresById);
         return response;
@@ -225,7 +202,7 @@ public class InventoryManagerService {
             LocalDate sixMonthsAgo = LocalDate.now().minusMonths(6);
 
             Double avgRestockTime = calculateAverageRestockTime(hardwareIdType, sixMonthsAgo);
-            Double avgConsumptionTime = calculateAverageStockConsumptionTime(hardwareTypes, sixMonthsAgo);
+            Double avgConsumptionTime = calculateAverageStockConsumptionTime(hardwareType, sixMonthsAgo);
             Map<String, Integer> avgShippingTime = getShippingTimeByRegion();
             Double defectiveRate = calculateDefectiveRate(hardwareIdType);
 
@@ -239,7 +216,7 @@ public class InventoryManagerService {
         }
 
         private Double calculateAverageRestockTime (Long hardwareTypeId, LocalDate sinceDate){
-            List<Hardware> allHardwaresOfCurrentType = hardwareRepository.findById_type_IdType(hardwareTypeId);
+            List<Hardware> allHardwaresOfCurrentType = hardwareRepository.findByIdType_IdType(hardwareTypeId);
             Integer quantityOfHardware = allHardwaresOfCurrentType.size();
             if (quantityOfHardware == 0) {
                 return 0.0;

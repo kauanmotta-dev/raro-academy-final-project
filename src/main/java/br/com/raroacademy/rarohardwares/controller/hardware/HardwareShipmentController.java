@@ -45,7 +45,7 @@ public class HardwareShipmentController {
 //                .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
 //    }
     //PRECISA DE UM HANDLER
-    @GetMapping("/{hardwareMovementId}")
+    @GetMapping
     public ResponseEntity<List<HardwareShipmentResponseDTO>> getHardwareShipmentByHardwareMovementId(@PathVariable Long hardwareMovementId) {
         List<HardwareShipmentResponseDTO> responseDTO = hardwareShipmentService.getHardwareShipmentByHardwareMovementId(hardwareMovementId);
                 return ResponseEntity.ok(responseDTO);

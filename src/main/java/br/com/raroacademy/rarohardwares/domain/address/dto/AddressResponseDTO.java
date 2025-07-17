@@ -1,24 +1,35 @@
 package br.com.raroacademy.rarohardwares.domain.address.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 public record AddressResponseDTO(
-        @JsonProperty("cep")
-        String zipCode,
-        @JsonProperty("logradouro")
+
+        @Schema(description = "Postal code of the address", example = "01311-300")
+                String zipCode,
+
+        @Schema(description = "Street name", example = "Avenida Paulista")
         String street,
-        @JsonProperty("complemento")
+
+        @Schema(description = "Additional address information", example = "Apartment 101, Block B")
         String complement,
-        @JsonProperty("unidade")
+
+        @Schema(description = "Unit identifier", example = "SP001")
         String unit,
-        @JsonProperty("bairro")
+
+        @Schema(description = "Neighborhood or district", example = "Bela Vista")
         String district,
-        @JsonProperty("localidade")
+
+        @Schema(description = "City name", example = "São Paulo")
         String city,
-        @JsonProperty("uf")
+
+        @Schema(description = "Federal unit (state abbreviation)", example = "SP")
         String uf,
-        @JsonProperty("estado")
+
+        @Schema(description = "Full state name", example = "São Paulo")
         String state,
-        @JsonProperty("regiao")
+
+        @Schema(description = "Geographic region", example = "Centro-Oeste")
         String region
+
 ) {}

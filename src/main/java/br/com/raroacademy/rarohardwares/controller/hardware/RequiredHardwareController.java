@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/required-hardware")
+
 public class RequiredHardwareController {
     @Autowired
     private RequiredHardwareService requiredHardwareService;

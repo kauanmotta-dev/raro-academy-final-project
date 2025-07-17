@@ -16,7 +16,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
 
-import br.com.raroacademy.rarohardwares.controller.user.dto.CreateUserRequestDTO;
+import br.com.raroacademy.rarohardwares.domain.user.dto.CreateUserRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
 import br.com.raroacademy.rarohardwares.service.email.EmailService;

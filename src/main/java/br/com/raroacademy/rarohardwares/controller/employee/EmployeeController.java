@@ -1,9 +1,6 @@
 package br.com.raroacademy.rarohardwares.controller.employee;
 
-import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeContractDTO;
-import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeResponseDTO;
-import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeRequestDTO;
-import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeUpdateRequestDTO;
+import br.com.raroacademy.rarohardwares.domain.employee.dto.*;
 import br.com.raroacademy.rarohardwares.service.employee.EmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -105,6 +102,24 @@ public class EmployeeController {
     }
 
     @Operation(
+            summary = "Reactivate employee",
+            description = "Sets the contract's date for an employee, reactivate them"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Employee successfully reactivated",
+                    content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Invalid start date", content = @Content),
+            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content)
+    })
+    @PatchMapping("/{id}/reactive")
+    public ResponseEntity<EmployeeResponseDTO> reactiveEmployee(
+            @PathVariable Long id,
+            @RequestBody @Valid EmployeReactivateDTO dto) {
+        EmployeeResponseDTO updated = employeeService.reactivateEmployeeId(id, dto);
+        return ResponseEntity.ok(updated);
+    }
+
+    @Operation(
             summary = "Inactivate employee",
             description = "Sets the contract termination date for an employee, inactivating them"
     )
@@ -114,10 +129,10 @@ public class EmployeeController {
             @ApiResponse(responseCode = "400", description = "Invalid termination date", content = @Content),
             @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content)
     })
-    @DeleteMapping("/{id}/inactive")
+    @PatchMapping("/{id}/inactive")
     public ResponseEntity<EmployeeResponseDTO> inactiveEmployee(
             @PathVariable Long id,
-            @RequestBody @Valid EmployeContractDTO dto) {
+            @RequestBody @Valid EmployeInactivateDTO dto) {
         EmployeeResponseDTO updated = employeeService.inactiveEmployeeId(id, dto);
         return ResponseEntity.ok(updated);
     }

@@ -1,13 +1,14 @@
-package br.com.raroacademy.rarohardwares;
+package br.com.raroacademy.rarohardwares.employee;
 
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
+import br.com.raroacademy.rarohardwares.domain.address.dto.ViaCepResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.address.entity.Address;
 import br.com.raroacademy.rarohardwares.domain.address.mapper.AddressMapper;
 import br.com.raroacademy.rarohardwares.domain.employee.dto.*;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.employee.mapper.EmployeeMapper;
 import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractTerminationDateException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractDateException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.service.address.AddressService;
 import br.com.raroacademy.rarohardwares.service.employee.EmployeeService;
@@ -49,7 +50,7 @@ class EmployeeServiceTest {
                 "01311-300", "101", "Apto 8B", "(11) 97856-1234", "Notebook Dell Latitude, Monitor LG 24'', Headset Logitech"
         );
 
-        AddressResponseDTO viaCep = new AddressResponseDTO(
+        ViaCepResponseDTO viaCep = new ViaCepResponseDTO(
                 "01311-300", "Avenida Paulista", "Apto 8B", "101", "Bela Vista", "São Paulo",
                 "SP", "São Paulo", "Sudeste"
         );
@@ -62,7 +63,7 @@ class EmployeeServiceTest {
         when(addressService.findByCep(request.zipCode())).thenReturn(viaCep);
         when(employeeRepository.save(any(Employee.class))).thenReturn(employee);
         when(employeeMapper.toResponseDTO(any())).thenReturn(
-                new EmployeeResponseDTO(1L, "89012345009", "Ana Beatriz da Cunha", request.contractStart(), null, List.of(viaCep), request.requiredHardware())
+                new EmployeeResponseDTO(1L, "89012345009", "Ana Beatriz da Cunha", request.contractStart(), null, List.of(addressMapper.toAddressResponseDTO(viaCep)), request.requiredHardware())
         );
 
         // Act
@@ -79,6 +80,7 @@ class EmployeeServiceTest {
         // Arrange
         Long employeeId = 2L;
         Employee employee = new Employee();
+        AddressMapper addressMapper = new AddressMapper();
         employee.setId(employeeId);
         employee.setAddresses(new ArrayList<>());
 
@@ -86,7 +88,7 @@ class EmployeeServiceTest {
                 "Rafael Oliveira Mendes", "(21) 92345-6789", "22290-240", "Cobertura 2", "MacBook Pro, Dock Station", "302"
         );
 
-        AddressResponseDTO viaCep = new AddressResponseDTO(
+        ViaCepResponseDTO viaCep = new ViaCepResponseDTO(
                 "22290-240", "Rua Prudente de Morais", "Cobertura 2", "302", "Ipanema", "Rio de Janeiro",
                 "RJ", "Rio de Janeiro", "Sudeste"
         );
@@ -98,7 +100,7 @@ class EmployeeServiceTest {
         when(addressMapper.toEntity(any(), any())).thenReturn(updatedAddress);
         when(employeeRepository.save(any(Employee.class))).thenReturn(employee);
         when(employeeMapper.toResponseDTO(any())).thenReturn(
-                new EmployeeResponseDTO(2L, "56473829100", "Rafael Oliveira Mendes", LocalDate.of(2022, 5, 10), null, List.of(viaCep), "MacBook Pro, Dock Station")
+                new EmployeeResponseDTO(2L, "56473829100", "Rafael Oliveira Mendes", LocalDate.of(2022, 5, 10), null,List.of(addressMapper.toAddressResponseDTO(viaCep)), "MacBook Pro, Dock Station")
         );
 
         // Act
@@ -116,11 +118,11 @@ class EmployeeServiceTest {
         Employee employee = new Employee();
         employee.setId(employeeId);
         employee.setContractStart(LocalDate.of(2024, 7, 1));
-        EmployeContractDTO dto = new EmployeContractDTO(LocalDate.of(2024, 6, 30));
+        EmployeInactivateDTO dto = new EmployeInactivateDTO(LocalDate.of(2024, 6, 30));
         when(employeeRepository.findById(employeeId)).thenReturn(Optional.of(employee));
 
         // Act & Assert
-        assertThrows(InvalidContractTerminationDateException.class,
+        assertThrows(InvalidContractDateException.class,
                 () -> employeeService.inactiveEmployeeId(employeeId, dto));
     }
 
@@ -133,7 +135,7 @@ class EmployeeServiceTest {
         Employee employee = new Employee();
         employee.setId(employeeId);
         employee.setContractStart(start);
-        EmployeContractDTO dto = new EmployeContractDTO(end);
+        EmployeInactivateDTO dto = new EmployeInactivateDTO(end);
 
         when(employeeRepository.findById(employeeId)).thenReturn(Optional.of(employee));
         when(employeeRepository.save(employee)).thenReturn(employee);
@@ -187,19 +189,6 @@ class EmployeeServiceTest {
         assertThrows(EmployeeNotFoundException.class, () -> employeeService.getEmployeeByName(name));
     }
 
-//    @Test
-//    void shouldDeleteInactiveEmployeesOlderThanTwoYears() {
-//        // Arrange
-//        LocalDate now = LocalDate.now();
-//        LocalDate expectedDate = now.minusYears(2);
-//
-//        // Act
-//        employeeService.deleteInactiveEmployeesOlderThanTwoYears();
-//
-//        // Assert
-//        verify(employeeRepository, times(1)).deleteAllInactiveBefore(expectedDate);
-//    }
-
     @Test
     void shouldThrowWhenUpdatingNonExistentEmployee() {
         // Arrange
@@ -217,7 +206,7 @@ class EmployeeServiceTest {
     void shouldThrowWhenInactivatingNonExistentEmployee() {
         // Arrange
         Long id = 123L;
-        EmployeContractDTO dto = new EmployeContractDTO(LocalDate.now());
+        EmployeInactivateDTO dto = new EmployeInactivateDTO(LocalDate.now());
         when(employeeRepository.findById(id)).thenReturn(Optional.empty());
 
         // Act & Assert
@@ -231,11 +220,11 @@ class EmployeeServiceTest {
         Employee employee = new Employee();
         employee.setId(id);
         employee.setContractStart(LocalDate.of(2024, 1, 1));
-        EmployeContractDTO dto = new EmployeContractDTO(null);
+        EmployeInactivateDTO dto = new EmployeInactivateDTO(null);
         when(employeeRepository.findById(id)).thenReturn(Optional.of(employee));
 
         // Act & Assert
-        assertThrows(InvalidContractTerminationDateException.class, () -> employeeService.inactiveEmployeeId(id, dto));
+        assertThrows(InvalidContractDateException.class, () -> employeeService.inactiveEmployeeId(id, dto));
     }
 
     @Test

@@ -1,23 +1,20 @@
 package br.com.raroacademy.rarohardwares.service.employee;
 
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressRequestDTO;
+import br.com.raroacademy.rarohardwares.domain.address.dto.ViaCepResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.address.entity.Address;
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.address.mapper.AddressMapper;
-import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeContractDTO;
-import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeResponseDTO;
-import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeRequestDTO;
-import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeUpdateRequestDTO;
+import br.com.raroacademy.rarohardwares.domain.employee.dto.*;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.employee.mapper.EmployeeMapper;
 import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeAlreadyExistsException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractTerminationDateException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeReactivationException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractDateException;
 import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.service.address.AddressService;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -63,9 +60,9 @@ public class EmployeeService {
             throw new EmployeeAlreadyExistsException("There is already an employee with the CPF: " + dto.cpf());
         });
 
-        AddressResponseDTO viaCep = addressService.findByCep(dto.zipCode());
-
-        Address address = createAddressFromDTOAndViaCep(dto, viaCep);
+        ViaCepResponseDTO viaCep = addressService.findByCep(dto.zipCode());
+        AddressResponseDTO addressDTO = addressMapper.toAddressResponseDTO(viaCep);
+        Address address = createAddressFromDTOAndViaCep(dto, addressDTO);
         Employee employee = createEmployeeFromDTO(dto, address);
 
         Employee saved = employeeRepository.save(employee);
@@ -98,14 +95,14 @@ public class EmployeeService {
         employee.setPhoneNumber(dto.phoneNumber());
         employee.setRequiredHardware(dto.requiredHardware());
 
-        AddressResponseDTO viaCep = addressService.findByCep(dto.zipCode());
-
+        ViaCepResponseDTO viaCep = addressService.findByCep(dto.zipCode());
+        AddressResponseDTO addressDTO = addressMapper.toAddressResponseDTO(viaCep);
         AddressRequestDTO addressRequest = new AddressRequestDTO(
                 dto.zipCode(),
                 dto.unit(),
                 dto.complement()
         );
-        Address updatedAddress = addressMapper.toEntity(viaCep, addressRequest);
+        Address updatedAddress = addressMapper.toEntity(addressDTO, addressRequest);
         updatedAddress.setEmployee(employee);
 
         employee.getAddresses().clear();
@@ -115,20 +112,45 @@ public class EmployeeService {
         return employeeMapper.toResponseDTO(updated);
     }
 
-    public EmployeeResponseDTO inactiveEmployeeId(Long id, EmployeContractDTO dto) {
+    public EmployeeResponseDTO reactivateEmployeeId(Long id, EmployeReactivateDTO dto) {
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
 
-        if (dto.contractTermination() == null) {
-            throw new InvalidContractTerminationDateException("Contract termination date must be provided.");
+        LocalDate startContract = dto.contractStart();
+
+        if (startContract == null) {
+            throw new InvalidContractDateException("Contract start date must be provided.");
+        } else if (!employee.isInactive()) {
+            throw new EmployeeReactivationException("Employee is already active and cannot be reactivated.");
+        }else if (startContract.isBefore(employee.getContractStart())) {
+            throw new InvalidContractDateException(
+                    "Reactivation date must be after previous contract start date: " + employee.getContractStart()
+            );
+        } else if (startContract.isBefore(LocalDate.now())) {
+            throw new InvalidContractDateException("Reactivation date must be today or in the future.");
         }
 
-        else if (dto.contractTermination().isBefore(employee.getContractStart())) {
-            throw new InvalidContractTerminationDateException("Contract end date must be after the start date.");
-        }
+        employee.setContractStart(startContract);
+        employee.setContractTermination(null);
 
-        employee.setContractTermination(dto.contractTermination());
         return employeeMapper.toResponseDTO(employeeRepository.save(employee));
+    }
+
+    public EmployeeResponseDTO inactiveEmployeeId(Long id, EmployeInactivateDTO dto) {
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
+
+        LocalDate terminationDate = dto.contractTermination();
+
+        if (terminationDate == null) {
+            throw new InvalidContractDateException("Contract termination date must be provided.");
+        } else if (terminationDate.isBefore(employee.getContractStart())) {
+            throw new InvalidContractDateException("Contract termination date must be after the contract start date.");
+        }
+
+        employee.setContractTermination(terminationDate);
+        return employeeMapper.toResponseDTO(employeeRepository.save(employee));
+
     }
 
     public String deleteEmployeeId(Long id) {

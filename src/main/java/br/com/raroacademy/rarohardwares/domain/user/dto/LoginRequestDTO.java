@@ -1,3 +1,3 @@
-package br.com.raroacademy.rarohardwares.controller.user.dto;
+package br.com.raroacademy.rarohardwares.domain.user.dto;
 
 public record LoginRequestDTO(String email, String password) {}

@@ -1,6 +1,11 @@
-C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\rarohardwares\AddressServiceTest.java
-C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\rarohardwares\EmployeeServiceTest.java
+C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\rarohardwares\address\AddressServiceTest.java
+C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\rarohardwares\employee\EmployeeServiceTest.java
 C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\rarohardwares\hardware\HardwareMovementServiceTest.java
 C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\rarohardwares\hardware\HardwareServiceTest.java
 C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\rarohardwares\hardware\HardwareShipmentServiceTest.java
 C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\rarohardwares\RaroHardwaresApplicationTests.java
+C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\service\user\UserConfirmationServiceTest.java
+C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\service\user\UserCreationServiceTest.java
+C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\service\user\UserLoginServiceTest.java
+C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\service\user\UserRecoveryServiceTest.java
+C:\Users\Gusta\RaroAcademy\JavaProjects\Developer\src\test\java\br\com\raroacademy\service\user\UserUpdateServiceTest.java

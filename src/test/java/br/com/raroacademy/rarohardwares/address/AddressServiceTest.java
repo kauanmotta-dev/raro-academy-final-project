@@ -1,8 +1,9 @@
-package br.com.raroacademy.rarohardwares;
+package br.com.raroacademy.rarohardwares.address;
 
 import br.com.raroacademy.rarohardwares.client.address.AddressClient;
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
+import br.com.raroacademy.rarohardwares.domain.address.dto.ViaCepResponseDTO;
 import br.com.raroacademy.rarohardwares.exceptions.address.InvalidZipCodeException;
 import br.com.raroacademy.rarohardwares.service.address.AddressService;
 import feign.FeignException;
@@ -34,7 +35,7 @@ public class AddressServiceTest {
         String complement = "AP410B";
         AddressRequestDTO request = new AddressRequestDTO(zipCode,unit, complement);
 
-        AddressResponseDTO mockResponse = new AddressResponseDTO(
+        ViaCepResponseDTO mockResponse = new ViaCepResponseDTO(
                 "01001-000",
                 "Praça da Sé",
                 "AP410B",
@@ -49,7 +50,7 @@ public class AddressServiceTest {
         when(addressClient.getCep(zipCode)).thenReturn(mockResponse);
 
         // Act
-        AddressResponseDTO response = addressService.findByCep(request.zipCode());
+        ViaCepResponseDTO response = addressService.findByCep(request.zipCode());
 
         // Assert
         assertEquals("01001-000", response.zipCode());
@@ -63,29 +64,29 @@ public class AddressServiceTest {
         assertEquals("Sudeste", response.region());
     }
 
-//    @Test
-//    public void shouldThrowInvalidZipCodeExceptionWhenZipCodeNotFound() {
-//        // Arrange
-//        String zipCode = "99999-999";
-//        Request request = Request.create(Request.HttpMethod.GET, "/dummy", Map.of(), null, null, null);
-//
-//        FeignException notFoundException = new FeignException.NotFound("Not Found", request, null, null);
-//        when(addressClient.getCep(zipCode)).thenThrow(notFoundException);
-//
-//        // Act
-//        InvalidZipCodeException exception = assertThrows(InvalidZipCodeException.class, () -> {
-//            addressService.findByCep(zipCode);
-//        });
-//
-//        // Assert
-//        assertEquals("Zip code not found: 99999-999", exception.getMessage());
-//    }
+    @Test
+    public void shouldThrowInvalidZipCodeExceptionWhenZipCodeNotFound() {
+        // Arrange
+        String zipCode = "99999-999";
+        Request request = Request.create(Request.HttpMethod.GET, "/viacep", Map.of(), null, null, null);
+
+        FeignException notFoundException = new FeignException.NotFound("Not Found", request, null, null);
+        when(addressClient.getCep(zipCode)).thenThrow(notFoundException);
+
+        // Act
+        InvalidZipCodeException exception = assertThrows(InvalidZipCodeException.class, () -> {
+            addressService.findByCep(zipCode);
+        });
+
+        // Assert
+        assertEquals("Zip code not found: 99999-999", exception.getMessage());
+    }
 
     @Test
     public void shouldThrowInvalidZipCodeExceptionWhenStreetOrCityIsNull() {
         // Arrange
         String zipCode = "12345-678";
-        AddressResponseDTO invalidResponse = new AddressResponseDTO(
+        ViaCepResponseDTO invalidResponse = new ViaCepResponseDTO(
                 "12345-678", null, null, null, null, null, null, null, null
         );
 
