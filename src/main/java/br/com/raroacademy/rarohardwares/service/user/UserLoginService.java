@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import br.com.raroacademy.rarohardwares.domain.user.email.Email;
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
-import br.com.raroacademy.rarohardwares.config.scheduler.security.JwtUtil;
+import br.com.raroacademy.rarohardwares.config.security.JwtUtil;
 
 @Service
 public class UserLoginService {

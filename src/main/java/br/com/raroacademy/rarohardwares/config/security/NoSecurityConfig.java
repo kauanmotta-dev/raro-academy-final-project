@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.config.scheduler.security;
+package br.com.raroacademy.rarohardwares.config.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

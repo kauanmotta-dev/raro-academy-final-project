@@ -89,9 +89,6 @@ public class EmailService {
             ));
         }
         String body = String.format(LOW_STOCK_BODY, bodyBuilder);
-        for(User user : usersEmail){
-            sendEmail(user.getEmail(), LOW_STOCK_SUBJECT, body);
-        }
-
+        usersEmail.stream().map(User::getEmail).forEach(email ->sendEmail(email, LOW_STOCK_SUBJECT, body));
     }
 }
