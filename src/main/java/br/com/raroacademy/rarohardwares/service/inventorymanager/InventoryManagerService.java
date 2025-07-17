@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
@@ -24,40 +25,23 @@ import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepo
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.RequiredHardwareRepository;
 import br.com.raroacademy.rarohardwares.service.email.EmailService;
-import br.com.raroacademy.rarohardwares.service.hardware.HardwareService;
-import br.com.raroacademy.rarohardwares.service.hardware.HardwareShipmentService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class InventoryManagerService {
 
-//    @Autowired
-//    HardwareService hardwareService;
-
-    @Autowired
-    HardwareTypesService hardwareTypesService;
-
-    @Autowired
-    HardwareTypesRepository hardwareTypesRepository;
-
-//    @Autowired
-//    HardwareShipmentService hardwareShipmentService;
-
-    @Autowired
-    RequiredHardwareRepository requiredHardwareRepository;
-
-    @Autowired
-    HardwareRepository hardwareRepository;
-
-    @Autowired
-    HardwareShipmentRepository hardwareShipmentRepository;
-
-   @Autowired
-   EmailService emailService;
+    private final HardwareTypesService hardwareTypesService;
+    private final HardwareTypesRepository hardwareTypesRepository;
+    private final RequiredHardwareRepository requiredHardwareRepository;
+    private final HardwareRepository hardwareRepository;
+    private final HardwareShipmentRepository hardwareShipmentRepository;
+    private final EmailService emailService;
+    String userEmail = "gustavo_lucio99@hotmail.com";
 
     // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
-    public List<InventoryManagerResponseDTO> checkMonthlyInventoryDemand(String userEmail) {
+    public List<InventoryManagerResponseDTO> checkMonthlyInventoryDemand() {
 
         List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware();
 

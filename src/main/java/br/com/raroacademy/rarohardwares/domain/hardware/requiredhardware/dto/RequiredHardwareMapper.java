@@ -5,17 +5,21 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.Hard
 import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.RequiredHardware;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 
-public class RequiredHardwareMapper {
-    @Autowired
-    static EmployeeRepository employeeRepository;
-    @Autowired
-    static HardwareTypesRepository hardwareTypesRepository;
 
-    public static RequiredHardware requestDTOToRequiredHardware(RequiredHardwareRequestDTO dto) {
+@Component
+@RequiredArgsConstructor
+public class RequiredHardwareMapper {
+
+    private final EmployeeRepository employeeRepository;
+    private final HardwareTypesRepository hardwareTypesRepository;
+
+    public RequiredHardware requestDTOToRequiredHardware(RequiredHardwareRequestDTO dto) {
         RequiredHardware entity = new RequiredHardware();
         Optional<Employee> employee = employeeRepository.findById(dto.idEmployee());
         if (employee.isEmpty()) {
@@ -31,7 +35,7 @@ public class RequiredHardwareMapper {
         return entity;
     }
 
-    public static RequiredHardwareResponseDTO requiredHardwareToResponseDTO(RequiredHardware requiredHardware) {
+    public RequiredHardwareResponseDTO requiredHardwareToResponseDTO(RequiredHardware requiredHardware) {
         return new RequiredHardwareResponseDTO(requiredHardware.getIdRequiredHardware()
                 , requiredHardware.getIdEmployee().getId()
                 , requiredHardware.getIdHardwareTypes().getIdType()
