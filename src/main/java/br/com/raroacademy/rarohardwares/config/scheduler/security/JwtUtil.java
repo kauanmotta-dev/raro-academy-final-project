@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.security;
+package br.com.raroacademy.rarohardwares.config.scheduler.security;
 
 import java.util.Date;
 

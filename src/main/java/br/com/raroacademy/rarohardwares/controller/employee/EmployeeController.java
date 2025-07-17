@@ -143,7 +143,8 @@ public class EmployeeController {
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Employee successfully deleted"),
-            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content)
+            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content),
+            @ApiResponse(responseCode = "409", description = "Cannot delete employee ID because there are related records", content = @Content)
     })
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteEmployee(@PathVariable Long id) {
