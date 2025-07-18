@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import br.com.raroacademy.rarohardwares.service.user.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -20,12 +22,11 @@ import br.com.raroacademy.rarohardwares.domain.user.dto.CreateUserRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
 import br.com.raroacademy.rarohardwares.service.email.EmailService;
-import br.com.raroacademy.rarohardwares.service.user.UserCreationService;
 
 class UserCreationServiceTest {
 
     @InjectMocks
-    private UserCreationService userCreationService;
+    private UserService userService;
 
     @Mock
     private UserRepository userRepository;
@@ -50,7 +51,7 @@ class UserCreationServiceTest {
         when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         // Act
-        User createdUser = userCreationService.create(dto);
+        User createdUser = userService.create(dto);
 
         // Assert
         assertNotNull(createdUser);
@@ -68,7 +69,7 @@ class UserCreationServiceTest {
     void shouldThrowIfEmailInvalid() {
         var dto = new CreateUserRequestDTO("John", "invalid-email", "123456");
 
-        var exception = assertThrows(IllegalArgumentException.class, () -> userCreationService.create(dto));
+        var exception = assertThrows(IllegalArgumentException.class, () -> userService.create(dto));
         assertEquals("Invalid email", exception.getMessage());
     }
 
@@ -78,9 +79,9 @@ class UserCreationServiceTest {
         var dto2 = new CreateUserRequestDTO("Jo", "john@example.com", "123456");
         var dto3 = new CreateUserRequestDTO(" ", "john@example.com", "123456");
 
-        assertThrows(IllegalArgumentException.class, () -> userCreationService.create(dto1));
-        assertThrows(IllegalArgumentException.class, () -> userCreationService.create(dto2));
-        assertThrows(IllegalArgumentException.class, () -> userCreationService.create(dto3));
+        assertThrows(IllegalArgumentException.class, () -> userService.create(dto1));
+        assertThrows(IllegalArgumentException.class, () -> userService.create(dto2));
+        assertThrows(IllegalArgumentException.class, () -> userService.create(dto3));
     }
 
     @Test
@@ -88,8 +89,8 @@ class UserCreationServiceTest {
         var dto1 = new CreateUserRequestDTO("John", "john@example.com", null);
         var dto2 = new CreateUserRequestDTO("John", "john@example.com", "123");
 
-        assertThrows(IllegalArgumentException.class, () -> userCreationService.create(dto1));
-        assertThrows(IllegalArgumentException.class, () -> userCreationService.create(dto2));
+        assertThrows(IllegalArgumentException.class, () -> userService.create(dto1));
+        assertThrows(IllegalArgumentException.class, () -> userService.create(dto2));
     }
 
     @Test
@@ -97,7 +98,7 @@ class UserCreationServiceTest {
         var dto = new CreateUserRequestDTO("John", "john@example.com", "123456");
         when(userRepository.findByEmail(dto.email())).thenReturn(new User());
 
-        var exception = assertThrows(IllegalArgumentException.class, () -> userCreationService.create(dto));
+        var exception = assertThrows(IllegalArgumentException.class, () -> userService.create(dto));
         assertEquals("User with this email already exists", exception.getMessage());
     }
 }

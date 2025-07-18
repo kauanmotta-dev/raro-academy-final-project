@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import br.com.raroacademy.rarohardwares.service.user.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -18,7 +20,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
-import br.com.raroacademy.rarohardwares.service.user.UserConfirmationService;
+
 
 @ExtendWith(MockitoExtension.class)
 class UserConfirmationServiceTest {
@@ -27,7 +29,7 @@ class UserConfirmationServiceTest {
     private UserRepository userRepository;
 
     @InjectMocks
-    private UserConfirmationService userConfirmationService;
+    private UserService userService;
 
     private static final String TOKEN = "valid-token";
 
@@ -46,7 +48,7 @@ class UserConfirmationServiceTest {
         when(userRepository.findByConfirmationToken(TOKEN)).thenReturn(null);
 
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-            userConfirmationService.confirmAccount(TOKEN);
+            userService.confirmAccount(TOKEN);
         });
 
         assertEquals("Invalid activation token", exception.getMessage());
@@ -58,7 +60,7 @@ class UserConfirmationServiceTest {
         when(userRepository.findByConfirmationToken(TOKEN)).thenReturn(user);
 
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-            userConfirmationService.confirmAccount(TOKEN);
+            userService.confirmAccount(TOKEN);
         });
 
         assertEquals("Account is already active", exception.getMessage());
@@ -70,7 +72,7 @@ class UserConfirmationServiceTest {
         when(userRepository.findByConfirmationToken(TOKEN)).thenReturn(user);
 
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-            userConfirmationService.confirmAccount(TOKEN);
+            userService.confirmAccount(TOKEN);
         });
 
         assertEquals("Activation token expired", exception.getMessage());
@@ -80,7 +82,7 @@ class UserConfirmationServiceTest {
     void confirmAccount_shouldActivateUser_whenValidToken() {
         when(userRepository.findByConfirmationToken(TOKEN)).thenReturn(user);
 
-        userConfirmationService.confirmAccount(TOKEN);
+        userService.confirmAccount(TOKEN);
 
         assertTrue(user.getActive());
         assertNull(user.getConfirmationToken());

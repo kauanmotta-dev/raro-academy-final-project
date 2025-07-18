@@ -1,3 +1,8 @@
 package br.com.raroacademy.rarohardwares.domain.user.dto;
 
-public record ForgotPasswordRequestDTO(String email) {}
+import io.swagger.v3.oas.annotations.media.Schema;
+
+public record ForgotPasswordRequestDTO(
+
+        @Schema(description = "User email", example = "Your@gmail.com")
+        String email) {}

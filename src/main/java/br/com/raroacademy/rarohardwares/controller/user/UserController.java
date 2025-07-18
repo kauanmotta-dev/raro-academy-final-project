@@ -2,6 +2,8 @@ package br.com.raroacademy.rarohardwares.controller.user;
 
 import java.util.List;
 
+import br.com.raroacademy.rarohardwares.service.email.EmailService;
+import br.com.raroacademy.rarohardwares.service.user.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -25,11 +27,6 @@ import br.com.raroacademy.rarohardwares.domain.user.dto.ResetPasswordRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.user.dto.UpdateUserRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
-import br.com.raroacademy.rarohardwares.service.user.UserConfirmationService;
-import br.com.raroacademy.rarohardwares.service.user.UserCreationService;
-import br.com.raroacademy.rarohardwares.service.user.UserLoginService;
-import br.com.raroacademy.rarohardwares.service.user.UserRecoveryService;
-import br.com.raroacademy.rarohardwares.service.user.UserUpdateService;
 
 @RestController
 @RequestMapping("user")
@@ -40,19 +37,11 @@ public class UserController {
     UserRepository userRepository;
 
     @Autowired
-    UserLoginService userLoginService;
+    UserService userService;
 
     @Autowired
-    UserCreationService userCreationService;
+    EmailService emailService;
 
-    @Autowired
-    UserRecoveryService userRecoveryService;
-
-    @Autowired
-    UserConfirmationService userConfirmationService;
-
-    @Autowired
-    UserUpdateService userUpdateService;
 
     @GetMapping
     public List<User> listAll() {
@@ -65,7 +54,7 @@ public class UserController {
     @ApiResponse(responseCode = "400", description = "email not registered")
     @ApiResponse(responseCode = "500", description = "server error")
     public ResponseEntity<LoginResponseDTO> login(@RequestBody LoginRequestDTO loginRequest) {
-        String accessToken = userLoginService.login(loginRequest.email(), loginRequest.password());
+        String accessToken = userService.login(loginRequest.email(), loginRequest.password());
         return ResponseEntity.ok(new LoginResponseDTO(accessToken));
     }
 
@@ -75,7 +64,7 @@ public class UserController {
     @ApiResponse(responseCode = "400", description = "User with this email already exists")
     @ApiResponse(responseCode = "500", description = "Server error")
     public ResponseEntity<MessageResponseDTO> register(@RequestBody CreateUserRequestDTO dto) {
-        userCreationService.create(dto);
+        userService.create(dto);
         return ResponseEntity.ok(new MessageResponseDTO("Account successfully created, check your email to activate it"));
     }
 
@@ -85,7 +74,7 @@ public class UserController {
     @ApiResponse(responseCode = "400", description = " Invalid activation token")
     @ApiResponse(responseCode = "500", description = "Server error")
     public ResponseEntity<MessageResponseDTO> activate(@RequestParam String token) {
-        userConfirmationService.confirmAccount(token);
+        userService.confirmAccount(token);
         return ResponseEntity.ok(new MessageResponseDTO("Account successfully activated"));
     }
 
@@ -96,17 +85,17 @@ public class UserController {
     @ApiResponse(responseCode = "500", description = "server error")
     public ResponseEntity<MessageResponseDTO> updateUser(@RequestBody UpdateUserRequestDTO dto) {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        userUpdateService.updateUser(email, dto);
+        userService.updateUser(email, dto);
         return ResponseEntity.ok(new MessageResponseDTO("Data successfully updated"));
     }
 
     @PostMapping("/forgot-password")
     @Operation( summary = "forgot password", description = "method for request a new password")
     @ApiResponse(responseCode = "200", description = "if the email exists, we will send recovery instructions")
-    @ApiResponse(responseCode = "400", description = "User not found")
+    @ApiResponse(responseCode = "404", description = "User not found")
     @ApiResponse(responseCode = "500", description = "Server error")
     public ResponseEntity<MessageResponseDTO> forgotPassword(@RequestBody ForgotPasswordRequestDTO dto) {
-        userRecoveryService.sendEmailRecovery(dto.email());
+        userService.sendEmailRecovery(dto.email());
         return ResponseEntity.ok(new MessageResponseDTO("If the email exists, we will send recovery instructions"));
     }
 
@@ -116,7 +105,7 @@ public class UserController {
     @ApiResponse(responseCode = "400", description = "Invalid or expired token")
     @ApiResponse(responseCode = "500", description = "server error")
     public ResponseEntity<MessageResponseDTO> resetPassword(@RequestBody ResetPasswordRequestDTO dto) {
-        userRecoveryService.resetPassword(dto.resetToken(), dto.newPassword());
+        userService.resetPassword(dto.resetToken(), dto.newPassword());
         return ResponseEntity.ok().body(new MessageResponseDTO("Password successfully reset"));
     }
 }

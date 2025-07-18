@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import br.com.raroacademy.rarohardwares.service.user.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.ArgumentMatchers.any;
@@ -20,12 +22,11 @@ import org.mockito.MockitoAnnotations;
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
 import br.com.raroacademy.rarohardwares.service.email.EmailService;
-import br.com.raroacademy.rarohardwares.service.user.UserRecoveryService;
 
 class UserRecoveryServiceTest {
 
     @InjectMocks
-    private UserRecoveryService userRecoveryService;
+    private UserService userService;
 
     @Mock
     private UserRepository userRepository;
@@ -45,7 +46,7 @@ class UserRecoveryServiceTest {
         String invalidEmail = "invalid";
 
         var ex = assertThrows(IllegalArgumentException.class,
-                () -> userRecoveryService.sendEmailRecovery(invalidEmail));
+                () -> userService.sendEmailRecovery(invalidEmail));
 
         assertEquals("Invalid email", ex.getMessage());
     }
@@ -56,7 +57,7 @@ class UserRecoveryServiceTest {
         when(userRepository.findByEmail(email)).thenReturn(null);
 
         var ex = assertThrows(IllegalArgumentException.class,
-                () -> userRecoveryService.sendEmailRecovery(email));
+                () -> userService.sendEmailRecovery(email));
 
         assertEquals("User not found", ex.getMessage());
     }
@@ -70,7 +71,7 @@ class UserRecoveryServiceTest {
         when(userRepository.findByEmail(email)).thenReturn(user);
         when(userRepository.save(any())).thenReturn(user);
 
-        userRecoveryService.sendEmailRecovery(email);
+        userService.sendEmailRecovery(email);
 
         verify(userRepository).save(user);
         verify(emailService).sendRecoveryPasswordEmail(eq(user), anyString());
@@ -87,7 +88,7 @@ class UserRecoveryServiceTest {
         when(userRepository.findByResetPasswordToken(token)).thenReturn(null);
 
         var ex = assertThrows(IllegalArgumentException.class,
-                () -> userRecoveryService.resetPassword(token, "newPassword"));
+                () -> userService.resetPassword(token, "newPassword"));
 
         assertEquals("Invalid or expired token", ex.getMessage());
     }
@@ -100,7 +101,7 @@ class UserRecoveryServiceTest {
         when(userRepository.findByResetPasswordToken(token)).thenReturn(user);
 
         var ex = assertThrows(IllegalArgumentException.class,
-                () -> userRecoveryService.resetPassword(token, "newPassword"));
+                () -> userService.resetPassword(token, "newPassword"));
 
         assertEquals("Invalid or expired token", ex.getMessage());
     }
@@ -113,7 +114,7 @@ class UserRecoveryServiceTest {
         when(userRepository.findByResetPasswordToken(token)).thenReturn(user);
 
         var ex = assertThrows(IllegalArgumentException.class,
-                () -> userRecoveryService.resetPassword(token, "123"));
+                () -> userService.resetPassword(token, "123"));
 
         assertEquals("New password must be at least 6 characters long", ex.getMessage());
     }
@@ -128,7 +129,7 @@ class UserRecoveryServiceTest {
         user.setPassword("oldPassword");
         when(userRepository.findByResetPasswordToken(token)).thenReturn(user);
 
-        userRecoveryService.resetPassword(token, newPassword);
+        userService.resetPassword(token, newPassword);
 
         assertNotNull(user.getPassword());
         assertNull(user.getResetPasswordToken());

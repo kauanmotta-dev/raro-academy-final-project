@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import br.com.raroacademy.rarohardwares.service.user.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -17,12 +19,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import br.com.raroacademy.rarohardwares.domain.user.dto.UpdateUserRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
-import br.com.raroacademy.rarohardwares.service.user.UserUpdateService;
 
 class UserUpdateServiceTest {
 
     @InjectMocks
-    private UserUpdateService userUpdateService;
+    private UserService userService;
 
     @Mock
     private UserRepository userRepository;
@@ -37,7 +38,7 @@ class UserUpdateServiceTest {
         when(userRepository.findByEmail("notfound@example.com")).thenReturn(null);
 
         var ex = assertThrows(IllegalArgumentException.class,
-                () -> userUpdateService.updateUser("notfound@example.com", mock(UpdateUserRequestDTO.class)));
+                () -> userService.updateUser("notfound@example.com", mock(UpdateUserRequestDTO.class)));
 
         assertEquals("User not found", ex.getMessage());
     }
@@ -51,7 +52,7 @@ class UserUpdateServiceTest {
 
         UpdateUserRequestDTO dto = new UpdateUserRequestDTO("New Name", null, null);
 
-        userUpdateService.updateUser("user@example.com", dto);
+        userService.updateUser("user@example.com", dto);
 
         assertEquals("New Name", user.getName());
         verify(userRepository).save(user);
@@ -66,7 +67,7 @@ class UserUpdateServiceTest {
 
         UpdateUserRequestDTO dto = new UpdateUserRequestDTO("ab", null, null);
 
-        userUpdateService.updateUser("user@example.com", dto);
+        userService.updateUser("user@example.com", dto);
 
         assertEquals("Old Name", user.getName());
         verify(userRepository).save(user);
@@ -80,7 +81,7 @@ class UserUpdateServiceTest {
         UpdateUserRequestDTO dto = new UpdateUserRequestDTO(null, "oldpass", null);
 
         var ex = assertThrows(IllegalArgumentException.class,
-                () -> userUpdateService.updateUser("user@example.com", dto));
+                () -> userService.updateUser("user@example.com", dto));
 
         assertEquals("To change the password, provide both current and new password", ex.getMessage());
     }
@@ -93,7 +94,7 @@ class UserUpdateServiceTest {
         UpdateUserRequestDTO dto = new UpdateUserRequestDTO(null, null, "newpass");
 
         var ex = assertThrows(IllegalArgumentException.class,
-                () -> userUpdateService.updateUser("user@example.com", dto));
+                () -> userService.updateUser("user@example.com", dto));
 
         assertEquals("To change the password, provide both current and new password", ex.getMessage());
     }
@@ -108,7 +109,7 @@ class UserUpdateServiceTest {
         UpdateUserRequestDTO dto = new UpdateUserRequestDTO(null, "oldpass", "123");
 
         var ex = assertThrows(IllegalArgumentException.class,
-                () -> userUpdateService.updateUser("user@example.com", dto));
+                () -> userService.updateUser("user@example.com", dto));
 
         assertEquals("The new password must be at least 6 characters long", ex.getMessage());
     }
@@ -123,7 +124,7 @@ class UserUpdateServiceTest {
         UpdateUserRequestDTO dto = new UpdateUserRequestDTO(null, "wrongpass", "newpassword");
 
         var ex = assertThrows(IllegalArgumentException.class,
-                () -> userUpdateService.updateUser("user@example.com", dto));
+                () -> userService.updateUser("user@example.com", dto));
 
         assertEquals("Current password is incorrect", ex.getMessage());
     }
@@ -139,7 +140,7 @@ class UserUpdateServiceTest {
 
         UpdateUserRequestDTO dto = new UpdateUserRequestDTO(null, oldPassword, newPassword);
 
-        userUpdateService.updateUser("user@example.com", dto);
+        userService.updateUser("user@example.com", dto);
 
         assertNotNull(user.getPassword());
         assertNotEquals(oldPassword, user.getPassword());

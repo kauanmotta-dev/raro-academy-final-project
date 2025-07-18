@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import br.com.raroacademy.rarohardwares.service.user.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -15,12 +17,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
-import br.com.raroacademy.rarohardwares.service.user.UserLoginService;
 
 class UserLoginServiceTest {
 
     @InjectMocks
-    private UserLoginService userLoginService;
+    private UserService userService;
 
     @Mock
     private UserRepository userRepository;
@@ -46,7 +47,7 @@ class UserLoginServiceTest {
 
         when(userRepository.findByEmail(email)).thenReturn(user);
 
-        String token = userLoginService.login(email, rawPassword);
+        String token = userService.login(email, rawPassword);
 
         assertNotNull(token);
         assertTrue(token instanceof String && !token.isBlank());
@@ -57,7 +58,7 @@ class UserLoginServiceTest {
         String invalidEmail = "invalid-email";
 
         var exception = assertThrows(IllegalArgumentException.class,
-                () -> userLoginService.login(invalidEmail, "password"));
+                () -> userService.login(invalidEmail, "password"));
 
         assertEquals("Invalid email", exception.getMessage());
     }
@@ -69,7 +70,7 @@ class UserLoginServiceTest {
         when(userRepository.findByEmail(email)).thenReturn(null);
 
         var exception = assertThrows(IllegalArgumentException.class,
-                () -> userLoginService.login(email, "password"));
+                () -> userService.login(email, "password"));
 
         assertEquals("User not found", exception.getMessage());
     }
@@ -84,7 +85,7 @@ class UserLoginServiceTest {
         when(userRepository.findByEmail(email)).thenReturn(user);
 
         var exception = assertThrows(IllegalArgumentException.class,
-                () -> userLoginService.login(email, "password"));
+                () -> userService.login(email, "password"));
 
         assertEquals("Account has not been activated", exception.getMessage());
     }
@@ -102,7 +103,7 @@ class UserLoginServiceTest {
         when(userRepository.findByEmail(email)).thenReturn(user);
 
         var exception = assertThrows(IllegalArgumentException.class,
-                () -> userLoginService.login(email, "wrongPassword"));
+                () -> userService.login(email, "wrongPassword"));
 
         assertEquals("Invalid password", exception.getMessage());
     }
