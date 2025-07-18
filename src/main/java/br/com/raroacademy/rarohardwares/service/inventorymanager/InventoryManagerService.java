@@ -40,7 +40,7 @@ public class InventoryManagerService {
     String userEmail = "gustavo_lucio99@hotmail.com";
 
     // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
-    public List<InventoryManagerResponseDTO> checkMonthlyInventoryDemand() {
+    public List<InventoryManagerResponseDTO> checkInventoryDemand() {
 
         List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware();
 
