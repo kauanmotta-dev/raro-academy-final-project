@@ -1,4 +1,5 @@
 package br.com.raroacademy.rarohardwares.controller.employee;
+
 import br.com.raroacademy.rarohardwares.domain.employee.dto.*;
 import br.com.raroacademy.rarohardwares.service.employee.EmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -12,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -23,8 +25,8 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @Operation(
-        summary = "Create a new employee",
-        description = "Creates an employee using the provided request data"
+            summary = "Create a new employee",
+            description = "Creates an employee using the provided request data"
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Employee successfully created",
@@ -141,7 +143,8 @@ public class EmployeeController {
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Employee successfully deleted"),
-            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content)
+            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content),
+            @ApiResponse(responseCode = "409", description = "Cannot delete employee ID because there are related records", content = @Content)
     })
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteEmployee(@PathVariable Long id) {

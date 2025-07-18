@@ -69,6 +69,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
     }
 
+    @ExceptionHandler(EmployeeDeletionException.class)
+    public ResponseEntity<String> handleEmployeeDeletionException(EmployeeDeletionException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
     @ExceptionHandler(HardwareShipmentNotFoundException.class)
     public ResponseEntity<String> handleShipmentNotFound(HardwareShipmentNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
