@@ -5,6 +5,9 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.address.InvalidRegionException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareTypeNotFoundException;
 import lombok.RequiredArgsConstructor;
 
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
@@ -37,8 +40,11 @@ public class InventoryManagerService {
 
     // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
     public List<InventoryManagerResponseDTO> checkInventoryDemand() {
+
         List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware();
+
         Map<Long, Integer> inventoryIdTypeAndQuantityList = addEachTypeIdQuantity(requiredHardwares);
+        List<InventoryManagerResponseDTO> responseDto = verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
         return verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
     }
 
@@ -67,6 +73,7 @@ public class InventoryManagerService {
                 inventoryIdTypeAndQuantityMap.put(currentIdType, currentQuantity);
             }
         }
+
         return inventoryIdTypeAndQuantityMap;
 
     }
@@ -113,8 +120,11 @@ public class InventoryManagerService {
         Optional<HardwareTypes> entity = hardwareTypesRepository.findById(hardwareTypeId);
         hardwareTypesService.checkForHardwareTypeExistence(entity);
 
-        List<Hardware> availableHardware = hardwareRepository.findByIdType_IdType(hardwareTypeId);
-        List<String> availableHardwaresById = availableHardware.stream().map((hardware) -> hardware.getSerialNumber()).toList(); // OBS.: SERIAL NUMBER NÃO É UMA CHAVE PRIMÁRIA! Tem que mudar a tabela no arquivo Hardware.java pra ficar em linha com o MER. (O número de série identifica um equipamento dentro de uma fabricante, mas como vários equipamentos diferentes são armazenados na tabela Hardware, nada impede que duas fabricantes criem equipamentos com o mesmo número de série)
+        List<Hardware> availableHardware = hardwareRepository.findByIdType_IdTypeAndStatus(hardwareTypeId, HardwareStatus.AVAILABLE);
+        List<String> availableHardwaresById = availableHardware
+                .stream()
+                .map((hardware) -> hardware.getSerialNumber())
+                .toList();
         HardwareAvailabilityResponseDTO response = new HardwareAvailabilityResponseDTO(availableHardware.size(), entity.get(), availableHardwaresById);
         return response;
     }
@@ -126,13 +136,12 @@ public class InventoryManagerService {
             return true;
         }
             return false;
-
     }
 
     public PredictShippingTimeDTO predictShippingTime(Long hardwareShipmentId) {
         Optional<HardwareShipment> predictedShipping = hardwareShipmentRepository.findById(hardwareShipmentId);
         if (predictedShipping.isEmpty()) {
-            throw new RuntimeException("The ID provided does not match any shipment.");
+            throw new HardwareShipmentNotFoundException("The ID provided does not match any shipment.");
         }
         String region = predictedShipping
                 .get()
@@ -159,7 +168,7 @@ public class InventoryManagerService {
                 waitingTimeInDays = 14;
                 break;
             default:
-                throw new RuntimeException("Unspecified Region given.");
+                throw new InvalidRegionException("Unspecified Region given.");
         }
         Boolean isUndergoingSecurityCertification = predictedShipping
                 .get()
@@ -183,11 +192,12 @@ public class InventoryManagerService {
 
     }
 
+
         public InventoryStatisticsResponseDTO getHardwareStatistics (Long hardwareIdType){
 
             HardwareTypes hardwareType = hardwareTypesRepository
                     .findById(hardwareIdType)
-                    .orElseThrow(() -> new RuntimeException("No Hardware type match found for the given ID."));
+                    .orElseThrow(() -> new HardwareTypeNotFoundException("No Hardware type match found for the given ID."));
 
             LocalDate sixMonthsAgo = LocalDate.now().minusMonths(6);
 
@@ -269,5 +279,6 @@ public class InventoryManagerService {
             double result = (double) (totalTimeOfMonths / quantityOfHardware);
             return result;
         }
+
     }
 

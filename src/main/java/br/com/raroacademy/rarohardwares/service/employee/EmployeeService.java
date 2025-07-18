@@ -152,7 +152,7 @@ public class EmployeeService {
 
     public String deleteEmployeeId(Long id) {
         Employee employee = employeeRepository.findById(id)
-                        .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
 
         try {
             employeeRepository.delete(employee);

@@ -3,6 +3,7 @@ package br.com.raroacademy.rarohardwares.controller.employee;
 import br.com.raroacademy.rarohardwares.domain.employee.dto.*;
 import br.com.raroacademy.rarohardwares.service.employee.EmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -25,18 +26,17 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @Operation(
-        summary = "Create a new employee",
-        description = "Creates an employee using the provided request data"
+            summary = "Create a new employee",
+            description = "Creates an employee using the provided request data"
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Employee successfully created",
                     content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class))),
-            @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
-            @ApiResponse(responseCode = "409", description = "Employee with the provided CPF already exists", content = @Content)
+            @ApiResponse(responseCode = "400", description = "Validation error or CPF already exists", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @PostMapping
-    public ResponseEntity<EmployeeResponseDTO> createEmployee(
-            @RequestBody @Valid EmployeeRequestDTO dto) {
+    public ResponseEntity<EmployeeResponseDTO> createEmployee(@RequestBody @Valid EmployeeRequestDTO dto) {
         EmployeeResponseDTO saved = employeeService.createEmployee(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
@@ -45,27 +45,14 @@ public class EmployeeController {
             summary = "Get all employees",
             description = "Retrieves a list of all registered employees"
     )
-    @ApiResponse(responseCode = "200", description = "List retrieved successfully",
-            content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class)))
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List retrieved successfully",
+                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = EmployeeResponseDTO.class)))),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+    })
     @GetMapping
     public ResponseEntity<List<EmployeeResponseDTO>> getAllEmployees() {
-        List<EmployeeResponseDTO> employees = employeeService.getEmployees();
-        return ResponseEntity.ok(employees);
-    }
-
-    @Operation(
-            summary = "Get employees by name",
-            description = "Finds employees whose name contains the provided value"
-    )
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Employees found successfully",
-                    content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class))),
-            @ApiResponse(responseCode = "404", description = "No employee found with the provided name", content = @Content)
-    })
-    @GetMapping("/name/{name}")
-    public ResponseEntity<List<EmployeeResponseDTO>> getEmployeesByName(@PathVariable String name) {
-        List<EmployeeResponseDTO> employees = employeeService.getEmployeeByName(name);
-        return ResponseEntity.ok(employees);
+        return ResponseEntity.ok(employeeService.getEmployees());
     }
 
     @Operation(
@@ -75,66 +62,75 @@ public class EmployeeController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Employee found successfully",
                     content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class))),
-            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content)
+            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @GetMapping("/{id}")
     public ResponseEntity<EmployeeResponseDTO> getEmployeeById(@PathVariable Long id) {
-        EmployeeResponseDTO employee = employeeService.getEmployeeById(id);
-        return ResponseEntity.ok(employee);
+        return ResponseEntity.ok(employeeService.getEmployeeById(id));
+    }
+
+    @Operation(
+            summary = "Get employees by name",
+            description = "Finds employees whose name contains the provided value"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Employees found successfully",
+                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = EmployeeResponseDTO.class)))),
+            @ApiResponse(responseCode = "404", description = "No employee found with the provided name", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+    })
+    @GetMapping("/name/{name}")
+    public ResponseEntity<List<EmployeeResponseDTO>> getEmployeesByName(@PathVariable String name) {
+        return ResponseEntity.ok(employeeService.getEmployeeByName(name));
     }
 
     @Operation(
             summary = "Replace employee data",
-            description = "Replaces name, phone, required hardware and address of an employee"
+            description = "Replaces name, phone, and address of an employee"
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Employee successfully updated",
                     content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
             @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content),
-            @ApiResponse(responseCode = "400", description = "Validation error", content = @Content)
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @PutMapping("/{id}")
-    public ResponseEntity<EmployeeResponseDTO> updateEmployee(
-            @PathVariable Long id,
-            @RequestBody @Valid EmployeeUpdateRequestDTO dto) {
-        EmployeeResponseDTO updated = employeeService.updateEmployeeById(id, dto);
-        return ResponseEntity.ok(updated);
+    public ResponseEntity<EmployeeResponseDTO> updateEmployee(@PathVariable Long id, @RequestBody @Valid EmployeeUpdateRequestDTO dto) {
+        return ResponseEntity.ok(employeeService.updateEmployeeById(id, dto));
     }
 
     @Operation(
             summary = "Reactivate employee",
-            description = "Sets the contract's date for an employee, reactivate them"
+            description = "Sets the contract's start date for an employee and reactivates them"
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Employee successfully reactivated",
                     content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class))),
-            @ApiResponse(responseCode = "400", description = "Invalid start date", content = @Content),
-            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content)
+            @ApiResponse(responseCode = "400", description = "Invalid reactivation date or employee is already active", content = @Content),
+            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @PatchMapping("/{id}/reactive")
-    public ResponseEntity<EmployeeResponseDTO> reactiveEmployee(
-            @PathVariable Long id,
-            @RequestBody @Valid EmployeReactivateDTO dto) {
-        EmployeeResponseDTO updated = employeeService.reactivateEmployeeId(id, dto);
-        return ResponseEntity.ok(updated);
+    public ResponseEntity<EmployeeResponseDTO> reactiveEmployee(@PathVariable Long id, @RequestBody @Valid EmployeReactivateDTO dto) {
+        return ResponseEntity.ok(employeeService.reactivateEmployeeId(id, dto));
     }
 
     @Operation(
             summary = "Inactivate employee",
-            description = "Sets the contract termination date for an employee, inactivating them"
+            description = "Sets the contract termination date for an employee"
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Employee successfully inactivated",
                     content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class))),
             @ApiResponse(responseCode = "400", description = "Invalid termination date", content = @Content),
-            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content)
+            @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @PatchMapping("/{id}/inactive")
-    public ResponseEntity<EmployeeResponseDTO> inactiveEmployee(
-            @PathVariable Long id,
-            @RequestBody @Valid EmployeInactivateDTO dto) {
-        EmployeeResponseDTO updated = employeeService.inactiveEmployeeId(id, dto);
-        return ResponseEntity.ok(updated);
+    public ResponseEntity<EmployeeResponseDTO> inactiveEmployee(@PathVariable Long id, @RequestBody @Valid EmployeInactivateDTO dto) {
+        return ResponseEntity.ok(employeeService.inactiveEmployeeId(id, dto));
     }
 
     @Operation(
@@ -142,13 +138,14 @@ public class EmployeeController {
             description = "Permanently deletes an employee by ID"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "204", description = "Employee successfully deleted"),
+            @ApiResponse(responseCode = "204", description = "Employee successfully deleted", content = @Content),
             @ApiResponse(responseCode = "404", description = "Employee not found", content = @Content),
-            @ApiResponse(responseCode = "409", description = "Cannot delete employee ID because there are related records", content = @Content)
+            @ApiResponse(responseCode = "409", description = "Cannot delete employee due to related records", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteEmployee(@PathVariable Long id) {
-        String message = employeeService.deleteEmployeeId(id);
-        return ResponseEntity.ok(message);
+    public ResponseEntity<Void> deleteEmployee(@PathVariable Long id) {
+        employeeService.deleteEmployeeId(id);
+        return ResponseEntity.noContent().build();
     }
 }
