@@ -3,7 +3,6 @@ package br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -24,6 +23,8 @@ public class Hardware {
     private String specifications;
     private LocalDate dateOutOfCommission;
     private Integer usageTime;
+    private String supplierRegion;
+    private LocalDate purchaseDate;
     @Enumerated(EnumType.STRING)
     private HardwareStatus status;
 

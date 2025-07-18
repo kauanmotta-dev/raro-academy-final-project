@@ -1,18 +1,5 @@
 package br.com.raroacademy.rarohardwares.service.inventorymanager;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.address.InvalidRegionException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareTypeNotFoundException;
-import lombok.RequiredArgsConstructor;
-
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
@@ -22,13 +9,22 @@ import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryManagerResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryStatisticsResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.PredictShippingTimeDTO;
-import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
-import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepository;
-import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
-import br.com.raroacademy.rarohardwares.repository.hardware.RequiredHardwareRepository;
+import br.com.raroacademy.rarohardwares.exceptions.address.InvalidRegionException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareTypeNotFoundException;
+import br.com.raroacademy.rarohardwares.repository.hardware.*;
 import br.com.raroacademy.rarohardwares.service.email.EmailService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -39,11 +35,12 @@ public class InventoryManagerService {
     private final RequiredHardwareRepository requiredHardwareRepository;
     private final HardwareRepository hardwareRepository;
     private final HardwareShipmentRepository hardwareShipmentRepository;
+    private final HardwareMovementRepository hardwareMovementRepository;
     private final EmailService emailService;
     String userEmail = "gustavo_lucio99@hotmail.com";
 
     // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
-    public List<InventoryManagerResponseDTO> checkInventoryDemand() {
+    public List<InventoryManagerResponseDTO> checkMonthlyInventoryDemand() {
 
         List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware();
 
@@ -115,7 +112,7 @@ public class InventoryManagerService {
         if (isThereAnyHardwareToBuy) {
             // Condição de disparo de alerta atingido! Imagino que o méto.do pra mandar e-mail deve receber como argumento um objeto do tipo HardwareTypes pra incluir em algum campo do e-mail que o equipamento X está em falta.
             // usar o méto.do que Stefany está preparando:
-            emailService.notifyNeedForReplenishment(userEmail);
+            emailService.notifyNeedForReplenishment(responseDTOList);
         }
         return responseDTOList;
     }
@@ -155,7 +152,7 @@ public class InventoryManagerService {
                 .get(0)
                 .getRegion();
 
-        Integer waitingTimeInDays;
+        int waitingTimeInDays;
         switch (region) {
             case "Sudeste":
                 waitingTimeInDays = 6;
@@ -190,100 +187,100 @@ public class InventoryManagerService {
         } else {
             daysSpentInTransit = ChronoUnit.DAYS.between(LocalDateTime.now(), predictedShipping.get().getHardwareMovement().getDateTimeRequest());
         }
-            int daysUntilTransitEnd = (int) (waitingTimeInDays - Math.abs(daysSpentInTransit));
+        int daysUntilTransitEnd = (int) (waitingTimeInDays - Math.abs(daysSpentInTransit));
 
-            PredictShippingTimeDTO responseDTO = new PredictShippingTimeDTO(daysUntilTransitEnd);
-            return responseDTO;
-
-    }
-
-
-        public InventoryStatisticsResponseDTO getHardwareStatistics (Long hardwareIdType){
-
-            HardwareTypes hardwareType = hardwareTypesRepository
-                    .findById(hardwareIdType)
-                    .orElseThrow(() -> new HardwareTypeNotFoundException("No Hardware type match found for the given ID."));
-
-            LocalDate sixMonthsAgo = LocalDate.now().minusMonths(6);
-
-            Double avgRestockTime = calculateAverageRestockTime(hardwareIdType, sixMonthsAgo);
-            Double avgConsumptionTime = calculateAverageStockConsumptionTime(hardwareType, sixMonthsAgo);
-            Map<String, Integer> avgShippingTime = getShippingTimeByRegion();
-            Double defectiveRate = calculateDefectiveRate(hardwareIdType);
-
-            return new InventoryStatisticsResponseDTO(
-                    hardwareType.getName(),
-                    avgRestockTime,
-                    avgConsumptionTime,
-                    avgShippingTime,
-                    defectiveRate
-            );
-        }
-
-        private Double calculateAverageRestockTime (Long hardwareTypeId, LocalDate sinceDate){
-            List<Hardware> allHardwaresOfCurrentType = hardwareRepository.findByIdType_IdType(hardwareTypeId);
-            Integer quantityOfHardware = allHardwaresOfCurrentType.size();
-            if (quantityOfHardware == 0) {
-                return 0.0;
-            }
-            List<LocalDate> dateAcquisitionList = allHardwaresOfCurrentType
-                    .stream()
-                    .map((Hardware hardware) -> hardware.getDateAcquisition())
-                    .toList();
-            Integer totalTimeOfMonths = 0;
-            for (int i = 1; i < dateAcquisitionList.size(); i++) {
-                LocalDate startDate = dateAcquisitionList.get(i - 1);
-                LocalDate endDate = dateAcquisitionList.get(i);
-                int diffInMonths = (int) ChronoUnit.MONTHS.between(startDate, endDate);
-                totalTimeOfMonths += diffInMonths;
-            }
-            if (totalTimeOfMonths == 0) {
-                totalTimeOfMonths = 1;
-            }
-            double result = (double) (totalTimeOfMonths / quantityOfHardware);
-            return result;
-        }
-
-        private Map<String, Integer> getShippingTimeByRegion () {
-            Map<String, Integer> waitingTimeByRegion = new HashMap<>();
-            waitingTimeByRegion.put("Sudeste", 6);
-            waitingTimeByRegion.put("Sul", 5);
-            waitingTimeByRegion.put("Centro-Oeste", 8);
-            waitingTimeByRegion.put("Nordeste", 11);
-            waitingTimeByRegion.put("Norte", 14);
-            return waitingTimeByRegion;
-        }
-
-        private Double calculateDefectiveRate (Long hardwareTypeId){
-            long defectiveCount = hardwareRepository.countByIdType_IdTypeAndStatus(hardwareTypeId, HardwareStatus.DAMAGED);
-            long totalCount = hardwareRepository.countByIdType_IdType(hardwareTypeId);
-            if (totalCount == 0) {
-                return 0.0;
-            }
-            return ((double) defectiveCount / totalCount);
-        }
-
-        private Double calculateAverageStockConsumptionTime (HardwareTypes hardwareType, LocalDate sinceDate){
-            // Vida útil de um equipamento --> Média de vidas úteis em todos os equipamentos
-            // Cada equipamento vai ter uma data e uma data de "quebrou"
-            List<Hardware> allHardwaresOfCurrentType = hardwareRepository.findByDateAcquisitionAfterAndIdType(sinceDate, hardwareType);
-            int quantityOfHardware = allHardwaresOfCurrentType.size();
-            if (quantityOfHardware == 0) {
-                throw new RuntimeException("There are no hardware of the given type in this span of time.");
-            }
-
-            int totalTimeOfMonths = 0;
-            for (Hardware hardware : allHardwaresOfCurrentType) {
-                LocalDate dateOutOfComission = hardware.getDateOutOfCommission();
-                LocalDate dateAcquisition = hardware.getDateAcquisition();
-                totalTimeOfMonths += (int) ChronoUnit.MONTHS.between(dateAcquisition, dateOutOfComission);
-            }
-            if (totalTimeOfMonths == 0) {
-                return 9999.9;
-            }
-            double result = (double) (totalTimeOfMonths / quantityOfHardware);
-            return result;
-        }
+        PredictShippingTimeDTO responseDTO = new PredictShippingTimeDTO(daysUntilTransitEnd);
+        return responseDTO;
 
     }
+
+    public InventoryStatisticsResponseDTO getHardwareStatistics(Long hardwareIdType) {
+
+        HardwareTypes hardwareType = hardwareTypesRepository
+                .findById(hardwareIdType)
+                .orElseThrow(() -> new HardwareTypeNotFoundException("No Hardware type match found for the given ID."));
+
+        LocalDate sixMonthsAgo = LocalDate.now().minusMonths(6);
+
+        Double avgRestockTime = calculateAverageRestockTime(hardwareType, sixMonthsAgo);
+        Double avgConsumptionTime = calculateAverageStockConsumptionTime(hardwareType, sixMonthsAgo);
+        Map<String, Integer> avgShippingTime = getShippingTimeByRegion();
+        Double defectiveRate = calculateDefectiveRate(hardwareIdType);
+
+        return new InventoryStatisticsResponseDTO(
+                hardwareType.getName(),
+                avgRestockTime,
+                avgConsumptionTime,
+                avgShippingTime,
+                defectiveRate
+        );
+    }
+
+    private Double calculateAverageRestockTime(HardwareTypes hardwareType, LocalDate sinceDate) {
+        Map<String, List<Hardware>> hardwaresByRegion = new HashMap<>();
+        hardwaresByRegion.put("Sudeste", List.of());
+        hardwaresByRegion.put("Sul", List.of());
+        hardwaresByRegion.put("Centro-Oeste", List.of());
+        hardwaresByRegion.put("Nordeste", List.of());
+        hardwaresByRegion.put("Norte", List.of());
+        List<Hardware> hardwareList = hardwareRepository.findByPurchaseDateAfterAndIdType(sinceDate, hardwareType);
+        int totalAmountOfHardware = hardwareList.size();
+
+        for (Hardware hardware : hardwareList) {
+            String region = hardware.getSupplierRegion();
+            List<Hardware> correctList = hardwaresByRegion.get(region);
+            correctList.add(hardware);
+        }
+
+        Map<String, Integer> regionTimeMap = getShippingTimeByRegion();
+
+        int totalDaysOfAllRegions = 0;
+        for (Map.Entry<String, List<Hardware>> hardwareByRegion : hardwaresByRegion.entrySet()) {
+            String region = hardwareByRegion.getKey();
+            int amountOfHardwareInRegion = hardwareByRegion.getValue().size();
+            int daysOfTheRegion = regionTimeMap.get(region);
+            totalDaysOfAllRegions += (amountOfHardwareInRegion * daysOfTheRegion);
+        }
+
+        double averageOfDaysToRestock = (double) totalDaysOfAllRegions / totalAmountOfHardware;
+
+        return averageOfDaysToRestock;
+    }
+
+    private Map<String, Integer> getShippingTimeByRegion() {
+        Map<String, Integer> waitingTimeByRegion = new HashMap<>();
+        waitingTimeByRegion.put("Sudeste", 6);
+        waitingTimeByRegion.put("Sul", 5);
+        waitingTimeByRegion.put("Centro-Oeste", 8);
+        waitingTimeByRegion.put("Nordeste", 11);
+        waitingTimeByRegion.put("Norte", 14);
+        return waitingTimeByRegion;
+    }
+
+    private Double calculateDefectiveRate(Long hardwareTypeId) {
+        long defectiveCount = hardwareRepository.countByIdType_IdTypeAndStatusIn(hardwareTypeId, List.of(HardwareStatus.DAMAGED, HardwareStatus.MAINTENANCE));
+        long totalCount = hardwareRepository.countByIdType_IdType(hardwareTypeId);
+        if (totalCount == 0) {
+            return 0.0;
+        }
+        return ((double) defectiveCount / totalCount);
+    }
+
+    private Double calculateAverageStockConsumptionTime(HardwareTypes hardwareType, LocalDate sinceDate) {
+        // Pega todos os hardware do tipo x (ex: mouse) que saíram da Raro nos últimos 6 meses --> E dividir por 6
+        List<HardwareShipment> hardwareShipmentList = hardwareShipmentRepository.findShipmentsForAverageStockConsumption(sinceDate.atStartOfDay(), hardwareType);
+        if (hardwareShipmentList.isEmpty()) {
+            return 0.0;
+        }
+
+        double avreageMonthlyHardwareShipment = (double) hardwareShipmentList.size() / 6;
+
+        long currentStock = hardwareRepository.countByIdType_IdTypeAndStatusIn(hardwareType.getIdType(), List.of(HardwareStatus.AVAILABLE));
+        // Vejo quanto tem no estoque hoje
+        // Vejo quanto tempo o que tem no estoque hoje duraria, considerando a média calculada inicialmente
+        double timeToConsumeCurrentStockInMonths = currentStock / avreageMonthlyHardwareShipment;
+        return timeToConsumeCurrentStockInMonths;
+    }
+
+}
 
