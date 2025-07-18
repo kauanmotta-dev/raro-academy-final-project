@@ -6,13 +6,17 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.mapper.HardwareMapper;
 import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareStatusException;
 import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Stack;
 import java.util.stream.Collectors;
+
+import static br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus.*;
 
 @Service
 @RequiredArgsConstructor
@@ -21,7 +25,6 @@ public class HardwareService {
 //    .
 //    .
 //   CALCULAR TEMPO DE USO
-//    encontrar por status
 //    .
 //    .
 
@@ -127,5 +130,20 @@ public class HardwareService {
 
         }
         return hardwares.stream().map(this::responseDTO).toList();
+    }
+
+    public List<HardwareResponseDTO> findByHardwareStatus(HardwareStatus status){
+
+        if (status != AVAILABLE &&
+            status != UNAVAILABLE &&
+            status != MAINTENANCE &&
+            status != DAMAGED &&
+            status != UNDERGOING_SECURITY_CERTIFICATION){
+            throw new HardwareStatusException("Hardware Status is invalid!");
+        }
+
+        List<Hardware> hardwares = hardwareRepository.findByStatus(status);
+
+        return hardwares.stream().map(mapper::toResponse).toList();
     }
 }

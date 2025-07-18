@@ -72,7 +72,7 @@ public class HardwareShipmentService {
 
         for(HardwareShipment shipment : shipments){
             shipment.setHardwareEmployeeReceivedDate(LocalDate.now());
-            if (shipment.getHardwareShippingDate() != null && shipment.getHardwareShippingDate().isAfter(shipment.getHardwareEmployeeReceivedDate())) {
+            if (shipment.getHardwareShippingDate().isAfter(shipment.getHardwareEmployeeReceivedDate())) {
                 log.error("Employee Received date {} is before shipping date {} for shipment ID {}", shipment.getHardwareEmployeeReceivedDate(), shipment.getHardwareShippingDate(), shipment.getId());
                 throw new InvalidDateException("Employee Received date cannot be before shipping date!");
             }
@@ -92,7 +92,7 @@ public class HardwareShipmentService {
 
         for(HardwareShipment shipment : shipments){
             shipment.setHardwareReturnDate(LocalDate.now());
-            if (shipment.getHardwareShippingDate() != null && shipment.getHardwareReturnDate().isAfter(shipment.getHardwareEmployeeReceivedDate())) {
+            if (shipment.getHardwareEmployeeReceivedDate().isAfter(shipment.getHardwareReturnDate())) {
                 log.error("Return date {} is before Employee Received date {} for shipment ID {}", shipment.getHardwareReturnDate(), shipment.getHardwareEmployeeReceivedDate(), shipment.getId());
                 throw new InvalidDateException("Return date cannot be before Employee Received date!");
             }
@@ -112,7 +112,7 @@ public class HardwareShipmentService {
 
         for(HardwareShipment shipment : shipments){
             shipment.setHardwareInstitutionReceivedDate(LocalDate.now());
-            if (shipment.getHardwareShippingDate() != null && shipment.getHardwareReturnDate().isAfter(shipment.getHardwareInstitutionReceivedDate())) {
+            if (shipment.getHardwareReturnDate().isAfter(shipment.getHardwareInstitutionReceivedDate())) {
                 log.error("Institution Received date {} is before return date {} for shipment ID {}", shipment.getHardwareInstitutionReceivedDate(), shipment.getHardwareReturnDate(), shipment.getId());
                 throw new InvalidDateException("Institution Received date cannot be before Return date!");
             }

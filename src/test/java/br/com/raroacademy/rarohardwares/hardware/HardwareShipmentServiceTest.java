@@ -190,9 +190,9 @@ public class HardwareShipmentServiceTest {
     @Test
     void shouldMarkAsHardwareShipmentReturned(){
 
-        shipment1.setHardwareShippingDate(LocalDate.of(2025, 7, 10));
+        shipment1.setHardwareEmployeeReceivedDate(LocalDate.of(2025, 7, 10));
 
-        shipment2.setHardwareShippingDate(LocalDate.of(2025, 7, 10));
+        shipment2.setHardwareEmployeeReceivedDate(LocalDate.of(2025, 7, 10));
 
         List<HardwareShipment> shipments = List.of(shipment1, shipment2);
 
@@ -219,9 +219,9 @@ public class HardwareShipmentServiceTest {
     @Test
     void MarkAsHardwareShipmentReturnedShouldThrowInvalidDateException(){
 
-        shipment1.setHardwareShippingDate(LocalDate.now().plusDays(1));
+        shipment1.setHardwareEmployeeReceivedDate(LocalDate.now().plusDays(1));
 
-        shipment2.setHardwareShippingDate(LocalDate.now().plusDays(1));
+        shipment2.setHardwareEmployeeReceivedDate(LocalDate.now().plusDays(1));
 
         List<HardwareShipment> shipments = List.of(shipment1, shipment2);
 

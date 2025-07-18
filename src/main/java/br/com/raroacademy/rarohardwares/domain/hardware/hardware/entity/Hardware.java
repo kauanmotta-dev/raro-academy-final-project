@@ -6,8 +6,11 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
+import java.util.Map;
 
 @Entity
 @Data
@@ -21,9 +24,14 @@ public class Hardware {
     private String model;
     private String brand;
     private LocalDate dateAcquisition;
-    private String specifications;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private Map<String, String> specifications;
+
     private LocalDate dateOutOfCommission;
     private Integer usageTime;
+
     @Enumerated(EnumType.STRING)
     private HardwareStatus status;
 

@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 
 import java.time.LocalDate;
+import java.util.Map;
 
 public record HardwareRequestDTO(
         @NotBlank(message = "The name cannot be empty!")
@@ -23,6 +24,6 @@ public record HardwareRequestDTO(
         @NotNull(message = "The status must be provided")
         HardwareStatus status,
 
-        String specifications
+        Map<String, String> specifications
         ) {
 }

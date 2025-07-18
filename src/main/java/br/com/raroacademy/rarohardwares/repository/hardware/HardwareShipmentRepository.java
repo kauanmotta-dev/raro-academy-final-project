@@ -11,5 +11,4 @@ import java.util.Optional;
 @Repository
 public interface HardwareShipmentRepository extends JpaRepository<HardwareShipment, Long> {
     List<HardwareShipment> findByHardwareMovement_Id(Long hardwareMovementId);
-    List<HardwareShipment> findDistinctByHardware_IdType_IdTypeAndHardwareShippingAfter(Long typeId, LocalDate date);
 }
