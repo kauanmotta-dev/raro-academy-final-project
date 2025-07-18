@@ -33,7 +33,7 @@ public class HardwareTypesController {
             @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
     })
     @PostMapping
-    public ResponseEntity<HardwareTypesResponseDTO> createNewHardwareType(@RequestBody @Valid HardwareTypesRequestDTO dto) {
+    public ResponseEntity<HardwareTypesResponseDTO> createNewHardwareType (@RequestBody @Valid HardwareTypesRequestDTO dto) {
         HardwareTypesResponseDTO response = hardwareTypesService.createHardwareType(dto);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
@@ -49,7 +49,7 @@ public class HardwareTypesController {
             @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
     })
     @PutMapping("/{ID_type}")
-    public ResponseEntity<HardwareTypesResponseDTO> updateHardwareType(@PathVariable Long ID_type, @RequestBody @Valid HardwareTypesRequestDTO dto) {
+    public ResponseEntity<HardwareTypesResponseDTO> updateHardwareType (@PathVariable Long ID_type,@RequestBody @Valid HardwareTypesRequestDTO dto) {
         HardwareTypesResponseDTO response = hardwareTypesService.updateHardwareTypeById(ID_type, dto);
         return ResponseEntity.ok(response);
     }
