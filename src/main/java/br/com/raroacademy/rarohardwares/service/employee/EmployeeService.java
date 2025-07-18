@@ -91,7 +91,6 @@ public class EmployeeService {
 
         employee.setName(dto.name());
         employee.setPhoneNumber(dto.phoneNumber());
-        employee.setRequiredHardware(dto.requiredHardware());
 
         ViaCepResponseDTO viaCep = addressService.findByCep(dto.zipCode());
         AddressResponseDTO addressDTO = addressMapper.toAddressResponseDTO(viaCep);

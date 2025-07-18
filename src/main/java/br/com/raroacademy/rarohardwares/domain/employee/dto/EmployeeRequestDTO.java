@@ -41,11 +41,11 @@ public record EmployeeRequestDTO(
                 message = "Invalid phone number format. Use (99) 99999-9999 or (99) 9999-9999"
         )
         @Schema(description = "Employee's contact phone number", example = "(11) 98765-4321")
-        String phoneNumber,
+        String phoneNumber
 
-        @NotBlank
-        @Schema(description = "List of hardware required for the employee to perform their work", example = "Laptop, Monitor, iPhone")
-        String requiredHardware
+//        @NotBlank
+//        @Schema(description = "List of hardware required for the employee to perform their work", example = "Laptop, Monitor, iPhone")
+//        String requiredHardware
 ) {
 }
 
