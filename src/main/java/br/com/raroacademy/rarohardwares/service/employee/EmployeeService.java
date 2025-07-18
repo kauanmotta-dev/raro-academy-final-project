@@ -8,11 +8,13 @@ import br.com.raroacademy.rarohardwares.domain.address.mapper.AddressMapper;
 import br.com.raroacademy.rarohardwares.domain.employee.dto.*;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.employee.mapper.EmployeeMapper;
-import br.com.raroacademy.rarohardwares.exceptions.employee.*;
+import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeAlreadyExistsException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeReactivationException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractDateException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.service.address.AddressService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -155,11 +157,6 @@ public class EmployeeService {
         Employee employee = employeeRepository.findById(id)
                         .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
 
-        try {
-            employeeRepository.delete(employee);
-        } catch (DataIntegrityViolationException ex) {
-            throw new EmployeeDeletionException("Cannot delete employee with ID " + id + " because there are related records.");
-        }
         employeeRepository.delete(employee);
         return "Employee has been deleted";
     }

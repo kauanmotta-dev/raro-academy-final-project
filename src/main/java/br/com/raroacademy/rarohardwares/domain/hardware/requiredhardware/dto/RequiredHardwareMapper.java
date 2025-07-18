@@ -3,6 +3,8 @@ package br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.dto;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
 import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.RequiredHardware;
+import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareTypeNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,12 +25,12 @@ public class RequiredHardwareMapper {
         RequiredHardware entity = new RequiredHardware();
         Optional<Employee> employee = employeeRepository.findById(dto.idEmployee());
         if (employee.isEmpty()) {
-            throw new RuntimeException("The informed Employee ID does not exist");
+            throw new EmployeeNotFoundException("The informed Employee ID does not exist");
         }
         entity.setIdEmployee(employee.get());
         Optional<HardwareTypes> hardwareType = hardwareTypesRepository.findById(dto.idType());
         if (hardwareType.isEmpty()) {
-            throw new RuntimeException("The informed Hardware Type ID does not exist");
+            throw new HardwareTypeNotFoundException("The informed Hardware Type ID does not exist");
         }
         entity.setIdHardwareTypes(hardwareType.get());
         entity.setQuantityNeeded(dto.quantityNeeded());

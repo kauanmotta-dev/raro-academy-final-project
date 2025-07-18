@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.config.security;
+package br.com.raroacademy.rarohardwares.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
