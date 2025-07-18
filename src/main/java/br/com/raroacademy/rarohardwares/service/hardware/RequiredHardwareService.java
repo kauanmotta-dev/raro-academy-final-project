@@ -8,6 +8,7 @@ import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.dto.Req
 import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.dto.RequiredHardwareRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.dto.RequiredHardwareResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.RequiredHardware;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.RequiredHardwareNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.RequiredHardwareRepository;
@@ -56,7 +57,7 @@ public class RequiredHardwareService {
 
     public void checkForRequiredHardwareExistence(Optional<RequiredHardware> entity) {
         if (entity.isEmpty()) {
-            throw new RuntimeException("The informed Required Hardware ID does not exist");
+            throw new RequiredHardwareNotFoundException("The informed Required Hardware ID does not exist");
         }
     }
 }

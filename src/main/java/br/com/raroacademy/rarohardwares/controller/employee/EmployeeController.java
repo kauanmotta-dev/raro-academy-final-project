@@ -25,8 +25,8 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @Operation(
-        summary = "Create a new employee",
-        description = "Creates an employee using the provided request data"
+            summary = "Create a new employee",
+            description = "Creates an employee using the provided request data"
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Employee successfully created",
