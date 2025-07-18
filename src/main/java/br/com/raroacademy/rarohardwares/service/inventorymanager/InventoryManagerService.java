@@ -1,15 +1,5 @@
 package br.com.raroacademy.rarohardwares.service.inventorymanager;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.*;
-
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.address.InvalidRegionException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareTypeNotFoundException;
-import lombok.RequiredArgsConstructor;
-
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
@@ -31,10 +21,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -117,10 +104,7 @@ public class InventoryManagerService {
             }
         });
 
-        boolean isThereAnyHardwareToBuy = responseDTOList.size() > 0;
-        if (isThereAnyHardwareToBuy) {
-            // Condição de disparo de alerta atingido! Imagino que o méto.do pra mandar e-mail deve receber como argumento um objeto do tipo HardwareTypes pra incluir em algum campo do e-mail que o equipamento X está em falta.
-            // usar o méto.do que Stefany está preparando:
+        if (responseDTOList.size() > 0) {
             emailService.notifyNeedForReplenishment(responseDTOList);
         }
         return responseDTOList;
