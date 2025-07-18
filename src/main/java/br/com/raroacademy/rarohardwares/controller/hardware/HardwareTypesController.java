@@ -88,5 +88,4 @@ public class HardwareTypesController {
         HardwareTypesResponseDTO hardwareType = hardwareTypesService.findHardwareTypeById(ID_type);
         return ResponseEntity.ok(hardwareType);
     }
-
 }
