@@ -3,10 +3,7 @@ package br.com.raroacademy.rarohardwares.service.inventorymanager;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
 import br.com.raroacademy.rarohardwares.exceptions.address.InvalidRegionException;
@@ -40,7 +37,6 @@ public class InventoryManagerService {
     private final HardwareRepository hardwareRepository;
     private final HardwareShipmentRepository hardwareShipmentRepository;
     private final EmailService emailService;
-    String userEmail = "gustavo_lucio99@hotmail.com";
 
     // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
     public List<InventoryManagerResponseDTO> checkInventoryDemand() {
@@ -48,8 +44,8 @@ public class InventoryManagerService {
         List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware();
 
         Map<Long, Integer> inventoryIdTypeAndQuantityList = addEachTypeIdQuantity(requiredHardwares);
-        List<InventoryManagerResponseDTO> responseDto = verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList, userEmail);
-        return responseDto;
+        List<InventoryManagerResponseDTO> responseDto = verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
+        return verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
     }
 
 
@@ -82,8 +78,8 @@ public class InventoryManagerService {
 
     }
 
-    private List<InventoryManagerResponseDTO> verifyIfTypeIdStockMeetsDemand(Map<Long, Integer> inventoryIdTypeAndQuantityMap, String userEmail) {
-        List<InventoryManagerResponseDTO> responseDTOList = List.of();
+    private List<InventoryManagerResponseDTO> verifyIfTypeIdStockMeetsDemand(Map<Long, Integer> inventoryIdTypeAndQuantityMap) {
+        List<InventoryManagerResponseDTO> responseDTOList = new ArrayList<>();
 
         inventoryIdTypeAndQuantityMap.entrySet().forEach((Map.Entry<Long, Integer> eachOne) -> {
             Long type_id = eachOne.getKey();
@@ -115,7 +111,7 @@ public class InventoryManagerService {
         if (isThereAnyHardwareToBuy) {
             // Condição de disparo de alerta atingido! Imagino que o méto.do pra mandar e-mail deve receber como argumento um objeto do tipo HardwareTypes pra incluir em algum campo do e-mail que o equipamento X está em falta.
             // usar o méto.do que Stefany está preparando:
-            emailService.notifyNeedForReplenishment(userEmail);
+            emailService.notifyNeedForReplenishment(responseDTOList);
         }
         return responseDTOList;
     }
@@ -138,9 +134,8 @@ public class InventoryManagerService {
         boolean isMinimumStockEnough = dto.availableAmount() - quantityNeeded >= minimumStock;
         if (!isMinimumStockEnough) {
             return true;
-        } else {
-            return false;
         }
+            return false;
     }
 
     public PredictShippingTimeDTO predictShippingTime(Long hardwareShipmentId) {
