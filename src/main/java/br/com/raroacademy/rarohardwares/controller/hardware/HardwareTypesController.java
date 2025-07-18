@@ -31,6 +31,7 @@ public class HardwareTypesController {
             @ApiResponse(responseCode = "201", description = "Hardware Type successfully created",
                     content = @Content(schema = @Schema(implementation = HardwareTypesResponseDTO.class))),
             @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @PostMapping
     public ResponseEntity<HardwareTypesResponseDTO> createNewHardwareType (@RequestBody @Valid HardwareTypesRequestDTO dto) {
@@ -47,6 +48,7 @@ public class HardwareTypesController {
                     content = @Content(schema = @Schema(implementation = HardwareTypesResponseDTO.class))),
             @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
             @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @PutMapping("/{ID_type}")
     public ResponseEntity<HardwareTypesResponseDTO> updateHardwareType (@PathVariable Long ID_type,@RequestBody @Valid HardwareTypesRequestDTO dto) {
@@ -61,6 +63,7 @@ public class HardwareTypesController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Hardware Type successfully deleted", content = @Content),
             @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @DeleteMapping("/{ID_type}")
     public ResponseEntity<Void> deleteHardwareType(@PathVariable Long ID_type) {
@@ -78,11 +81,11 @@ public class HardwareTypesController {
                     content = @Content(schema = @Schema(implementation = HardwareTypesResponseDTO.class))
             ),
             @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @GetMapping("/{ID_type}")
     public ResponseEntity<HardwareTypesResponseDTO> getHardwareType(@PathVariable Long ID_type) {
         HardwareTypesResponseDTO hardwareType = hardwareTypesService.findHardwareTypeById(ID_type);
         return ResponseEntity.ok(hardwareType);
     }
-
 }

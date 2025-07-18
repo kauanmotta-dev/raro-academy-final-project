@@ -37,6 +37,7 @@ public class InventoryManagerController {
             ),
             @ApiResponse(responseCode = "400", description = "There was no valid user email to inform the need to buy", content = @Content),
             @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @GetMapping("/stock")
     public ResponseEntity<List<InventoryManagerResponseDTO>> checkStock() {
@@ -55,6 +56,7 @@ public class InventoryManagerController {
             ),
             @ApiResponse(responseCode = "404", description = "Hardware Shipment not found error", content = @Content),
             @ApiResponse(responseCode = "400", description = "Invalid Region exception", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @GetMapping("/shipment/{Shipment_Id}")
     public ResponseEntity<PredictShippingTimeDTO> predictShippingTime(@PathVariable Long Shipment_Id) {
@@ -71,6 +73,7 @@ public class InventoryManagerController {
                     content = @Content(schema = @Schema(implementation = InventoryStatisticsResponseDTO.class))
             ),
             @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @GetMapping("/statistics/{id_type}")
     public ResponseEntity<InventoryStatisticsResponseDTO> getStatisticsByTypeId(@PathVariable Long id_type) {

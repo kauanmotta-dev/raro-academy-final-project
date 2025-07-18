@@ -24,10 +24,10 @@ public class RequiredHardwareController {
             description = "Retrieves the request for a type of hardware using the provided request data"
     )
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Required Hardware successfully retrieved", content = @Content),
-            @ApiResponse(responseCode = "404", description = "Required Hardware not found error",
-                    content = @Content(schema = @Schema(implementation = RequiredHardwareResponseDTO.class))
-            ),
+            @ApiResponse(responseCode = "200", description = "Required Hardware successfully retrieved",
+                    content = @Content(schema = @Schema(implementation = RequiredHardwareResponseDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Required Hardware not found error",content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @GetMapping("/{requiredHardwareId}")
     public ResponseEntity<RequiredHardwareResponseDTO> findRequiredHardwareById(@PathVariable Long requiredHardwareId) {
@@ -43,6 +43,7 @@ public class RequiredHardwareController {
             @ApiResponse(responseCode = "201", description = "Required Hardware successfully created",
                     content = @Content(schema = @Schema(implementation = RequiredHardwareResponseDTO.class))),
             @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @PostMapping
     public ResponseEntity<RequiredHardwareResponseDTO> createRequiredHardware(@RequestBody @Valid RequiredHardwareRequestDTO requiredHardwareRequestDTO) {
@@ -61,6 +62,7 @@ public class RequiredHardwareController {
             @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
             @ApiResponse(responseCode = "404", description = "Employee not found error", content = @Content),
             @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @PutMapping("/{requiredHardwareId}")
     public ResponseEntity<RequiredHardwareResponseDTO> updateRequiredHardware(
@@ -78,6 +80,7 @@ public class RequiredHardwareController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Required Hardware successfully deleted", content = @Content),
             @ApiResponse(responseCode = "404", description = "Required Hardware not found error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @DeleteMapping("/{requiredHardwareId}")
     public ResponseEntity<Void> deleteRequiredHardware(@PathVariable Long requiredHardwareId) {

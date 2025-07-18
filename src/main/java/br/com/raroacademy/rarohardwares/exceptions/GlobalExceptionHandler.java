@@ -1,10 +1,7 @@
 package br.com.raroacademy.rarohardwares.exceptions;
 
 import br.com.raroacademy.rarohardwares.exceptions.address.InvalidZipCodeException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeAlreadyExistsException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeReactivationException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractDateException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.*;
 import br.com.raroacademy.rarohardwares.exceptions.hardware.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
