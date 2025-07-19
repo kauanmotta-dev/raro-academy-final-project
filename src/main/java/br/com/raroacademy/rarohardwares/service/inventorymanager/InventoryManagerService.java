@@ -42,7 +42,7 @@ public class InventoryManagerService {
 
         Map<Long, Integer> inventoryIdTypeAndQuantityList = addEachTypeIdQuantity(requiredHardwares);
         List<InventoryManagerResponseDTO> responseDto = verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
-        return verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
+        return responseDto;
     }
 
 
@@ -93,6 +93,8 @@ public class InventoryManagerService {
                     Integer amountToBuy = dto.hardwareTypes().getMinimumStock() - currentStock;
                     InventoryManagerResponseDTO hardwareTypeDTO = new InventoryManagerResponseDTO(type_id, dto.hardwareTypes().getName(), dto.availableAmount(), amountToBuy);
                     responseDTOList.add(hardwareTypeDTO);
+                } else {
+
                 }
 
             } else {
@@ -125,11 +127,11 @@ public class InventoryManagerService {
 
     private boolean isMinimumStockEnforcedForTypeId(HardwareAvailabilityResponseDTO dto, Integer quantityNeeded) {
         Integer minimumStock = dto.hardwareTypes().getMinimumStock();
-        boolean isMinimumStockEnough = dto.availableAmount() - quantityNeeded >= minimumStock;
+        boolean isMinimumStockEnough = ((dto.availableAmount() - quantityNeeded) >= minimumStock);
         if (!isMinimumStockEnough) {
-            return true;
-        }
             return false;
+        }
+            return true;
     }
 
     public PredictShippingTimeDTO predictShippingTime(Long hardwareShipmentId) {
