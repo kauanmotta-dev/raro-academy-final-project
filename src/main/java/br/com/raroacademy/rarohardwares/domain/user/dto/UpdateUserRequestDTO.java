@@ -7,7 +7,7 @@ public record UpdateUserRequestDTO(
     @Schema(description = "User name", example = "Lucas Silva")
     String name,
 
-    @Schema(description = "User oldpassword", example = "Oldsecretkey")
+    @Schema(description = "User old password", example = "Oldsecretkey")
     String oldPassword,
 
     @Schema(description = "User new password", example = "Newsecretkey")

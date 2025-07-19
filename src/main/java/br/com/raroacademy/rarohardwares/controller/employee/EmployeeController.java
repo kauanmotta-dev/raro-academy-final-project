@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -26,8 +27,9 @@ public class EmployeeController {
 
     @Operation(
         summary = "Create a new employee",
-        description = "Creates an employee using the provided request data"
+        description = "Creates an employee using the provided request data,"
     )
+
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Employee successfully created",
                     content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class))),
@@ -70,7 +72,8 @@ public class EmployeeController {
 
     @Operation(
             summary = "Get employee by ID",
-            description = "Retrieves an employee using the provided ID"
+            description = "Retrieves an employee using the provided ID",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Employee found successfully",
