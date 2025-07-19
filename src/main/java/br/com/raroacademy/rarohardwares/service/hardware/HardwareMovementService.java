@@ -18,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -85,7 +85,7 @@ public class HardwareMovementService {
         hardwareMovement.setHardware(hardwares);
         hardwareMovement.setEmployee(employee);
         hardwareMovement.setType(dto.type());
-        hardwareMovement.setDateTimeRequest(LocalDateTime.now());
+        hardwareMovement.setDateTimeRequest(LocalDate.now());
         hardwareMovement.setObservation(dto.observation());
 
         hardwareMovementRepository.save(hardwareMovement);
@@ -172,7 +172,7 @@ public class HardwareMovementService {
         hardwareMovement.setHardware(hardwares);
         hardwareMovement.setType(updateRequest.type());
         hardwareMovement.setObservation(updateRequest.observation());
-        hardwareMovement.setDateTimeRequest(LocalDateTime.now());
+        hardwareMovement.setDateTimeRequest(LocalDate.now());
 
         hardwareMovementRepository.save(hardwareMovement);
         log.info("Hardware movement updated successfully, ID: {}", hardwareMovement.getId());
