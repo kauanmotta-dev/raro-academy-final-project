@@ -28,19 +28,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class HardwareMovementService {
 
-
-//    .
-//    .
-//    Tempo De Uso
-//    movimentaçõea ativas
-//    UPDATE DE OUTRA PESSOA
-//    enviar para funcionario off
-//    enviar dois para um
-//    verificar estoque
-//    .
-//    .
-
-
     private final EmployeeRepository employeeRepository;
     private final HardwareRepository hardwareRepository;
     private final HardwareMovementRepository hardwareMovementRepository;
@@ -52,8 +39,12 @@ public class HardwareMovementService {
         Employee employee = employeeRepository.findByCpf(dto.employeeCPF())
                 .orElseThrow(() -> {
                     log.error("Employee with CPF {} not found", dto.employeeCPF());
-                    return new br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException("Employee not found!");
+                    return new EmployeeNotFoundException("Employee not found!");
                 });
+
+        if (employee.isInactive()){
+            throw new EmployeeNotFoundException("The Employee {} is inactive");
+        }
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumberIn(dto.hardwareSerialNumber());
 
@@ -149,7 +140,6 @@ public class HardwareMovementService {
     public HardwareMovementResponseDTO updateHardwareMovement(Long hardwareMovementId, HardwareMovementRequestDTO updateRequest) {
         log.info("Updating hardware movement with ID: {}", hardwareMovementId);
 
-
         HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
                 .orElseThrow(() -> {
                     log.error("Movement with ID {} not found for update", hardwareMovementId);
@@ -161,6 +151,9 @@ public class HardwareMovementService {
                     log.error("Employee with CPF {} not found for update", updateRequest.employeeCPF());
                     return new EmployeeNotFoundException("Employee with CPF " + updateRequest.employeeCPF() + " not found!");
                 });
+        if (employee.isInactive()){
+            throw new EmployeeNotFoundException("The Employee {} is inactive");
+        }
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumberIn(updateRequest.hardwareSerialNumber());
         Set<String> foundSerials = hardwares.stream().map(Hardware::getSerialNumber).collect(Collectors.toSet());

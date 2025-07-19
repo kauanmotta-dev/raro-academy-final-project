@@ -2,53 +2,65 @@ package br.com.raroacademy.rarohardwares.controller.hardware;
 
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareShipmentService;
-import org.springframework.beans.factory.annotation.Autowired;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/hardware-movement/{hardware-movement-id}")
+@RequestMapping("/hardware-shipment/{hardwareMovementId}")
+@RequiredArgsConstructor
+@Tag(name = "Hardware Shipment", description = "Manage equipment shipment receiving and returning")
 public class HardwareShipmentController {
 
-    @Autowired
-    private HardwareShipmentService hardwareShipmentService;
+    private final HardwareShipmentService hardwareShipmentService;
 
-    // Esse Post serve pro usuário registrar que os equipamentos chegaram até o endereço do colaborador.
-    @PostMapping("/receive")
-    public ResponseEntity<Void> markAsReceived(@PathVariable Long hardwareMovementId) {
-        hardwareShipmentService.markAsHardwareShipmentReceived(hardwareMovementId); // definir nome do méto.do depois!
+    @PostMapping("/employeeReceive")
+    @Operation(summary = "Mark a hardware shipment as received by Employee")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Hardware movement has been marked as received"),
+            @ApiResponse(responseCode = "404", description = "Hardware Movement not found")
+    })
+    public ResponseEntity<Void> markAsEmployeeReceived(@PathVariable Long hardwareMovementId) {
+        hardwareShipmentService.markAsHardwareShipmentEmployeeReceived(hardwareMovementId);
         return ResponseEntity.ok().build();
     }
 
-    // Se o colaborador tiver que efetuar a devolução de um equipamento, é por esse Post que isso será registrado.
-//-----------------------------------------------------------------------------------------------------------------------------------------------------------------
-//    //PORQUE DOS PARAMETROS ADICIONAIS?
-//    @PostMapping("/return")
-//    public ResponseEntity<Void> markAsReturned(@PathVariable Long hardwareMovementId, @RequestBody ReturnRequestDTO returnRequest) {
-//        hardwareShipmentService.markAsReturned(hardwareMovementId, returnRequest.getLoanedHardwareRegistryIds()); // definir nome do méto.do depois!
-//        return ResponseEntity.ok().build();
-//    }
     @PostMapping("/return")
+    @Operation(summary = "Mark a hardware shipment as returned")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Hardware movement has been marked as returned"),
+            @ApiResponse(responseCode = "404", description = "Hardware Movement not found")
+    })
     public ResponseEntity<Void> markAsReturned(@PathVariable Long hardwareMovementId) {
         hardwareShipmentService.markAsHardwareShipmentReturned(hardwareMovementId);
         return ResponseEntity.ok().build();
     }
-//-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    //TIRAR DUVIDAS SOBRE O METADO
-//    @GetMapping("/{hardwareMovementId}")
-//    public ResponseEntity<HardwareMovementResponseDTO> getLoanById(@PathVariable Long hardwareMovementId) {
-//        return HardwareShipmentController.this.hardwareShipmentService.getLoanById(hardwareMovementId)
-//                .map(loan -> new ResponseEntity<>(loan, HttpStatus.OK))
-//                .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
-//    }
-    //PRECISA DE UM HANDLER
+    @PostMapping("/institutionReceive")
+    @Operation(summary = "Mark a hardware shipment as received by Institution")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Hardware movement has been marked as received"),
+            @ApiResponse(responseCode = "404", description = "Hardware Movement not found")
+    })
+    public ResponseEntity<Void> markAsInstitutionReceived(@PathVariable Long hardwareMovementId) {
+        hardwareShipmentService.markAsHardwareShipmentInstitutionReceived(hardwareMovementId);
+        return ResponseEntity.ok().build();
+    }
+
     @GetMapping
+    @Operation(summary = "Get all hardware shipments by hardware movement ID")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Hardware movement registered successfully"),
+            @ApiResponse(responseCode = "404", description =  "List of hardware movements returned successfully")
+    })
     public ResponseEntity<List<HardwareShipmentResponseDTO>> getHardwareShipmentByHardwareMovementId(@PathVariable Long hardwareMovementId) {
         List<HardwareShipmentResponseDTO> responseDTO = hardwareShipmentService.getHardwareShipmentByHardwareMovementId(hardwareMovementId);
-                return ResponseEntity.ok(responseDTO);
+        return ResponseEntity.ok(responseDTO);
     }
-//-------------------------------------------------------------------------------------
 }

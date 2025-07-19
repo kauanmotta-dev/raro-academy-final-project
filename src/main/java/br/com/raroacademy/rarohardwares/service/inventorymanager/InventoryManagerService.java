@@ -1,5 +1,15 @@
 package br.com.raroacademy.rarohardwares.service.inventorymanager;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import lombok.RequiredArgsConstructor;
+
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
@@ -174,7 +184,7 @@ public class InventoryManagerService {
         }
 
         long daysSpentInTransit = 0;
-        Boolean isTransitInbound = predictedShipping.get().getHardwareShipping() != null;
+        Boolean isTransitInbound = predictedShipping.get().getHardwareShippingDate() != null;
         if (isTransitInbound) {
             daysSpentInTransit = ChronoUnit.DAYS.between(LocalDate.now(), predictedShipping.get().getHardwareShipping());
         } else {
