@@ -159,7 +159,6 @@ public class EmployeeService {
         } catch (DataIntegrityViolationException ex) {
             throw new EmployeeDeletionException("Cannot delete employee with ID " + id + " because there are related records.");
         }
-        employeeRepository.delete(employee);
         return "Employee has been deleted";
     }
 }

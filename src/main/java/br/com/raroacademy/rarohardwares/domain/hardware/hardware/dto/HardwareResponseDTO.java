@@ -11,7 +11,6 @@ public record HardwareResponseDTO(
         String brand,
         LocalDate dateAcquisition,
         String specifications,
-        Integer usageTime,
         HardwareStatus status
 ) {
 }
