@@ -1,8 +1,12 @@
 package br.com.raroacademy.rarohardwares.domain.user.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 public record UserResponseDTO(
-        long id,
+
+        @Schema(description = "User name", example = "Lucas Silva")
         String name,
-        String email
-) {
-}
+
+        @Schema(description = "User password", example = "Secretkey")
+         String password
+){}
