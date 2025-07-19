@@ -175,7 +175,7 @@ class InventoryManagerServiceTests {
                 shipment.setEmployee(employee);
                 shipment.setHardware(hardware);
                 shipment.setHardwareMovement(movement);
-                shipment.setHardwareShipping(null);
+                shipment.setHardwareShippingDate(null);
 
                 when(hardwareShipmentRepository.findById(1L)).thenReturn(Optional.of(shipment));
 
@@ -197,7 +197,7 @@ class InventoryManagerServiceTests {
                 HardwareShipment shipment = new HardwareShipment();
                 shipment.setEmployee(employee);
                 shipment.setHardware(hardware);
-                shipment.setHardwareShipping(LocalDate.now().minusDays(4));
+                shipment.setHardwareShippingDate(LocalDate.now().minusDays(4));
 
                 when(hardwareShipmentRepository.findById(1L)).thenReturn(Optional.of(shipment));
 
@@ -225,7 +225,7 @@ class InventoryManagerServiceTests {
                 shipment.setEmployee(employee);
                 shipment.setHardware(hardware);
                 shipment.setHardwareMovement(movement);
-                shipment.setHardwareShipping(null);
+                shipment.setHardwareShippingDate(null);
 
                 when(hardwareShipmentRepository.findById(1L)).thenReturn(Optional.of(shipment));
 

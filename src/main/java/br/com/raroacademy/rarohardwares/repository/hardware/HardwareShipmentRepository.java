@@ -1,9 +1,10 @@
 package br.com.raroacademy.rarohardwares.repository.hardware;
 
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -23,4 +24,5 @@ public interface HardwareShipmentRepository extends JpaRepository<HardwareShipme
             LocalDate dateTimeRequest,
             HardwareTypes hardwareType
     );
+    List<Hardware> findByIdType_IdTypeAndStatus(Long hardwareTypeId, HardwareStatus status);
 }

@@ -16,7 +16,8 @@ public interface HardwareRepository extends JpaRepository<Hardware, String> {
 
     List<Hardware> findByIdType_IdType(Long hardwareTypeId);
 
-    long countByIdType_IdTypeAndStatus(Long typeId, HardwareStatus status);
+
+    List<Hardware> findByIdType_IdTypeAndStatus(Long hardwareTypeId, HardwareStatus status);
 
     long countByIdType_IdTypeAndStatusIn(Long typeId, List<HardwareStatus> status);
 
