@@ -19,7 +19,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 
@@ -177,9 +176,9 @@ public class InventoryManagerService {
         long daysSpentInTransit = 0;
         Boolean isTransitInbound = predictedShipping.get().getHardwareShipping() != null;
         if (isTransitInbound) {
-            daysSpentInTransit = ChronoUnit.DAYS.between(LocalDateTime.now(), predictedShipping.get().getHardwareShipping());
+            daysSpentInTransit = ChronoUnit.DAYS.between(LocalDate.now(), predictedShipping.get().getHardwareShipping());
         } else {
-            daysSpentInTransit = ChronoUnit.DAYS.between(LocalDateTime.now(), predictedShipping.get().getHardwareMovement().getDateTimeRequest());
+            daysSpentInTransit = ChronoUnit.DAYS.between(LocalDate.now(), predictedShipping.get().getHardwareMovement().getDateTimeRequest());
         }
         int daysUntilTransitEnd = (int) (waitingTimeInDays - Math.abs(daysSpentInTransit));
 
@@ -262,7 +261,7 @@ public class InventoryManagerService {
 
     private Double calculateAverageStockConsumptionTime(HardwareTypes hardwareType, LocalDate sinceDate) {
         // Pega todos os hardware do tipo x (ex: mouse) que saíram da Raro nos últimos 6 meses --> E dividir por 6
-        List<HardwareShipment> hardwareShipmentList = hardwareShipmentRepository.findShipmentsForAverageStockConsumption(sinceDate.atStartOfDay(), hardwareType);
+        List<HardwareShipment> hardwareShipmentList = hardwareShipmentRepository.findShipmentsForAverageStockConsumption(LocalDate.from(sinceDate.atStartOfDay()), hardwareType);
         if (hardwareShipmentList.isEmpty()) {
             return 0.0;
         }
