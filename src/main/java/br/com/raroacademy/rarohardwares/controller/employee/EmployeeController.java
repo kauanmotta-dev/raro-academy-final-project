@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -27,8 +28,10 @@ public class EmployeeController {
 
     @Operation(
             summary = "Create a new employee",
-            description = "Creates an employee using the provided request data"
+            description = "Creates an employee using the provided request data",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
+
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Employee successfully created",
                     content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class))),
@@ -43,7 +46,8 @@ public class EmployeeController {
 
     @Operation(
             summary = "Get all employees",
-            description = "Retrieves a list of all registered employees"
+            description = "Retrieves a list of all registered employees",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "List retrieved successfully",
@@ -57,7 +61,8 @@ public class EmployeeController {
 
     @Operation(
             summary = "Get employee by ID",
-            description = "Retrieves an employee using the provided ID"
+            description = "Retrieves an employee using the provided ID",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Employee found successfully",
@@ -72,7 +77,8 @@ public class EmployeeController {
 
     @Operation(
             summary = "Get employees by name",
-            description = "Finds employees whose name contains the provided value"
+            description = "Finds employees whose name contains the provided value",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Employees found successfully",
@@ -87,7 +93,8 @@ public class EmployeeController {
 
     @Operation(
             summary = "Replace employee data",
-            description = "Replaces name, phone, and address of an employee"
+            description = "Replaces name, phone, and address of an employee",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Employee successfully updated",
@@ -103,7 +110,8 @@ public class EmployeeController {
 
     @Operation(
             summary = "Reactivate employee",
-            description = "Sets the contract's start date for an employee and reactivates them"
+            description = "Sets the contract's start date for an employee and reactivates them",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Employee successfully reactivated",
@@ -119,7 +127,8 @@ public class EmployeeController {
 
     @Operation(
             summary = "Inactivate employee",
-            description = "Sets the contract termination date for an employee"
+            description = "Sets the contract termination date for an employee",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Employee successfully inactivated",
@@ -135,7 +144,8 @@ public class EmployeeController {
 
     @Operation(
             summary = "Delete employee",
-            description = "Permanently deletes an employee by ID"
+            description = "Permanently deletes an employee by ID",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Employee successfully deleted", content = @Content),

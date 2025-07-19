@@ -24,9 +24,10 @@ public class EmailService {
             Hello,
             
             We received your password reset request.
-            Click the link below to reset your password. The link is valid for 2 hours:
+            Use the Token below to reset your password, The token is valid for 2 hours.
             
             %s
+            
             
             If you did not request this, please ignore this email.
             """;
@@ -35,7 +36,7 @@ public class EmailService {
     private static final String CONFIRMATION_BODY_TEMPLATE = """
             Hello %s,
             
-            Thank you for registering! Please activate your account by clicking the link below:
+            Thank you for registering! Please activate your account with the token below:
             
             %s
             
@@ -52,8 +53,6 @@ public class EmailService {
             Please restock as soon as possible.
             """;
 
-    private static final String RECOVERY_URL = "http://127.0.0.1:8081/user/reset-password?resetToken=";
-    private static final String CONFIRMATION_URL = "http://127.0.0.1:8081/user/confirm?token=";
 
     private final JavaMailSender mailSender;
 
@@ -67,14 +66,12 @@ public class EmailService {
     }
 
     public void sendRecoveryPasswordEmail(final User user, final String token) {
-        String link = RECOVERY_URL + token;
-        String body = String.format(RECOVERY_BODY_TEMPLATE, link);
+        String body = String.format(RECOVERY_BODY_TEMPLATE, token);
         sendEmail(user.getEmail(), RECOVERY_SUBJECT, body);
     }
 
     public void sendConfirmationEmail(final User user) {
-        String link = CONFIRMATION_URL + user.getConfirmationToken();
-        String body = String.format(CONFIRMATION_BODY_TEMPLATE, user.getName(), link);
+        String body = String.format(CONFIRMATION_BODY_TEMPLATE, user.getName(), user.getConfirmationToken());
         sendEmail(user.getEmail(), CONFIRMATION_SUBJECT, body);
     }
 
