@@ -211,13 +211,16 @@ public class InventoryManagerService {
 
     private Double calculateAverageRestockTime(HardwareTypes hardwareType, LocalDate sinceDate) {
         Map<String, List<Hardware>> hardwaresByRegion = new HashMap<>();
-        hardwaresByRegion.put("Sudeste", List.of());
-        hardwaresByRegion.put("Sul", List.of());
-        hardwaresByRegion.put("Centro-Oeste", List.of());
-        hardwaresByRegion.put("Nordeste", List.of());
-        hardwaresByRegion.put("Norte", List.of());
+        hardwaresByRegion.put("Sudeste", new ArrayList<>());
+        hardwaresByRegion.put("Sul", new ArrayList<>());
+        hardwaresByRegion.put("Centro-Oeste", new ArrayList<>());
+        hardwaresByRegion.put("Nordeste", new ArrayList<>());
+        hardwaresByRegion.put("Norte", new ArrayList<>());
         List<Hardware> hardwareList = hardwareRepository.findByPurchaseDateAfterAndIdType(sinceDate, hardwareType);
         int totalAmountOfHardware = hardwareList.size();
+        if (totalAmountOfHardware == 0) {
+            return 0.0;
+        }
 
         for (Hardware hardware : hardwareList) {
             String region = hardware.getSupplierRegion();
@@ -266,12 +269,12 @@ public class InventoryManagerService {
             return 0.0;
         }
 
-        double avreageMonthlyHardwareShipment = (double) hardwareShipmentList.size() / 6;
+        double averageMonthlyHardwareShipment = (double) hardwareShipmentList.size() / 6;
 
         long currentStock = hardwareRepository.countByIdType_IdTypeAndStatusIn(hardwareType.getIdType(), List.of(HardwareStatus.AVAILABLE));
         // Vejo quanto tem no estoque hoje
         // Vejo quanto tempo o que tem no estoque hoje duraria, considerando a média calculada inicialmente
-        double timeToConsumeCurrentStockInMonths = currentStock / avreageMonthlyHardwareShipment;
+        double timeToConsumeCurrentStockInMonths = currentStock / averageMonthlyHardwareShipment;
         return timeToConsumeCurrentStockInMonths;
     }
 

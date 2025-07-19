@@ -12,6 +12,7 @@ import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryMan
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryStatisticsResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.PredictShippingTimeDTO;
 import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareTypeNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
@@ -19,6 +20,7 @@ import br.com.raroacademy.rarohardwares.repository.hardware.RequiredHardwareRepo
 import br.com.raroacademy.rarohardwares.service.email.EmailService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
 import br.com.raroacademy.rarohardwares.service.inventorymanager.InventoryManagerService;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -298,6 +300,48 @@ class InventoryManagerServiceTests {
                 assertNotNull(result.averageShippingTimeByRegionInDays());
                 assertEquals(5, result.averageShippingTimeByRegionInDays().get("Sul"));
                 assertEquals(14, result.averageShippingTimeByRegionInDays().get("Norte"));
+            }
+
+            @Test
+            void getHardwareStatistics_whenPreviousDataNonExistent_shouldReturnZeros() {
+                // (Arrange)
+                Long hardwareTypeId = 2L;
+                HardwareTypes keyboardType = createHardwareType(hardwareTypeId, "Keyboard", 5);
+                when(hardwareTypesRepository.findById(hardwareTypeId)).thenReturn(Optional.of(keyboardType));
+
+                when(hardwareRepository.findByPurchaseDateAfterAndIdType(any(LocalDate.class), eq(keyboardType)))
+                        .thenReturn(Collections.emptyList());
+                when(hardwareShipmentRepository.findShipmentsForAverageStockConsumption(any(LocalDate.class), eq(keyboardType)))
+                        .thenReturn(Collections.emptyList());
+                when(hardwareRepository.countByIdType_IdType(hardwareTypeId)).thenReturn(0L);
+
+                // (Act)
+                InventoryStatisticsResponseDTO result = inventoryManagerService.getHardwareStatistics(hardwareTypeId);
+
+                // (Assert)
+                // O méto.do deve ser robusto e não falhar, retornando 0.0 para as métricas.
+                // Nota: A implementação original de avgRestockTime poderia lançar uma exceção ou retornar NaN/Infinity
+                // se a lista de compras for vazia. Uma implementação robusta retornaria 0.0.
+                // O teste é escrito assumindo que a implementação é robusta.
+                assertEquals("Keyboard", result.hardwareTypeName());
+                assertEquals(0.0, result.averageRestockTimeInDays(), "Tempo médio de reposição deve ser 0 se não houver compras.");
+                assertEquals(0.0, result.averageStockConsumptionTimeInDays(), "Tempo de consumo do estoque deve ser 0 se não houver envios (ou seja, sem demanda).");
+                assertEquals(0.0, result.defectiveRatePercentage(), "Taxa de defeito deve ser 0 se não houver hardwares.");
+            }
+
+            @Test
+            @DisplayName("Should throw HardwareTypeNotFoundException when type ID does not exist")
+            void getHardwareStatistics_whenTypeNotFound_shouldThrowException() {
+                // (Arrange)
+                Long nonExistentId = 99L;
+                when(hardwareTypesRepository.findById(nonExistentId)).thenReturn(Optional.empty());
+
+                // (Act + Assert)
+                HardwareTypeNotFoundException exception = assertThrows(HardwareTypeNotFoundException.class, () -> {
+                    inventoryManagerService.getHardwareStatistics(nonExistentId);
+                });
+
+                assertEquals("No Hardware type match found for the given ID.", exception.getMessage());
             }
         }
     }
