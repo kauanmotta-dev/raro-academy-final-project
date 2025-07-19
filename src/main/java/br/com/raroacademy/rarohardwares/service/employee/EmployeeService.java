@@ -91,7 +91,6 @@ public class EmployeeService {
 
         employee.setName(dto.name());
         employee.setPhoneNumber(dto.phoneNumber());
-        employee.setRequiredHardware(dto.requiredHardware());
 
         ViaCepResponseDTO viaCep = addressService.findByCep(dto.zipCode());
         AddressResponseDTO addressDTO = addressMapper.toAddressResponseDTO(viaCep);
@@ -153,14 +152,13 @@ public class EmployeeService {
 
     public String deleteEmployeeId(Long id) {
         Employee employee = employeeRepository.findById(id)
-                        .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found."));
 
         try {
             employeeRepository.delete(employee);
         } catch (DataIntegrityViolationException ex) {
             throw new EmployeeDeletionException("Cannot delete employee with ID " + id + " because there are related records.");
         }
-        employeeRepository.delete(employee);
         return "Employee has been deleted";
     }
 }

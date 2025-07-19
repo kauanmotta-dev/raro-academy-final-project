@@ -15,7 +15,6 @@ public class HardwareMapper {
                hardware.getBrand(),
                hardware.getDateAcquisition(),
                hardware.getSpecifications(),
-               hardware.getUsageTime(),
                hardware.getStatus()
        );
    }

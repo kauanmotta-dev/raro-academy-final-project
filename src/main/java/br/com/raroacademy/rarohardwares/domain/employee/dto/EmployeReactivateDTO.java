@@ -11,8 +11,7 @@ public record EmployeReactivateDTO(
         @NotNull(message = "Contract start date must be provided")
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
         @Schema(description = "Employee's contract start date", example = "30/12/2024")
-        LocalDate contractStart,
-        @Schema(description = "Employee's contract termination date", example = "01/01/2025")
-        LocalDate terminationStart
+        LocalDate contractStart
+
 ){
 }

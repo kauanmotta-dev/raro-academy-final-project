@@ -1,7 +1,14 @@
 package br.com.raroacademy.rarohardwares.controller.hardware;
+
+import br.com.raroacademy.rarohardwares.domain.employee.dto.EmployeeResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.dto.HardwareTypesRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.dto.HardwareTypesResponseDTO;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,28 +23,69 @@ public class HardwareTypesController {
 
     private final HardwareTypesService hardwareTypesService;
 
+    @Operation(
+    summary = "Create new Hardware Type",
+    description = "Creates a new hardware type using the provided request data"
+            )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Hardware Type successfully created",
+                    content = @Content(schema = @Schema(implementation = HardwareTypesResponseDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+    })
     @PostMapping
     public ResponseEntity<HardwareTypesResponseDTO> createNewHardwareType (@RequestBody @Valid HardwareTypesRequestDTO dto) {
         HardwareTypesResponseDTO response = hardwareTypesService.createHardwareType(dto);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
+    @Operation(
+            summary = "Overwrites an existing Hardware Type",
+            description = "Overwrites an existing hardware type using the provided request data"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Hardware Type successfully updated",
+                    content = @Content(schema = @Schema(implementation = HardwareTypesResponseDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
+            @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+    })
     @PutMapping("/{ID_type}")
     public ResponseEntity<HardwareTypesResponseDTO> updateHardwareType (@PathVariable Long ID_type,@RequestBody @Valid HardwareTypesRequestDTO dto) {
         HardwareTypesResponseDTO response = hardwareTypesService.updateHardwareTypeById(ID_type, dto);
         return ResponseEntity.ok(response);
     }
 
+    @Operation(
+            summary = "Delete an existing Hardware Type",
+            description = "Deletes an existing hardware type using the provided request data"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Hardware Type successfully deleted", content = @Content),
+            @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+    })
     @DeleteMapping("/{ID_type}")
     public ResponseEntity<Void> deleteHardwareType(@PathVariable Long ID_type) {
         hardwareTypesService.deleteHardwareType(ID_type);
         return ResponseEntity.noContent().build();
     }
 
+    @Operation(
+            summary = "Retrieve the hardware type",
+            description = "Retrieves an existing hardware type using the provided request data"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200",
+                    description = "Hardware Type successfully retrieved",
+                    content = @Content(schema = @Schema(implementation = HardwareTypesResponseDTO.class))
+            ),
+            @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+    })
     @GetMapping("/{ID_type}")
     public ResponseEntity<HardwareTypesResponseDTO> getHardwareType(@PathVariable Long ID_type) {
         HardwareTypesResponseDTO hardwareType = hardwareTypesService.findHardwareTypeById(ID_type);
         return ResponseEntity.ok(hardwareType);
     }
-
 }

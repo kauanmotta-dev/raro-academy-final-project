@@ -2,11 +2,13 @@ package br.com.raroacademy.rarohardwares.service.hardware;
 
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.dto.*;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
+import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareTypeNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -24,7 +26,7 @@ public class HardwareTypesService {
         return response;
     }
 
-    public HardwareTypesResponseDTO findHardwareTypeById (Long typeId) {
+    public HardwareTypesResponseDTO findHardwareTypeById(Long typeId) {
         Optional<HardwareTypes> entity = hardwareTypesRepository.findById(typeId);
         checkForHardwareTypeExistence(entity);
 
@@ -57,9 +59,9 @@ public class HardwareTypesService {
         return response;
     }
 
-    public void checkForHardwareTypeExistence (Optional<HardwareTypes> entity) {
+    public void checkForHardwareTypeExistence(Optional<HardwareTypes> entity) {
         if (entity.isEmpty()) {
-            throw new RuntimeException("The informed Hardware Type ID does not exist");
+            throw new HardwareTypeNotFoundException("The informed Hardware Type ID does not exist");
         }
     }
 
