@@ -2,7 +2,7 @@ package br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto;
 
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.TypeMovement;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 public record HardwareMovementResponseDTO(
@@ -11,6 +11,6 @@ public record HardwareMovementResponseDTO(
         String employeeName,
         List<String> hardwareSerialNumber,
         TypeMovement type,
-        LocalDateTime dateTimeRequest,
+        LocalDate dateTimeRequest,
         String observation
 ) {}
