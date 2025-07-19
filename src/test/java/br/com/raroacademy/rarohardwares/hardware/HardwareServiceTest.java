@@ -35,7 +35,6 @@ public class HardwareServiceTest {
         hardware1.setBrand("Dell");
         hardware1.setDateAcquisition(LocalDate.of(2023, 1, 10));
         hardware1.setSpecifications("Intel i5, 8GB RAM");
-        hardware1.setUsageTime(5);
         hardware1.setStatus(HardwareStatus.AVAILABLE);
 
         hardware2 = new Hardware();
@@ -44,7 +43,6 @@ public class HardwareServiceTest {
         hardware2.setBrand("HP");
         hardware2.setDateAcquisition(LocalDate.of(2024, 3, 5));
         hardware2.setSpecifications("Ryzen 5, 16GB RAM");
-        hardware2.setUsageTime(2);
         hardware2.setStatus(HardwareStatus.UNAVAILABLE);
     }
 
