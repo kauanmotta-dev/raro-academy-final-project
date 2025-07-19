@@ -28,20 +28,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class HardwareMovementService {
 
-
-
-//    .
-//    .
-//    Tempo De Uso
-//    movimentaçõea ativas
-//    UPDATE DE OUTRA PESSOA
-//    enviar dois para um
-//    verificar estoque
-//    MOVIMENTAÇÃO PARA MANUTENÇÃO
-//    .
-//    .
-
-
     private final EmployeeRepository employeeRepository;
     private final HardwareRepository hardwareRepository;
     private final HardwareMovementRepository hardwareMovementRepository;

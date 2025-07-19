@@ -12,7 +12,7 @@ public record HardwareResponseDTO(
         String brand,
         LocalDate dateAcquisition,
         Map<String, String> specifications,
-        Integer usageTime,
+        Long usageTime,
         HardwareStatus status
 ) {
 }

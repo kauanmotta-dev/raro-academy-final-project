@@ -10,6 +10,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Map;
 
 @Entity
@@ -24,13 +25,11 @@ public class Hardware {
     private String model;
     private String brand;
     private LocalDate dateAcquisition;
+    private LocalDate DateOutOfCommission;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private Map<String, String> specifications;
-
-    private LocalDate dateOutOfCommission;
-    private Integer usageTime;
 
     @Enumerated(EnumType.STRING)
     private HardwareStatus status;
@@ -38,5 +37,9 @@ public class Hardware {
     @ManyToOne
     @JoinColumn(name = "id_type")
     private HardwareTypes idType;
-}
+
+    public Long getUsageTime (){
+        return ChronoUnit.DAYS.between(dateAcquisition, LocalDate.now());
+    }
+ }
 

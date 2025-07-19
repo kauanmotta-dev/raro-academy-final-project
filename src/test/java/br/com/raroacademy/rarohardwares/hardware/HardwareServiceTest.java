@@ -40,7 +40,6 @@ public class HardwareServiceTest {
         specifications1.put("CPU", "Intel i5");
         specifications1.put("RAM", "8GB");
         hardware1.setSpecifications(specifications1);
-        hardware1.setUsageTime(5);
         hardware1.setStatus(HardwareStatus.AVAILABLE);
 
         hardware2 = new Hardware();
@@ -52,7 +51,6 @@ public class HardwareServiceTest {
         specification2.put("CPU", "Ryzen 5");
         specification2.put("RAM", "16GB");
         hardware2.setSpecifications(specification2);
-        hardware2.setUsageTime(2);
         hardware2.setStatus(HardwareStatus.UNAVAILABLE);
     }
 
