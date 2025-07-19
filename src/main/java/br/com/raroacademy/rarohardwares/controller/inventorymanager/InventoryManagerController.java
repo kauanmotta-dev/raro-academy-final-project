@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -29,7 +30,8 @@ public class InventoryManagerController {
 
     @Operation(
             summary = "Check the availability of hardwares currently in stock against demand from employees",
-            description = "Checks if the available units of a given type of hardware currently in stock meets employees' demand without compromising their minimum available units"
+            description = "Checks if the available units of a given type of hardware currently in stock meets employees' demand without compromising their minimum available units",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Monthly Stock was checked with success",
@@ -48,7 +50,8 @@ public class InventoryManagerController {
 
     @Operation(
             summary = "Predict how many days are left until a hardware reaches its intended destination",
-            description = "Predicts how many days a shipment will take to reach its destination. Works for either inbound or outbound shipments and takes into account relevant factors that might contribute to shorter or longer delays, such as distance and ongoing security certification process"
+            description = "Predicts how many days a shipment will take to reach its destination. Works for either inbound or outbound shipments and takes into account relevant factors that might contribute to shorter or longer delays, such as distance and ongoing security certification process",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Shipping Time was predicted with success",
@@ -66,7 +69,8 @@ public class InventoryManagerController {
 
     @Operation(
             summary = "Get statistics pertaining to one type of hardware",
-            description = "Pulls statistics for one type of hardware, namely: 1) Average restock time: how long it takes in average for purchased hardware units of the given hardware type to reach Raro's offices so they become available to employees. Takes into account the data from the previous 6 months; 2) Average consumption time: how long it would take for the average demand over that hardware type to consume its remaining stock; 3) Average shipping time: how long units of a particular type of hardware take to reach their intended destinations; 4) Defective rate: the ratio of damaged, no longer working units of a given hardware type to their functional counterparts"
+            description = "Pulls statistics for one type of hardware, namely: 1) Average restock time: how long it takes in average for purchased hardware units of the given hardware type to reach Raro's offices so they become available to employees. Takes into account the data from the previous 6 months; 2) Average consumption time: how long it would take for the average demand over that hardware type to consume its remaining stock; 3) Average shipping time: how long units of a particular type of hardware take to reach their intended destinations; 4) Defective rate: the ratio of damaged, no longer working units of a given hardware type to their functional counterparts",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Statistics by hardware type id was calculated with success",
