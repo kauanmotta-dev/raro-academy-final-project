@@ -1,10 +1,7 @@
 package br.com.raroacademy.rarohardwares.exceptions;
 
 import br.com.raroacademy.rarohardwares.exceptions.address.InvalidZipCodeException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeAlreadyExistsException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeReactivationException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.InvalidContractDateException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
+import br.com.raroacademy.rarohardwares.exceptions.employee.*;
 import br.com.raroacademy.rarohardwares.exceptions.hardware.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -69,6 +66,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
     }
 
+    @ExceptionHandler(EmployeeDeletionException.class)
+    public ResponseEntity<String> handleEmployeeDeletionException(EmployeeDeletionException ex){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
     @ExceptionHandler(HardwareShipmentNotFoundException.class)
     public ResponseEntity<String> handleShipmentNotFound(HardwareShipmentNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
@@ -81,6 +83,15 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(InvalidDateException.class)
     public ResponseEntity<String> handleInvalidDateException(InvalidDateException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<String> notFoundGenericException(NotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+    }
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<String> badRequestGenericException(NotFoundException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
 }

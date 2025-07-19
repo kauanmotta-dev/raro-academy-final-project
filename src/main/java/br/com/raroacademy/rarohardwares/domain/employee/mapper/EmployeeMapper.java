@@ -26,8 +26,8 @@ public class EmployeeMapper {
                 employee.getName(),
                 employee.getContractStart(),
                 employee.getContractTermination(),
-                addressDTOs,
-                employee.getRequiredHardware()
+                addressDTOs
+//                employee.getRequiredHardware()
         );
     }
 

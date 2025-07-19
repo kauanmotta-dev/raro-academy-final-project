@@ -25,11 +25,13 @@ public class Hardware {
     private String model;
     private String brand;
     private LocalDate dateAcquisition;
-    private LocalDate DateOutOfCommission;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private Map<String, String> specifications;
+
+    private String supplierRegion;
+    private LocalDate purchaseDate;
 
     @Enumerated(EnumType.STRING)
     private HardwareStatus status;

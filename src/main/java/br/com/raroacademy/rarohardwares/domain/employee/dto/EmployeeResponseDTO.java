@@ -24,9 +24,9 @@ public record EmployeeResponseDTO (
         LocalDate contractTermination,
 
         @Schema(description = "Employee address residence")
-        List<AddressResponseDTO> adresses,
+        List<AddressResponseDTO> adresses
 
-        @Schema(description = "Employee Hardware list required")
-        String requiredHardware
+//        @Schema(description = "Employee Hardware list required")
+//        String requiredHardware
 ) {
 }
