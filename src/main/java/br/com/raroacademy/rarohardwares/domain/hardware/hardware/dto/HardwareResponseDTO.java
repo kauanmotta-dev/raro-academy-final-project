@@ -3,6 +3,7 @@ package br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 
 import java.time.LocalDate;
+import java.util.Map;
 
 public record HardwareResponseDTO(
 
@@ -10,7 +11,8 @@ public record HardwareResponseDTO(
         String model,
         String brand,
         LocalDate dateAcquisition,
-        String specifications,
+        Map<String, String> specifications,
+        Long usageTime,
         HardwareStatus status
 ) {
 }

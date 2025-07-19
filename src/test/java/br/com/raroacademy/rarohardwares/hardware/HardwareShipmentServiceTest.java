@@ -94,8 +94,8 @@ public class HardwareShipmentServiceTest {
                     shipment.getEmployee().getId(),
                     shipment.getHardware().getSerialNumber(),
                     shipment.getHardwareMovement().getId(),
-                    shipment.getHardwareShipping(),
-                    shipment.getHardwareReceivedDate(),
+                    shipment.getHardwareShippingDate(),
+                    shipment.getHardwareEmployeeReceivedDate(),
                     shipment.getHardwareReturnDate(),
                     shipment.getObservation()
             );
@@ -144,20 +144,20 @@ public class HardwareShipmentServiceTest {
     @Test
     void shouldMarkAsHardwareShipmentReceived(){
 
-        shipment1.setHardwareShipping(LocalDate.of(2025, 7, 10));
+        shipment1.setHardwareShippingDate(LocalDate.of(2025, 7, 10));
 
-        shipment2.setHardwareShipping(LocalDate.of(2025, 7, 10));
+        shipment2.setHardwareShippingDate(LocalDate.of(2025, 7, 10));
 
         List<HardwareShipment> shipments = List.of(shipment1, shipment2);
 
         when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId())).thenReturn(shipments);
 
-        hardwareShipmentService.markAsHardwareShipmentReceived(hardwareMovement.getId());
+        hardwareShipmentService.markAsHardwareShipmentEmployeeReceived(hardwareMovement.getId());
 
-        assertEquals(LocalDate.now(), shipments.get(0).getHardwareReceivedDate());
-        assertNotNull(shipments.get(0).getHardwareReceivedDate());
-        assertEquals(LocalDate.now(), shipments.get(1).getHardwareReceivedDate());
-        assertNotNull(shipments.get(1).getHardwareReceivedDate());
+        assertEquals(LocalDate.now(), shipments.get(0).getHardwareEmployeeReceivedDate());
+        assertNotNull(shipments.get(0).getHardwareEmployeeReceivedDate());
+        assertEquals(LocalDate.now(), shipments.get(1).getHardwareEmployeeReceivedDate());
+        assertNotNull(shipments.get(1).getHardwareEmployeeReceivedDate());
     }
 
     @Test
@@ -168,31 +168,31 @@ public class HardwareShipmentServiceTest {
 
         // Verifica se a exceção esperada é lançada
         assertThrows(HardwareShipmentNotFoundException.class, () ->
-            hardwareShipmentService.markAsHardwareShipmentReceived(hardwareMovement.getId()));
+            hardwareShipmentService.markAsHardwareShipmentEmployeeReceived(hardwareMovement.getId()));
     }
 
     @Test
     void MarkAsHardwareShipmentReceivedShouldThrowInvalidDateException(){
 
-        shipment1.setHardwareShipping(LocalDate.now().plusDays(1));
+        shipment1.setHardwareShippingDate(LocalDate.now().plusDays(1));
 
-        shipment2.setHardwareShipping(LocalDate.now().plusDays(1));
+        shipment2.setHardwareShippingDate(LocalDate.now().plusDays(1));
 
         List<HardwareShipment> shipments = List.of(shipment1, shipment2);
 
         when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId())).thenReturn(shipments);
 
         assertThrows(InvalidDateException.class,
-                () -> hardwareShipmentService.markAsHardwareShipmentReceived(hardwareMovement.getId()));
+                () -> hardwareShipmentService.markAsHardwareShipmentEmployeeReceived(hardwareMovement.getId()));
     }
 
 
     @Test
     void shouldMarkAsHardwareShipmentReturned(){
 
-        shipment1.setHardwareShipping(LocalDate.of(2025, 7, 10));
+        shipment1.setHardwareEmployeeReceivedDate(LocalDate.of(2025, 7, 10));
 
-        shipment2.setHardwareShipping(LocalDate.of(2025, 7, 10));
+        shipment2.setHardwareEmployeeReceivedDate(LocalDate.of(2025, 7, 10));
 
         List<HardwareShipment> shipments = List.of(shipment1, shipment2);
 
@@ -219,9 +219,9 @@ public class HardwareShipmentServiceTest {
     @Test
     void MarkAsHardwareShipmentReturnedShouldThrowInvalidDateException(){
 
-        shipment1.setHardwareShipping(LocalDate.now().plusDays(1));
+        shipment1.setHardwareEmployeeReceivedDate(LocalDate.now().plusDays(1));
 
-        shipment2.setHardwareShipping(LocalDate.now().plusDays(1));
+        shipment2.setHardwareEmployeeReceivedDate(LocalDate.now().plusDays(1));
 
         List<HardwareShipment> shipments = List.of(shipment1, shipment2);
 

@@ -4,6 +4,7 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identit
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -13,7 +14,6 @@ import java.util.List;
 @Repository
 public interface HardwareShipmentRepository extends JpaRepository<HardwareShipment, Long> {
     List<HardwareShipment> findByHardwareMovement_Id(Long hardwareMovementId);
-    List<HardwareShipment> findDistinctByHardware_IdType_IdTypeAndHardwareShippingAfter(Long typeId, LocalDate date);
 
     @Query("SELECT hs FROM HardwareShipment hs " +
             "JOIN hs.hardwareMovement hm " +

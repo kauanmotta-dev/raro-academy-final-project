@@ -28,25 +28,25 @@ public class InventoryManagerController {
     @Autowired
     private InventoryManagerService inventoryManagerService;
 
-    @Operation(
-            summary = "Check the availability of hardwares currently in stock against demand from employees",
-            description = "Checks if the available units of a given type of hardware currently in stock meets employees' demand without compromising their minimum available units",
-            security = @SecurityRequirement(name = "bearerAuth")
-    )
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Monthly Stock was checked with success",
-                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = InventoryManagerResponseDTO.class)))
-            ),
-            @ApiResponse(responseCode = "400", description = "There was no valid user email to inform the need to buy", content = @Content),
-            @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
-            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-    })
-    @GetMapping("/stock")
-    public ResponseEntity<List<InventoryManagerResponseDTO>> checkStock() {
-        var userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
-        List<InventoryManagerResponseDTO> responseDTO = inventoryManagerService.checkInventoryDemand();
-        return ResponseEntity.ok(responseDTO);
-    }
+//    @Operation(
+//            summary = "Check the availability of hardwares currently in stock against demand from employees",
+//            description = "Checks if the available units of a given type of hardware currently in stock meets employees' demand without compromising their minimum available units",
+//            security = @SecurityRequirement(name = "bearerAuth")
+//    )
+//    @ApiResponses(value = {
+//            @ApiResponse(responseCode = "200", description = "Monthly Stock was checked with success",
+//                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = InventoryManagerResponseDTO.class)))
+//            ),
+//            @ApiResponse(responseCode = "400", description = "There was no valid user email to inform the need to buy", content = @Content),
+//            @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
+//            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+//    })
+//    @GetMapping("/stock")
+//    public ResponseEntity<List<InventoryManagerResponseDTO>> checkStock() {
+//        var userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
+//        List<InventoryManagerResponseDTO> responseDTO = inventoryManagerService.checkInventoryDemand();
+//        return ResponseEntity.ok(responseDTO);
+//    }
 
     @Operation(
             summary = "Predict how many days are left until a hardware reaches its intended destination",

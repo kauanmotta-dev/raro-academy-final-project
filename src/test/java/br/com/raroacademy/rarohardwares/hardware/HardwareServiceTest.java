@@ -13,7 +13,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -34,7 +36,10 @@ public class HardwareServiceTest {
         hardware1.setModel("Modelo A");
         hardware1.setBrand("Dell");
         hardware1.setDateAcquisition(LocalDate.of(2023, 1, 10));
-        hardware1.setSpecifications("Intel i5, 8GB RAM");
+        Map<String, String> specifications1 = new HashMap<>();
+        specifications1.put("CPU", "Intel i5");
+        specifications1.put("RAM", "8GB");
+        hardware1.setSpecifications(specifications1);
         hardware1.setStatus(HardwareStatus.AVAILABLE);
 
         hardware2 = new Hardware();
@@ -42,7 +47,10 @@ public class HardwareServiceTest {
         hardware2.setModel("Modelo B");
         hardware2.setBrand("HP");
         hardware2.setDateAcquisition(LocalDate.of(2024, 3, 5));
-        hardware2.setSpecifications("Ryzen 5, 16GB RAM");
+        Map<String, String> specification2 = new HashMap<>();
+        specification2.put("CPU", "Ryzen 5");
+        specification2.put("RAM", "16GB");
+        hardware2.setSpecifications(specification2);
         hardware2.setStatus(HardwareStatus.UNAVAILABLE);
     }
 
@@ -55,7 +63,7 @@ public class HardwareServiceTest {
                 "Dell",
                 LocalDate.of(2025, 1, 1),
                 HardwareStatus.AVAILABLE,
-                "Intel i7, 16GB RAM"
+                null
         );
 
         when(hardwareRepository.existsById(dto.serialNumber())).thenReturn(false);
@@ -77,7 +85,7 @@ public class HardwareServiceTest {
                 "Dell",
                 LocalDate.of(2025, 1, 1),
                 HardwareStatus.AVAILABLE,
-                "Intel i7, 16GB RAM"
+                null
         );
 
         when(hardwareRepository.existsById(dto.serialNumber())).thenReturn(true);

@@ -2,7 +2,12 @@ package br.com.raroacademy.rarohardwares.controller.hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareMovementService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,29 +17,40 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/hardware-movement")
+@RequiredArgsConstructor
+@Tag(name = "Hardware Movement", description = "API for managing hardware movements")
+
 public class HardwareMovementController {
 
-    @Autowired
-    private HardwareMovementService hardwareMovementService;
+    private final HardwareMovementService hardwareMovementService;
 
-
-    // Esse méto.do deve criar um novo empréstimo, registrando especificamente quais equipamentos foram solicitados.
     @PostMapping
+    @Operation(summary = "Register a new hardware movement")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Hardware movement registered successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid request data")
+    })
     public ResponseEntity<HardwareMovementResponseDTO> registerHardwareMovement(@RequestBody @Valid HardwareMovementRequestDTO hardwareMovementRequestDTO) {
         HardwareMovementResponseDTO newHardwareMovement = hardwareMovementService.makeHardwareMovement(hardwareMovementRequestDTO);
         return new ResponseEntity<>(newHardwareMovement, HttpStatus.CREATED);
     }
 
-    // Deve encontrar um empréstimo por ID do empréstimo.
-    @GetMapping("/{HardwareMovementId}")
+    @GetMapping("/{hardwareMovementId}")
+    @Operation(summary = "Get hardware movement by ID")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Hardware movement found"),
+            @ApiResponse(responseCode = "404", description = "Hardware movement not found")
+    })
     public ResponseEntity<HardwareMovementResponseDTO> getHardwareMovementById(@PathVariable Long hardwareMovementId) {
         HardwareMovementResponseDTO hardwareMovement = hardwareMovementService.findByHardwareMovementId(hardwareMovementId);
         return ResponseEntity.ok(hardwareMovement);
     }
 
-
-    // O endpoint pra um Get que busque todos os empréstimos associados a um colaborador identificado por ID. Pra isso acontecer, tem que criar a lógica disso no repositório!
     @GetMapping
+    @Operation(summary = "Get all hardware movements")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "List of hardware movements returned successfully")
+    })
     public ResponseEntity<List<HardwareMovementResponseDTO>> getAllEmployeeHardwareMovement(@RequestParam(required = false) String employeeCPF) {
 
         List<HardwareMovementResponseDTO> hardwareMovementList;
@@ -46,7 +62,13 @@ public class HardwareMovementController {
         return ResponseEntity.ok(hardwareMovementList);
     }
 
-    @PutMapping("/{HardwareMovementId}")
+    @PutMapping("/{hardwareMovementId}")
+    @Operation(summary = "Update a hardware movement by ID")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Hardware movement updated successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid update data"),
+            @ApiResponse(responseCode = "404", description = "Hardware movement not found")
+    })
     public ResponseEntity<HardwareMovementResponseDTO> updateHardwareMovement(@PathVariable Long hardwareMovementId, @RequestBody @Valid HardwareMovementRequestDTO updateRequest) {
         HardwareMovementResponseDTO updatedHardwareMovement = hardwareMovementService.updateHardwareMovement(hardwareMovementId, updateRequest);
         return ResponseEntity.ok(updatedHardwareMovement);

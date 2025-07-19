@@ -1,5 +1,15 @@
 package br.com.raroacademy.rarohardwares.service.inventorymanager;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import lombok.RequiredArgsConstructor;
+
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
@@ -36,14 +46,14 @@ public class InventoryManagerService {
     private final EmailService emailService;
 
     // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
-    public List<InventoryManagerResponseDTO> checkInventoryDemand() {
-
-        List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware();
-
-        Map<Long, Integer> inventoryIdTypeAndQuantityList = addEachTypeIdQuantity(requiredHardwares);
-        List<InventoryManagerResponseDTO> responseDto = verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
-        return verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
-    }
+//    public List<InventoryManagerResponseDTO> checkInventoryDemand() {
+//
+//        List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware();
+//
+//        Map<Long, Integer> inventoryIdTypeAndQuantityList = addEachTypeIdQuantity(requiredHardwares);
+//        List<InventoryManagerResponseDTO> responseDto = verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
+//        return verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
+//    }
 
 
     private List<RequiredHardware> getAllNewRequiredHardware() {
@@ -75,53 +85,53 @@ public class InventoryManagerService {
 
     }
 
-    private List<InventoryManagerResponseDTO> verifyIfTypeIdStockMeetsDemand(Map<Long, Integer> inventoryIdTypeAndQuantityMap) {
-        List<InventoryManagerResponseDTO> responseDTOList = new ArrayList<>();
+//    private List<InventoryManagerResponseDTO> verifyIfTypeIdStockMeetsDemand(Map<Long, Integer> inventoryIdTypeAndQuantityMap) {
+//        List<InventoryManagerResponseDTO> responseDTOList = new ArrayList<>();
+//
+//        inventoryIdTypeAndQuantityMap.entrySet().forEach((Map.Entry<Long, Integer> eachOne) -> {
+//            Long type_id = eachOne.getKey();
+//            Integer currentQuantity = eachOne.getValue();
+//
+//            HardwareAvailabilityResponseDTO dto = findAvailableHardwareTypeAmount(type_id);
+//            int availableAmount = dto.availableAmount();
+//
+//            boolean isStockEnough = availableAmount >= currentQuantity;
+//            if (isStockEnough) {
+//                boolean isMinimumStockEnforced = isMinimumStockEnforcedForTypeId(dto, currentQuantity);
+//                if (!isMinimumStockEnforced) {
+//                    Integer currentStock = dto.availableAmount() - currentQuantity;
+//                    Integer amountToBuy = dto.hardwareTypes().getMinimumStock() - currentStock;
+//                    InventoryManagerResponseDTO hardwareTypeDTO = new InventoryManagerResponseDTO(type_id, dto.hardwareTypes().getName(), dto.availableAmount(), amountToBuy);
+//                    responseDTOList.add(hardwareTypeDTO);
+//                }
+//
+//            } else {
+//                Integer currentStock = dto.availableAmount() - currentQuantity;
+//                Integer amountToBuy = dto.hardwareTypes().getMinimumStock() - currentStock;
+//                InventoryManagerResponseDTO hardwareTypeDTO = new InventoryManagerResponseDTO(type_id, dto.hardwareTypes().getName(), dto.availableAmount(), amountToBuy);
+//                responseDTOList.add(hardwareTypeDTO);
+//
+//            }
+//        });
+//
+//        if (responseDTOList.size() > 0) {
+//            emailService.notifyNeedForReplenishment(responseDTOList);
+//        }
+//        return responseDTOList;
+//    }
 
-        inventoryIdTypeAndQuantityMap.entrySet().forEach((Map.Entry<Long, Integer> eachOne) -> {
-            Long type_id = eachOne.getKey();
-            Integer currentQuantity = eachOne.getValue();
-
-            HardwareAvailabilityResponseDTO dto = findAvailableHardwareTypeAmount(type_id);
-            int availableAmount = dto.availableAmount();
-
-            boolean isStockEnough = availableAmount >= currentQuantity;
-            if (isStockEnough) {
-                boolean isMinimumStockEnforced = isMinimumStockEnforcedForTypeId(dto, currentQuantity);
-                if (!isMinimumStockEnforced) {
-                    Integer currentStock = dto.availableAmount() - currentQuantity;
-                    Integer amountToBuy = dto.hardwareTypes().getMinimumStock() - currentStock;
-                    InventoryManagerResponseDTO hardwareTypeDTO = new InventoryManagerResponseDTO(type_id, dto.hardwareTypes().getName(), dto.availableAmount(), amountToBuy);
-                    responseDTOList.add(hardwareTypeDTO);
-                }
-
-            } else {
-                Integer currentStock = dto.availableAmount() - currentQuantity;
-                Integer amountToBuy = dto.hardwareTypes().getMinimumStock() - currentStock;
-                InventoryManagerResponseDTO hardwareTypeDTO = new InventoryManagerResponseDTO(type_id, dto.hardwareTypes().getName(), dto.availableAmount(), amountToBuy);
-                responseDTOList.add(hardwareTypeDTO);
-
-            }
-        });
-
-        if (responseDTOList.size() > 0) {
-            emailService.notifyNeedForReplenishment(responseDTOList);
-        }
-        return responseDTOList;
-    }
-
-    private HardwareAvailabilityResponseDTO findAvailableHardwareTypeAmount(Long hardwareTypeId) {
-        Optional<HardwareTypes> entity = hardwareTypesRepository.findById(hardwareTypeId);
-        hardwareTypesService.checkForHardwareTypeExistence(entity);
-
-        List<Hardware> availableHardware = hardwareRepository.findByIdType_IdTypeAndStatus(hardwareTypeId, HardwareStatus.AVAILABLE);
-        List<String> availableHardwaresById = availableHardware
-                .stream()
-                .map((hardware) -> hardware.getSerialNumber())
-                .toList();
-        HardwareAvailabilityResponseDTO response = new HardwareAvailabilityResponseDTO(availableHardware.size(), entity.get(), availableHardwaresById);
-        return response;
-    }
+//    private HardwareAvailabilityResponseDTO findAvailableHardwareTypeAmount(Long hardwareTypeId) {
+//        Optional<HardwareTypes> entity = hardwareTypesRepository.findById(hardwareTypeId);
+//        hardwareTypesService.checkForHardwareTypeExistence(entity);
+//
+//        List<Hardware> availableHardware = hardwareRepository.findByIdType_IdTypeAndStatus(hardwareTypeId, HardwareStatus.AVAILABLE);
+//        List<String> availableHardwaresById = availableHardware
+//                .stream()
+//                .map((hardware) -> hardware.getSerialNumber())
+//                .toList();
+//        HardwareAvailabilityResponseDTO response = new HardwareAvailabilityResponseDTO(availableHardware.size(), entity.get(), availableHardwaresById);
+//        return response;
+//    }
 
     private boolean isMinimumStockEnforcedForTypeId(HardwareAvailabilityResponseDTO dto, Integer quantityNeeded) {
         Integer minimumStock = dto.hardwareTypes().getMinimumStock();
@@ -173,9 +183,9 @@ public class InventoryManagerService {
         }
 
         long daysSpentInTransit = 0;
-        Boolean isTransitInbound = predictedShipping.get().getHardwareShipping() != null;
+        Boolean isTransitInbound = predictedShipping.get().getHardwareShippingDate() != null;
         if (isTransitInbound) {
-            daysSpentInTransit = ChronoUnit.DAYS.between(LocalDateTime.now(), predictedShipping.get().getHardwareShipping());
+            daysSpentInTransit = ChronoUnit.DAYS.between(LocalDateTime.now(), predictedShipping.get().getHardwareShippingDate());
         } else {
             daysSpentInTransit = ChronoUnit.DAYS.between(LocalDateTime.now(), predictedShipping.get().getHardwareMovement().getDateTimeRequest());
         }

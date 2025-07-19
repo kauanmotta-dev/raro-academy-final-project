@@ -30,8 +30,9 @@ public class HardwareShipment {
     @ManyToOne
     private HardwareMovement hardwareMovement;
 
-    private LocalDate hardwareShipping;
-    private LocalDate hardwareReceivedDate;
+    private LocalDate hardwareShippingDate;
+    private LocalDate hardwareEmployeeReceivedDate;
     private LocalDate hardwareReturnDate;
+    private LocalDate hardwareInstitutionReceivedDate;
     private String observation;
     }

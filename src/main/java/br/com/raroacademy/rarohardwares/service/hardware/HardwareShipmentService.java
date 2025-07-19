@@ -1,6 +1,7 @@
 package br.com.raroacademy.rarohardwares.service.hardware;
 
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
@@ -30,6 +31,7 @@ public class HardwareShipmentService {
     private final HardwareMovementRepository hardwareMovementRepository;
     private final HardwareShipmentMapper mapper;
 
+    // encontrar por hardware
 
     protected List<HardwareShipmentResponseDTO> registerHardwareMovement (HardwareMovement hardwareMovement){
         log.info("Registering hardware shipment for employee CPF: {}", hardwareMovement.getEmployee().getCpf());
@@ -39,12 +41,15 @@ public class HardwareShipmentService {
         List<HardwareShipmentResponseDTO> responseDTO = new ArrayList<>();
 
         for (Hardware hardware : hardwares) {
+            hardware.setStatus(HardwareStatus.UNAVAILABLE);
+            log.info("Hardware {} {} {} has been marked as UNAVAILABLE!", hardware.getModel(), hardware.getBrand(), hardware.getSerialNumber());
+
             HardwareShipment shipment = new HardwareShipment();
             shipment.setEmployee(hardwareMovement.getEmployee());
             shipment.setHardware(hardware);
             shipment.setHardwareMovement(hardwareMovement);
             shipment.setObservation(hardwareMovement.getObservation());
-            shipment.setHardwareShipping(LocalDate.now());
+            shipment.setHardwareShippingDate(LocalDate.now());
 
             hardwareShipmentRepository.save(shipment);
             log.info("Saved shipment with ID: {} for hardware serial: {}", shipment.getId(), hardware.getSerialNumber());
@@ -56,7 +61,7 @@ public class HardwareShipmentService {
         return responseDTO;
     }
 
-    public void markAsHardwareShipmentReceived(Long hardwareMovementId){
+    public void markAsHardwareShipmentEmployeeReceived(Long hardwareMovementId){
         log.info("Marking shipments as received for HardwareMovement ID: {}", hardwareMovementId);
 
         List<HardwareShipment> shipments = hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovementId);
@@ -66,12 +71,12 @@ public class HardwareShipmentService {
         }
 
         for(HardwareShipment shipment : shipments){
-            shipment.setHardwareReceivedDate(LocalDate.now());
-            if (shipment.getHardwareShipping() != null && shipment.getHardwareShipping().isAfter(shipment.getHardwareReceivedDate())) {
-                log.error("Received date {} is before shipping date {} for shipment ID {}", shipment.getHardwareReceivedDate(), shipment.getHardwareShipping(), shipment.getId());
-                throw new InvalidDateException("Received date cannot be before shipping date!");
+            shipment.setHardwareEmployeeReceivedDate(LocalDate.now());
+            if (shipment.getHardwareShippingDate().isAfter(shipment.getHardwareEmployeeReceivedDate())) {
+                log.error("Employee Received date {} is before shipping date {} for shipment ID {}", shipment.getHardwareEmployeeReceivedDate(), shipment.getHardwareShippingDate(), shipment.getId());
+                throw new InvalidDateException("Employee Received date cannot be before shipping date!");
             }
-            log.info("Shipment ID {} marked as received with date {}", shipment.getId(), shipment.getHardwareReceivedDate());
+            log.info("Shipment ID {} marked as received with date {}", shipment.getId(), shipment.getHardwareEmployeeReceivedDate());
         }
             hardwareShipmentRepository.saveAll(shipments);
     }
@@ -87,15 +92,41 @@ public class HardwareShipmentService {
 
         for(HardwareShipment shipment : shipments){
             shipment.setHardwareReturnDate(LocalDate.now());
-            if (shipment.getHardwareShipping() != null && shipment.getHardwareShipping().isAfter(shipment.getHardwareReturnDate())) {
-                log.error("Return date {} is before shipping date {} for shipment ID {}", shipment.getHardwareReturnDate(), shipment.getHardwareShipping(), shipment.getId());
-                throw new InvalidDateException("Return date cannot be before shipping date!");
+            if (shipment.getHardwareEmployeeReceivedDate().isAfter(shipment.getHardwareReturnDate())) {
+                log.error("Return date {} is before Employee Received date {} for shipment ID {}", shipment.getHardwareReturnDate(), shipment.getHardwareEmployeeReceivedDate(), shipment.getId());
+                throw new InvalidDateException("Return date cannot be before Employee Received date!");
             }
             log.info("Shipment ID {} marked as returned with date {}", shipment.getId(), shipment.getHardwareReturnDate());
         }
-
         hardwareShipmentRepository.saveAll(shipments);
     }
+
+    public void markAsHardwareShipmentInstitutionReceived(Long hardwareMovementId){
+        log.info("Marking shipments as received in Institution for HardwareMovement ID: {}", hardwareMovementId);
+
+        List<HardwareShipment> shipments = hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovementId);
+        if(shipments.isEmpty()){
+            log.warn("No shipments found for HardwareMovement ID: {}", hardwareMovementId);
+            throw new HardwareShipmentNotFoundException("Hardware Shipment not found!");
+        }
+
+        for(HardwareShipment shipment : shipments){
+            shipment.setHardwareInstitutionReceivedDate(LocalDate.now());
+            if (shipment.getHardwareReturnDate().isAfter(shipment.getHardwareInstitutionReceivedDate())) {
+                log.error("Institution Received date {} is before return date {} for shipment ID {}", shipment.getHardwareInstitutionReceivedDate(), shipment.getHardwareReturnDate(), shipment.getId());
+                throw new InvalidDateException("Institution Received date cannot be before Return date!");
+            }
+            log.info("Shipment ID {} marked as return in Institution with date {}", shipment.getId(), shipment.getHardwareInstitutionReceivedDate());
+
+            shipment.getHardware().setStatus(HardwareStatus.AVAILABLE);
+            log.info("Hardware {} {} {} has been marked as AVAILABLE!",
+                    shipment.getHardware().getModel(),
+                    shipment.getHardware().getBrand(),
+                    shipment.getHardware().getSerialNumber());
+        }
+        hardwareShipmentRepository.saveAll(shipments);
+    }
+
 
     public List<HardwareShipmentResponseDTO> getHardwareShipmentByHardwareMovementId(Long hardwareMovementId) {
         log.info("Fetching shipments for HardwareMovement ID: {}", hardwareMovementId);
