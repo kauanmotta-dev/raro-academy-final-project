@@ -17,13 +17,19 @@ import java.util.List;
 import java.util.Stack;
 import java.util.stream.Collectors;
 
-
 import static br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus.*;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class HardwareService {
+
+//    .
+//    .
+//   CALCULAR TEMPO DE USO
+//    encontrar por status
+//    .
+//    .
 
     private final HardwareRepository hardwareRepository;
     private final HardwareMapper mapper;
@@ -60,7 +66,7 @@ public class HardwareService {
         List<Hardware> hardwares = hardwareRepository.findBySerialNumberIn(hardwareSerialNumber);
 
         if (hardwares.isEmpty()){
-            log.error("Hardware status must be provided.");
+            log.error("No hardware found for the provided serial numbers: {}", hardwareSerialNumber);
             throw new HardwareNotFoundException("Hardware not Found!");
         }
 
@@ -147,6 +153,7 @@ public class HardwareService {
     }
 
     public List<HardwareResponseDTO> findByHardwareStatus(HardwareStatus status){
+        log.info("Fetching hardware by status: {}", status);
 
         if (status != AVAILABLE &&
             status != UNAVAILABLE &&
@@ -157,6 +164,7 @@ public class HardwareService {
         }
 
         List<Hardware> hardwares = hardwareRepository.findByStatus(status);
+        log.info("Found {} hardware(s) with status {}", hardwares.size(), status);
 
         return hardwares.stream().map(mapper::toResponse).toList();
     }

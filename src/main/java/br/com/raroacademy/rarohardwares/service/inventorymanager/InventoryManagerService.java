@@ -16,12 +16,14 @@ import br.com.raroacademy.rarohardwares.repository.hardware.*;
 import br.com.raroacademy.rarohardwares.service.email.EmailService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class InventoryManagerService {
@@ -36,21 +38,26 @@ public class InventoryManagerService {
 
     // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
     public List<InventoryManagerResponseDTO> checkInventoryDemand() {
+        log.info("Checking inventory demand...");
 
         List<RequiredHardware> requiredHardwares = getAllNewRequiredHardware();
 
         Map<Long, Integer> inventoryIdTypeAndQuantityList = addEachTypeIdQuantity(requiredHardwares);
         List<InventoryManagerResponseDTO> responseDto = verifyIfTypeIdStockMeetsDemand(inventoryIdTypeAndQuantityList);
+
+        log.info("checkInventoryDemand completed with {} types needing action", responseDto.size());
         return responseDto;
     }
 
 
     private List<RequiredHardware> getAllNewRequiredHardware() {
+
         List<RequiredHardware> requiredHardwares = requiredHardwareRepository.findAll();
         return requiredHardwares;
     }
 
     private Map<Long, Integer> addEachTypeIdQuantity(List<RequiredHardware> requiredHardwares) {
+
         Map<Long, Integer> inventoryIdTypeAndQuantityMap = new HashMap<>(); // Map vazio
 
         for (RequiredHardware requiredHardware : requiredHardwares) {
@@ -132,6 +139,8 @@ public class InventoryManagerService {
     }
 
     public PredictShippingTimeDTO predictShippingTime(Long hardwareShipmentId) {
+        log.info("Starting predictShippingTime for shipment ID: {}", hardwareShipmentId);
+
         Optional<HardwareShipment> predictedShipping = hardwareShipmentRepository.findById(hardwareShipmentId);
         if (predictedShipping.isEmpty()) {
             throw new HardwareShipmentNotFoundException("The ID provided does not match any shipment.");
@@ -181,11 +190,15 @@ public class InventoryManagerService {
         int daysUntilTransitEnd = (int) (waitingTimeInDays - Math.abs(daysSpentInTransit));
 
         PredictShippingTimeDTO responseDTO = new PredictShippingTimeDTO(daysUntilTransitEnd);
+
+        log.info("predictShippingTime completed.");
         return responseDTO;
 
     }
 
     public InventoryStatisticsResponseDTO getHardwareStatistics(Long hardwareIdType) {
+        log.info("Starting getHardwareStatistics for hardware type ID: {}", hardwareIdType);
+
 
         HardwareTypes hardwareType = hardwareTypesRepository
                 .findById(hardwareIdType)
@@ -198,6 +211,7 @@ public class InventoryManagerService {
         Map<String, Integer> avgShippingTime = getShippingTimeByRegion();
         Double defectiveRate = calculateDefectiveRate(hardwareIdType);
 
+        log.info("getHardwareStatistics completed for hardware type: {}", hardwareType.getName());
         return new InventoryStatisticsResponseDTO(
                 hardwareType.getName(),
                 avgRestockTime,

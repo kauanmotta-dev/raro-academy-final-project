@@ -34,7 +34,7 @@ public class HardwareShipmentService {
     // encontrar por hardware
 
     protected List<HardwareShipmentResponseDTO> registerHardwareMovement (HardwareMovement hardwareMovement){
-        log.info("Registering hardware shipment for employee CPF: {}", hardwareMovement.getEmployee().getCpf());
+        log.info("Starting hardware shipment registration for employee CPF: {}", hardwareMovement.getEmployee().getCpf());
 
         List<Hardware> hardwares = hardwareMovement.getHardware();
 
@@ -57,7 +57,7 @@ public class HardwareShipmentService {
             responseDTO.add(mapper.toResponseDTO(shipment));
         }
 
-        log.info("Completed hardware shipment registration for employee CPF: {}", hardwareMovement.getEmployee().getCpf());
+        log.info("Hardware shipment registration completed for employee CPF: {}", hardwareMovement.getEmployee().getCpf());
         return responseDTO;
     }
 

@@ -12,12 +12,14 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/employees")
 @RequiredArgsConstructor
@@ -34,13 +36,16 @@ public class EmployeeController {
 
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Employee successfully created",
+
                     content = @Content(schema = @Schema(implementation = EmployeeResponseDTO.class))),
             @ApiResponse(responseCode = "400", description = "Validation error or CPF already exists", content = @Content),
             @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
     })
     @PostMapping
     public ResponseEntity<EmployeeResponseDTO> createEmployee(@RequestBody @Valid EmployeeRequestDTO dto) {
+        log.info("POST /employees called to create a new employee with data: {}", dto);
         EmployeeResponseDTO saved = employeeService.createEmployee(dto);
+        log.info("Employee created successfully with id: {}", saved.id());
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
@@ -56,7 +61,10 @@ public class EmployeeController {
     })
     @GetMapping
     public ResponseEntity<List<EmployeeResponseDTO>> getAllEmployees() {
-        return ResponseEntity.ok(employeeService.getEmployees());
+        log.info("GET /employees called to fetch all employees");
+        List<EmployeeResponseDTO> employeeDto = employeeService.getEmployees();
+        log.info("Retrieved {} employees", employeeDto.size());
+        return ResponseEntity.ok(employeeDto);
     }
 
     @Operation(
@@ -72,7 +80,10 @@ public class EmployeeController {
     })
     @GetMapping("/{id}")
     public ResponseEntity<EmployeeResponseDTO> getEmployeeById(@PathVariable Long id) {
-        return ResponseEntity.ok(employeeService.getEmployeeById(id));
+        log.info("GET /employees/{} called to fetch employee by ID", id);
+        EmployeeResponseDTO employeeDto = employeeService.getEmployeeById(id);
+        log.info("Employee retrieved: id = {}", id);
+        return ResponseEntity.ok(employeeDto);
     }
 
     @Operation(
@@ -88,7 +99,10 @@ public class EmployeeController {
     })
     @GetMapping("/name/{name}")
     public ResponseEntity<List<EmployeeResponseDTO>> getEmployeesByName(@PathVariable String name) {
-        return ResponseEntity.ok(employeeService.getEmployeeByName(name));
+        log.info("GET /employees/name/{} called to fetch employees by name", name);
+        List<EmployeeResponseDTO> employeeDTO = employeeService.getEmployeeByName(name);
+        log.info("Number of employees found with name '{}': {}", name, employeeDTO.size());
+        return ResponseEntity.ok(employeeDTO);
     }
 
     @Operation(
@@ -105,7 +119,10 @@ public class EmployeeController {
     })
     @PutMapping("/{id}")
     public ResponseEntity<EmployeeResponseDTO> updateEmployee(@PathVariable Long id, @RequestBody @Valid EmployeeUpdateRequestDTO dto) {
-        return ResponseEntity.ok(employeeService.updateEmployeeById(id, dto));
+        log.info("PUT /employees/{} called to update employee with data: {}", id, dto);
+        EmployeeResponseDTO employeeUpdated = employeeService.updateEmployeeById(id, dto);
+        log.info("Employee updated successfully: id = {}", id);
+        return ResponseEntity.ok(employeeUpdated);
     }
 
     @Operation(
@@ -122,7 +139,10 @@ public class EmployeeController {
     })
     @PatchMapping("/{id}/reactive")
     public ResponseEntity<EmployeeResponseDTO> reactiveEmployee(@PathVariable Long id, @RequestBody @Valid EmployeReactivateDTO dto) {
-        return ResponseEntity.ok(employeeService.reactivateEmployeeId(id, dto));
+        log.info("PATCH /employees/{}/reactive called to reactivate employee with data: {}", id, dto);
+        EmployeeResponseDTO employeeReactivated = employeeService.reactivateEmployeeId(id, dto);
+        log.info("Employee reactivated successfully: id = {}", id);
+        return ResponseEntity.ok(employeeReactivated);
     }
 
     @Operation(
@@ -139,7 +159,10 @@ public class EmployeeController {
     })
     @PatchMapping("/{id}/inactive")
     public ResponseEntity<EmployeeResponseDTO> inactiveEmployee(@PathVariable Long id, @RequestBody @Valid EmployeInactivateDTO dto) {
-        return ResponseEntity.ok(employeeService.inactiveEmployeeId(id, dto));
+        log.info("PATCH /employees/{}/inactive called to inactivate employee with data: {}", id, dto);
+        EmployeeResponseDTO employeeInactivated = employeeService.inactiveEmployeeId(id, dto);
+        log.info("Employee inactivated successfully: id = {}", id);
+        return ResponseEntity.ok(employeeInactivated);
     }
 
     @Operation(
@@ -155,7 +178,9 @@ public class EmployeeController {
     })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteEmployee(@PathVariable Long id) {
+        log.info("DELETE /employees/{} called to delete employee", id);
         employeeService.deleteEmployeeId(id);
+        log.info("Employee deleted successfully: id = {}", id);
         return ResponseEntity.noContent().build();
     }
 }

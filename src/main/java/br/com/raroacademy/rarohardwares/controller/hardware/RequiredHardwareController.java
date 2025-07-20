@@ -7,19 +7,18 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @RestController
 @RequestMapping("/required-hardware")
 @RequiredArgsConstructor
-@Tag(name="Required Hardware",
-        description = "Managing employees' request for hardwares, including creation, updating, deletion, and retrieval of hardware type records")
 public class RequiredHardwareController {
     private final RequiredHardwareService requiredHardwareService;
 
@@ -36,7 +35,9 @@ public class RequiredHardwareController {
     })
     @GetMapping("/{requiredHardwareId}")
     public ResponseEntity<RequiredHardwareResponseDTO> findRequiredHardwareById(@PathVariable Long requiredHardwareId) {
+        log.info("GET /required-hardware/{} - Retrieving required hardware by ID", requiredHardwareId);
         RequiredHardwareResponseDTO responseDTO = requiredHardwareService.findRequiredHardwareById(requiredHardwareId);
+        log.info("Required hardware with ID {} successfully retrieved", requiredHardwareId);
         return ResponseEntity.ok(responseDTO);
     }
 
@@ -53,7 +54,9 @@ public class RequiredHardwareController {
     })
     @PostMapping
     public ResponseEntity<RequiredHardwareResponseDTO> createRequiredHardware(@RequestBody @Valid RequiredHardwareRequestDTO requiredHardwareRequestDTO) {
+        log.info("POST /required-hardware - Creating required hardware with data: {}", requiredHardwareRequestDTO);
         RequiredHardwareResponseDTO created = requiredHardwareService.createRequiredHardware(requiredHardwareRequestDTO);
+        log.info("Required hardware successfully created with ID: {}", created.idRequiredHardware());
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
 
@@ -76,7 +79,9 @@ public class RequiredHardwareController {
             @PathVariable Long requiredHardwareId,
             @RequestBody @Valid RequiredHardwareRequestDTO requiredHardwareRequestDTO
     ) {
+        log.info("PUT /required-hardware/{} - Updating required hardware with data: {}", requiredHardwareId, requiredHardwareRequestDTO);
         RequiredHardwareResponseDTO responseDTO = requiredHardwareService.updateRequiredHardware(requiredHardwareId, requiredHardwareRequestDTO);
+        log.info("Required hardware with ID {} successfully updated", requiredHardwareId);
         return ResponseEntity.ok(responseDTO);
     }
 
@@ -92,7 +97,9 @@ public class RequiredHardwareController {
     })
     @DeleteMapping("/{requiredHardwareId}")
     public ResponseEntity<Void> deleteRequiredHardware(@PathVariable Long requiredHardwareId) {
+        log.info("DELETE /required-hardware/{} - Deleting required hardware", requiredHardwareId);
         requiredHardwareService.deleteRequiredHardware(requiredHardwareId);
+        log.info("Required hardware with ID {} successfully deleted", requiredHardwareId);
         return ResponseEntity.noContent().build();
     }
 }
