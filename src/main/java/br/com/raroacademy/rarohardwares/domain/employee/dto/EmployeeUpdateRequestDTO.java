@@ -26,10 +26,6 @@ public record EmployeeUpdateRequestDTO(
         @Schema(description = "Additional information for the employee's address", example = "House 2")
         String complement,
 
-//        @NotBlank(message = "Required hardware must not be blank")
-//        @Schema(description = "List of hardware the employee needs to perform their job", example = "Laptop, Monitor, iPhone")
-//        String requiredHardware,
-
         @NotBlank(message = "Residence number must not be blank")
         @Schema(description = "Building or house number", example = "10")
         String unit

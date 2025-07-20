@@ -27,7 +27,7 @@ import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
 
 @RestController
 @RequestMapping("user")
-@Tag(name="user", description = "Controller responsible for creating, updating, and managing user data")
+@Tag(name="User", description = "Controller responsible for creating, updating, and managing user data")
 public class UserController {
 
     @Autowired

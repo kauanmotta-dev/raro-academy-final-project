@@ -42,10 +42,6 @@ public record EmployeeRequestDTO(
         )
         @Schema(description = "Employee's contact phone number", example = "(11) 98765-4321")
         String phoneNumber
-
-//        @NotBlank
-//        @Schema(description = "List of hardware required for the employee to perform their work", example = "Laptop, Monitor, iPhone")
-//        String requiredHardware
 ) {
 }
 

@@ -24,10 +24,10 @@ public class EmployeeMapper {
                 employee.getId(),
                 employee.getCpf(),
                 employee.getName(),
+                employee.getPhoneNumber(),
                 employee.getContractStart(),
                 employee.getContractTermination(),
                 addressDTOs
-//                employee.getRequiredHardware()
         );
     }
 

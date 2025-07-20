@@ -5,6 +5,7 @@ import br.com.raroacademy.rarohardwares.domain.user.dto.CreateUserRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.user.dto.UpdateUserRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.user.email.Email;
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
+import br.com.raroacademy.rarohardwares.exceptions.user.EmailAlreadyExistsException;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
 import br.com.raroacademy.rarohardwares.service.email.EmailService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,7 +59,7 @@ public class UserService {
         }
 
         if (userRepository.findByEmail(dto.email()) != null) {
-            throw new IllegalArgumentException("User with this email already exists");
+            throw new EmailAlreadyExistsException("User with this email already exists");
         }
 
         var encryptedPassword = new BCryptPasswordEncoder().encode(dto.password());
