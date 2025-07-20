@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -25,7 +26,8 @@ public class HardwareTypesController {
 
     @Operation(
     summary = "Create new Hardware Type",
-    description = "Creates a new hardware type using the provided request data"
+    description = "Creates a new hardware type using the provided request data",
+    security = @SecurityRequirement(name = "bearerAuth")
             )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Hardware Type successfully created",
@@ -41,7 +43,8 @@ public class HardwareTypesController {
 
     @Operation(
             summary = "Overwrites an existing Hardware Type",
-            description = "Overwrites an existing hardware type using the provided request data"
+            description = "Overwrites an existing hardware type using the provided request data",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Hardware Type successfully updated",
@@ -58,7 +61,8 @@ public class HardwareTypesController {
 
     @Operation(
             summary = "Delete an existing Hardware Type",
-            description = "Deletes an existing hardware type using the provided request data"
+            description = "Deletes an existing hardware type using the provided request data",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Hardware Type successfully deleted", content = @Content),
@@ -73,7 +77,8 @@ public class HardwareTypesController {
 
     @Operation(
             summary = "Retrieve the hardware type",
-            description = "Retrieves an existing hardware type using the provided request data"
+            description = "Retrieves an existing hardware type using the provided request data",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200",

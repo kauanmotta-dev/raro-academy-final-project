@@ -5,6 +5,7 @@ import br.com.raroacademy.rarohardwares.service.hardware.HardwareShipmentService
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +22,8 @@ public class HardwareShipmentController {
     private final HardwareShipmentService hardwareShipmentService;
 
     @PostMapping("/employeeReceive")
-    @Operation(summary = "Mark a hardware shipment as received by Employee")
+    @Operation(summary = "Mark a hardware shipment as received by Employee",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Hardware movement has been marked as received"),
             @ApiResponse(responseCode = "404", description = "Hardware Movement not found")
@@ -32,7 +34,8 @@ public class HardwareShipmentController {
     }
 
     @PostMapping("/return")
-    @Operation(summary = "Mark a hardware shipment as returned")
+    @Operation(summary = "Mark a hardware shipment as returned",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Hardware movement has been marked as returned"),
             @ApiResponse(responseCode = "404", description = "Hardware Movement not found")
@@ -43,7 +46,8 @@ public class HardwareShipmentController {
     }
 
     @PostMapping("/institutionReceive")
-    @Operation(summary = "Mark a hardware shipment as received by Institution")
+    @Operation(summary = "Mark a hardware shipment as received by Institution",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Hardware movement has been marked as received"),
             @ApiResponse(responseCode = "404", description = "Hardware Movement not found")
@@ -54,7 +58,8 @@ public class HardwareShipmentController {
     }
 
     @GetMapping
-    @Operation(summary = "Get all hardware shipments by hardware movement ID")
+    @Operation(summary = "Get all hardware shipments by hardware movement ID",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Hardware movement registered successfully"),
             @ApiResponse(responseCode = "404", description =  "List of hardware movements returned successfully")

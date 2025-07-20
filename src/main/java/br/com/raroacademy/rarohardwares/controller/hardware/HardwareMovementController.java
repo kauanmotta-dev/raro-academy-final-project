@@ -5,6 +5,7 @@ import br.com.raroacademy.rarohardwares.service.hardware.HardwareMovementService
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +26,8 @@ public class HardwareMovementController {
     private final HardwareMovementService hardwareMovementService;
 
     @PostMapping
-    @Operation(summary = "Register a new hardware movement")
+    @Operation(summary = "Register a new hardware movement",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Hardware movement registered successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid request data")
@@ -36,7 +38,8 @@ public class HardwareMovementController {
     }
 
     @GetMapping("/{hardwareMovementId}")
-    @Operation(summary = "Get hardware movement by ID")
+    @Operation(summary = "Get hardware movement by ID",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Hardware movement found"),
             @ApiResponse(responseCode = "404", description = "Hardware movement not found")
@@ -47,7 +50,8 @@ public class HardwareMovementController {
     }
 
     @GetMapping
-    @Operation(summary = "Get all hardware movements")
+    @Operation(summary = "Get all hardware movements",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "List of hardware movements returned successfully")
     })
@@ -63,7 +67,8 @@ public class HardwareMovementController {
     }
 
     @PutMapping("/{hardwareMovementId}")
-    @Operation(summary = "Update a hardware movement by ID")
+    @Operation(summary = "Update a hardware movement by ID",
+            security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Hardware movement updated successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid update data"),

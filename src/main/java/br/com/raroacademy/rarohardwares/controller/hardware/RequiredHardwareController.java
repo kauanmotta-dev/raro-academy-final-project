@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,7 +22,8 @@ public class RequiredHardwareController {
 
     @Operation(
             summary = "Retrieve the request for a type of hardware using the request's ID",
-            description = "Retrieves the request for a type of hardware using the provided request data"
+            description = "Retrieves the request for a type of hardware using the provided request data",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Required Hardware successfully retrieved",
@@ -37,7 +39,8 @@ public class RequiredHardwareController {
 
     @Operation(
             summary = "Register a new request for a hardware type",
-            description = "Registers the request for a hardware type using the provided request data"
+            description = "Registers the request for a hardware type using the provided request data",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Required Hardware successfully created",
@@ -53,7 +56,8 @@ public class RequiredHardwareController {
 
     @Operation(
             summary = "Overwrite an existing request for a hardware type",
-            description = "Overwrites an existing request for a hardware type using the provided request data"
+            description = "Overwrites an existing request for a hardware type using the provided request data",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Required Hardware successfully updated",
@@ -75,7 +79,8 @@ public class RequiredHardwareController {
 
     @Operation(
             summary = "Delete an existing request for a hardware type",
-            description = "Deletes an existing request for a hardware type using the provided request data"
+            description = "Deletes an existing request for a hardware type using the provided request data",
+            security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Required Hardware successfully deleted", content = @Content),

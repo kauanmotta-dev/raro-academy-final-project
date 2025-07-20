@@ -121,7 +121,6 @@ public class UserServiceTest {
         assertNotNull(createdUser.getConfirmationToken());
         assertNotNull(createdUser.getConfirmationTokenExpiresAt());
 
-        // Verifica se o e-mail foi enviado
         verify(emailService, times(1)).sendConfirmationEmail(createdUser);
     }
 
@@ -256,8 +255,6 @@ public class UserServiceTest {
         assertNotNull(user.getResetPasswordToken());
         assertNotNull(user.getResetPasswordExpiresAt());
     }
-
-    // ----- resetPassword -----
 
     @Test
     void shouldThrowIfTokenIsInvalid() {
@@ -428,6 +425,12 @@ public class UserServiceTest {
         assertNotEquals(oldPassword, user.getPassword());
         verify(userRepository).save(user);
     }
+
+  //
+
+
+
+
 
     }
 
