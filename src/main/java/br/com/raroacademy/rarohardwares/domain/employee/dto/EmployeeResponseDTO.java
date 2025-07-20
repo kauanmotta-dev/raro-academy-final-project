@@ -17,6 +17,9 @@ public record EmployeeResponseDTO (
         @Schema(description = "Employee name", example = "José dos Santos")
         String name,
 
+        @Schema(description = "Employee's contact phone number", example = "(11) 98765-4321")
+        String phoneNumber,
+
         @Schema(description = "Employee date start contract", example = "10/07/2024")
         LocalDate contractStart,
 
@@ -25,8 +28,5 @@ public record EmployeeResponseDTO (
 
         @Schema(description = "Employee address residence")
         List<AddressResponseDTO> adresses
-
-//        @Schema(description = "Employee Hardware list required")
-//        String requiredHardware
 ) {
 }

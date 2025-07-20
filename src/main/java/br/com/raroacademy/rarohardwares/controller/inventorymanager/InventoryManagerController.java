@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,6 +25,7 @@ import br.com.raroacademy.rarohardwares.service.inventorymanager.InventoryManage
 
 @RestController
 @RequestMapping("/inventory-manager")
+@Tag(name="Inventory Manager", description = "Handles operations related to inventory control, including shipment time prediction and hardware usage statistics")
 public class InventoryManagerController {
     @Autowired
     private InventoryManagerService inventoryManagerService;
@@ -84,5 +86,4 @@ public class InventoryManagerController {
         InventoryStatisticsResponseDTO responseDTO = inventoryManagerService.getHardwareStatistics(id_type);
         return ResponseEntity.ok(responseDTO);
     }
-
 }

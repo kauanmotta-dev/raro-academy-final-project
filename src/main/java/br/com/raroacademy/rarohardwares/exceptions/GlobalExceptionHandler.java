@@ -3,6 +3,7 @@ package br.com.raroacademy.rarohardwares.exceptions;
 import br.com.raroacademy.rarohardwares.exceptions.address.InvalidZipCodeException;
 import br.com.raroacademy.rarohardwares.exceptions.employee.*;
 import br.com.raroacademy.rarohardwares.exceptions.hardware.*;
+import br.com.raroacademy.rarohardwares.exceptions.user.EmailAlreadyExistsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -92,6 +93,11 @@ public class GlobalExceptionHandler {
     }
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<String> badRequestGenericException(NotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ResponseEntity<String> handlemailAlreadyExistsException(EmailAlreadyExistsException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
 }
