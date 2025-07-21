@@ -10,6 +10,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -25,16 +27,15 @@ import br.com.raroacademy.rarohardwares.domain.message.dto.MessageResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.user.entity.User;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
 
+@Slf4j
 @RestController
 @RequestMapping("user")
-@Tag(name="User", description = "Controller responsible for creating, updating, and managing user data")
+@RequiredArgsConstructor
+@Tag(name="user", description = "Controller responsible for creating, updating, and managing user data")
 public class UserController {
 
-    @Autowired
-    UserRepository userRepository;
-
-    @Autowired
-    UserService userService;
+    private final UserRepository userRepository;
+    private final UserService userService;
 
     @Operation(
             summary = "Get all employees",
@@ -46,7 +47,10 @@ public class UserController {
 
     @GetMapping
     public List<User> listAll() {
-        return userRepository.findAll();
+        log.info("Starting GET /user - List all users");
+        List<User> users =  userRepository.findAll();
+        log.info("Finished GET /user - Returned {} users", users.size());
+        return users;
     }
 
     @Operation(
@@ -63,7 +67,9 @@ public class UserController {
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDTO> login(@RequestBody LoginRequestDTO loginRequest) {
+        log.info("Starting POST /user/login - Login attempt for email: {}", loginRequest.email());
         String accessToken = userService.login(loginRequest.email(), loginRequest.password());
+        log.info("Finished POST /user/login - Login successful for email: {}", loginRequest.email());
         return ResponseEntity.ok(new LoginResponseDTO(accessToken));
     }
 
@@ -80,7 +86,9 @@ public class UserController {
 
     @PostMapping("/create")
     public ResponseEntity<MessageResponseDTO> register(@RequestBody CreateUserRequestDTO dto) {
+        log.info("Starting POST /user/create - Creating user with email: {}", dto.email());
         userService.create(dto);
+        log.info("Finished POST /user/create - User created with email: {}", dto.email());
         return ResponseEntity.ok(new MessageResponseDTO("Account successfully created, check your email to activate it"));
     }
 
@@ -98,7 +106,9 @@ public class UserController {
 
     @GetMapping("/confirm")
     public ResponseEntity<MessageResponseDTO> activate(@RequestParam String token) {
+        log.info("Starting GET /user/confirm - Account activation attempt with token");
         userService.confirmAccount(token);
+        log.info("Finished GET /user/confirm - Account activated");
         return ResponseEntity.ok(new MessageResponseDTO("Account successfully activated"));
     }
 
@@ -118,7 +128,9 @@ public class UserController {
     @PutMapping("/update")
     public ResponseEntity<MessageResponseDTO> updateUser(@RequestBody UpdateUserRequestDTO dto) {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        log.info("Starting PUT /user/update - Updating user data for email: {}", email);
         userService.updateUser(email, dto);
+        log.info("Finished PUT /user/update - Updated user data for email: {}", email);
         return ResponseEntity.ok(new MessageResponseDTO("Data successfully updated"));
     }
 
@@ -136,7 +148,9 @@ public class UserController {
 
     @PostMapping("/forgot-password")
     public ResponseEntity<MessageResponseDTO> forgotPassword(@RequestBody ForgotPasswordRequestDTO dto) {
+        log.info("Starting POST /user/forgot-password - Password recovery requested for email: {}", dto.email());
         userService.sendEmailRecovery(dto.email());
+        log.info("Finished POST /user/forgot-password - Password recovery email sent (if email exists) for email: {}", dto.email());
         return ResponseEntity.ok(new MessageResponseDTO("If the email exists, we will send recovery instructions"));
     }
 
@@ -154,7 +168,9 @@ public class UserController {
 
     @PostMapping("/reset-password")
     public ResponseEntity<MessageResponseDTO> resetPassword(@RequestBody ResetPasswordRequestDTO dto) {
+        log.info("Starting POST /user/reset-password - Resetting password with token");
         userService.resetPassword(dto.resetToken(), dto.newPassword());
+        log.info("Finished POST /user/reset-password - Password reset successful");
         return ResponseEntity.ok().body(new MessageResponseDTO("Password successfully reset"));
     }
 }

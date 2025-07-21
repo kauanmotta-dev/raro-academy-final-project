@@ -9,7 +9,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -23,32 +23,34 @@ import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventorySta
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.PredictShippingTimeDTO;
 import br.com.raroacademy.rarohardwares.service.inventorymanager.InventoryManagerService;
 
+@Slf4j
 @RestController
 @RequestMapping("/inventory-manager")
-@Tag(name="Inventory Manager", description = "Handles operations related to inventory control, including shipment time prediction and hardware usage statistics")
 public class InventoryManagerController {
     @Autowired
     private InventoryManagerService inventoryManagerService;
 
-//    @Operation(
-//            summary = "Check the availability of hardwares currently in stock against demand from employees",
-//            description = "Checks if the available units of a given type of hardware currently in stock meets employees' demand without compromising their minimum available units",
-//            security = @SecurityRequirement(name = "bearerAuth")
-//    )
-//    @ApiResponses(value = {
-//            @ApiResponse(responseCode = "200", description = "Monthly Stock was checked with success",
-//                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = InventoryManagerResponseDTO.class)))
-//            ),
-//            @ApiResponse(responseCode = "400", description = "There was no valid user email to inform the need to buy", content = @Content),
-//            @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
-//            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-//    })
-//    @GetMapping("/stock")
-//    public ResponseEntity<List<InventoryManagerResponseDTO>> checkStock() {
-//        var userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
-//        List<InventoryManagerResponseDTO> responseDTO = inventoryManagerService.checkInventoryDemand();
-//        return ResponseEntity.ok(responseDTO);
-//    }
+    @Operation(
+            summary = "Check the availability of hardwares currently in stock against demand from employees",
+            description = "Checks if the available units of a given type of hardware currently in stock meets employees' demand without compromising their minimum available units",
+            security = @SecurityRequirement(name = "bearerAuth")
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Monthly Stock was checked with success",
+                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = InventoryManagerResponseDTO.class)))
+            ),
+            @ApiResponse(responseCode = "400", description = "There was no valid user email to inform the need to buy", content = @Content),
+            @ApiResponse(responseCode = "404", description = "Hardware Type not found error", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+    })
+    @GetMapping("/stock")
+    public ResponseEntity<List<InventoryManagerResponseDTO>> checkStock() {
+        log.info("GET /inventory-manager/stock - Checking hardware stock availability");
+        var userEmail = SecurityContextHolder.getContext().getAuthentication().getName();
+        List<InventoryManagerResponseDTO> responseDTO = inventoryManagerService.checkInventoryDemand();
+        log.info("Stock check completed, found {} hardware entries", responseDTO.size());
+        return ResponseEntity.ok(responseDTO);
+    }
 
     @Operation(
             summary = "Predict how many days are left until a hardware reaches its intended destination",
@@ -65,7 +67,9 @@ public class InventoryManagerController {
     })
     @GetMapping("/shipment/{Shipment_Id}")
     public ResponseEntity<PredictShippingTimeDTO> predictShippingTime(@PathVariable Long Shipment_Id) {
+        log.info("GET /inventory-manager/shipment/{} - Predicting shipping time", Shipment_Id);
         PredictShippingTimeDTO responseDTO = inventoryManagerService.predictShippingTime(Shipment_Id);
+        log.info("Shipping time prediction completed for shipment ID {}", Shipment_Id);
         return ResponseEntity.ok(responseDTO);
     }
 
@@ -83,7 +87,10 @@ public class InventoryManagerController {
     })
     @GetMapping("/statistics/{id_type}")
     public ResponseEntity<InventoryStatisticsResponseDTO> getStatisticsByTypeId(@PathVariable Long id_type) {
+        log.info("GET /inventory-manager/statistics/{} - Fetching statistics for hardware type", id_type);
         InventoryStatisticsResponseDTO responseDTO = inventoryManagerService.getHardwareStatistics(id_type);
+        log.info("Statistics fetched successfully for hardware type {}", id_type);
         return ResponseEntity.ok(responseDTO);
     }
+
 }

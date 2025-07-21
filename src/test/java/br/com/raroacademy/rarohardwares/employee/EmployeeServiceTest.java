@@ -70,7 +70,7 @@ class EmployeeServiceTest {
         when(addressMapper.toAddressResponseDTO(viaCep)).thenReturn(addressResponse);
         when(employeeRepository.save(any(Employee.class))).thenReturn(employee);
         when(employeeMapper.toResponseDTO(any())).thenReturn(
-                new EmployeeResponseDTO(1L, "89012345009", "Ana Beatriz da Cunha", request.contractStart(), null, List.of(addressResponse))
+                new EmployeeResponseDTO(1L, "89012345009", "Ana Beatriz da Cunha", "999999999", request.contractStart(), null, List.of(addressResponse))
         );
 
         // Act
@@ -93,8 +93,8 @@ class EmployeeServiceTest {
         emp2.setName("Fernanda Lima");
 
         when(employeeRepository.findAll()).thenReturn(List.of(emp1, emp2));
-        when(employeeMapper.toResponseDTO(emp1)).thenReturn(new EmployeeResponseDTO(1L, "11111111111", "Lucas Costa", LocalDate.now(), null, null));
-        when(employeeMapper.toResponseDTO(emp2)).thenReturn(new EmployeeResponseDTO(2L, "22222222222", "Fernanda Lima", LocalDate.now(), null, null));
+        when(employeeMapper.toResponseDTO(emp1)).thenReturn(new EmployeeResponseDTO(1L, "11111111111", "Lucas Costa", "999999999", LocalDate.now(), null, null));
+        when(employeeMapper.toResponseDTO(emp2)).thenReturn(new EmployeeResponseDTO(2L, "22222222222", "Fernanda Lima","999999999", LocalDate.now(), null, null));
 
         List<EmployeeResponseDTO> result = employeeService.getEmployees();
 
@@ -150,6 +150,7 @@ class EmployeeServiceTest {
                         employeeId,
                         "56473829100",
                         "Rafael Oliveira Mendes",
+                        "999999999",
                         employee.getContractStart(),
                         null,
                         List.of(addressResponse)
@@ -208,7 +209,7 @@ class EmployeeServiceTest {
         when(employeeRepository.findById(employeeId)).thenReturn(Optional.of(employee));
         when(employeeRepository.save(employee)).thenReturn(employee);
         when(employeeMapper.toResponseDTO(employee)).thenReturn(
-                new EmployeeResponseDTO(3L, "32165498700", "Camila dos Santos", start, end, null)
+                new EmployeeResponseDTO(3L, "32165498700", "Camila dos Santos", "999999999", start, end, null)
         );
 
         // Act
@@ -228,7 +229,7 @@ class EmployeeServiceTest {
 
         when(employeeRepository.findById(id)).thenReturn(Optional.of(employee));
         when(employeeMapper.toResponseDTO(employee)).thenReturn(
-                new EmployeeResponseDTO(1L, "12345678910", "Winglerson Douglas", LocalDate.now(), null, null));
+                new EmployeeResponseDTO(1L, "12345678910", "Winglerson Douglas","999999999", LocalDate.now(), null, null));
 
         EmployeeResponseDTO result = employeeService.getEmployeeById(id);
 
@@ -252,9 +253,9 @@ class EmployeeServiceTest {
 
         when(employeeRepository.findByNameContaining(name)).thenReturn(employees);
         when(employeeMapper.toResponseDTO(emp1)).thenReturn(
-                new EmployeeResponseDTO(1L, "12345678910", "João da Silva", LocalDate.now(), null, null));
+                new EmployeeResponseDTO(1L, "12345678910", "João da Silva","999999999", LocalDate.now(), null, null));
         when(employeeMapper.toResponseDTO(emp2)).thenReturn(
-                new EmployeeResponseDTO(2L, "09876543210", "João Pereira", LocalDate.now(), null, null));
+                new EmployeeResponseDTO(2L, "09876543210", "João Pereira","999999999",  LocalDate.now(), null, null));
 
         // Act
         List<EmployeeResponseDTO> result = employeeService.getEmployeeByName(name);

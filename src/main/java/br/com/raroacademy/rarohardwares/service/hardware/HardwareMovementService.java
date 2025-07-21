@@ -43,7 +43,8 @@ public class HardwareMovementService {
                 });
 
         if (employee.isInactive()){
-            throw new EmployeeNotFoundException("The Employee {} is inactive");
+            log.warn("Employee with CPF {} is inactive", dto.employeeCPF());
+            throw new EmployeeNotFoundException("The employee is inactive.");
         }
 
         List<Hardware> hardwares = hardwareRepository.findBySerialNumberIn(dto.hardwareSerialNumber());

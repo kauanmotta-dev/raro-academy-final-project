@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/hardware-movement")
 @RequiredArgsConstructor
@@ -33,7 +35,9 @@ public class HardwareMovementController {
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
     public ResponseEntity<HardwareMovementResponseDTO> registerHardwareMovement(@RequestBody @Valid HardwareMovementRequestDTO hardwareMovementRequestDTO) {
+        log.info("Request to register new hardware movement: {}", hardwareMovementRequestDTO);
         HardwareMovementResponseDTO newHardwareMovement = hardwareMovementService.makeHardwareMovement(hardwareMovementRequestDTO);
+        log.info("Hardware movement registered successfully: {}", newHardwareMovement);
         return new ResponseEntity<>(newHardwareMovement, HttpStatus.CREATED);
     }
 
@@ -45,7 +49,9 @@ public class HardwareMovementController {
             @ApiResponse(responseCode = "404", description = "Hardware movement not found")
     })
     public ResponseEntity<HardwareMovementResponseDTO> getHardwareMovementById(@PathVariable Long hardwareMovementId) {
+        log.info("Fetching hardware movement by ID: {}", hardwareMovementId);
         HardwareMovementResponseDTO hardwareMovement = hardwareMovementService.findByHardwareMovementId(hardwareMovementId);
+        log.info("Hardware movement found: {}", hardwareMovement);
         return ResponseEntity.ok(hardwareMovement);
     }
 
@@ -59,10 +65,13 @@ public class HardwareMovementController {
 
         List<HardwareMovementResponseDTO> hardwareMovementList;
         if (employeeCPF != null) {
+            log.info("Fetching hardware movements for employee CPF: {}", employeeCPF);
             hardwareMovementList = hardwareMovementService.findHardwareMovementByEmployeeCPF(employeeCPF);
         } else {
+            log.info("Fetching all hardware movements");
             hardwareMovementList = hardwareMovementService.findAllHardwareMovement();
         }
+        log.info("Found {} hardware movement(s)", hardwareMovementList.size());
         return ResponseEntity.ok(hardwareMovementList);
     }
 
@@ -75,7 +84,9 @@ public class HardwareMovementController {
             @ApiResponse(responseCode = "404", description = "Hardware movement not found")
     })
     public ResponseEntity<HardwareMovementResponseDTO> updateHardwareMovement(@PathVariable Long hardwareMovementId, @RequestBody @Valid HardwareMovementRequestDTO updateRequest) {
+        log.info("Request to update hardware movement with ID {}: {}", hardwareMovementId, updateRequest);
         HardwareMovementResponseDTO updatedHardwareMovement = hardwareMovementService.updateHardwareMovement(hardwareMovementId, updateRequest);
+        log.info("Hardware movement updated successfully: {}", updatedHardwareMovement);
         return ResponseEntity.ok(updatedHardwareMovement);
     }
 }

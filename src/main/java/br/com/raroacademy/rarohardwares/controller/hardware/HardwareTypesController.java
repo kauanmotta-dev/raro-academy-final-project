@@ -13,11 +13,13 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
+@Slf4j
 @RestController
 @RequestMapping("/hardware-types")
 @RequiredArgsConstructor
@@ -39,7 +41,9 @@ public class HardwareTypesController {
     })
     @PostMapping
     public ResponseEntity<HardwareTypesResponseDTO> createNewHardwareType (@RequestBody @Valid HardwareTypesRequestDTO dto) {
+        log.info("POST /hardware-types - Creating new hardware type with data: {}", dto);
         HardwareTypesResponseDTO response = hardwareTypesService.createHardwareType(dto);
+        log.info("Hardware type created successfully with ID: {}", response.id());
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
@@ -57,7 +61,9 @@ public class HardwareTypesController {
     })
     @PutMapping("/{ID_type}")
     public ResponseEntity<HardwareTypesResponseDTO> updateHardwareType (@PathVariable Long ID_type,@RequestBody @Valid HardwareTypesRequestDTO dto) {
+        log.info("PUT /hardware-types/{} - Updating hardware type with data: {}", ID_type, dto);
         HardwareTypesResponseDTO response = hardwareTypesService.updateHardwareTypeById(ID_type, dto);
+        log.info("Hardware type with ID {} updated successfully.", ID_type);
         return ResponseEntity.ok(response);
     }
 
@@ -73,7 +79,9 @@ public class HardwareTypesController {
     })
     @DeleteMapping("/{ID_type}")
     public ResponseEntity<Void> deleteHardwareType(@PathVariable Long ID_type) {
+        log.info("DELETE /hardware-types/{} - Deleting hardware type", ID_type);
         hardwareTypesService.deleteHardwareType(ID_type);
+        log.info("Hardware type with ID {} deleted successfully.", ID_type);
         return ResponseEntity.noContent().build();
     }
 
@@ -92,7 +100,9 @@ public class HardwareTypesController {
     })
     @GetMapping("/{ID_type}")
     public ResponseEntity<HardwareTypesResponseDTO> getHardwareType(@PathVariable Long ID_type) {
+        log.info("GET /hardware-types/{} - Retrieving hardware type", ID_type);
         HardwareTypesResponseDTO hardwareType = hardwareTypesService.findHardwareTypeById(ID_type);
+        log.info("Hardware type with ID {} retrieved successfully.", ID_type);
         return ResponseEntity.ok(hardwareType);
     }
 }

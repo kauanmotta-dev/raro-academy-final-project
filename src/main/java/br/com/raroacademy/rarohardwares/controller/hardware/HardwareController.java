@@ -12,11 +12,13 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/hardwares")
 @RequiredArgsConstructor
@@ -33,8 +35,10 @@ public class HardwareController {
             @ApiResponse(responseCode = "400", description = "Invalids data!")
     })
     public ResponseEntity<HardwareResponseDTO> register(@RequestBody @Valid HardwareRequestDTO dto) {
-        HardwareResponseDTO response = hardwareService.registerHardware(dto);
-        return ResponseEntity.ok(response);
+        log.info("POST /api/hardwares - Registering hardware: {}", dto);
+        HardwareResponseDTO responseDTO = hardwareService.registerHardware(dto);
+        log.info("Hardware registered successfully: {}", responseDTO.serialNumber());
+        return ResponseEntity.ok(responseDTO);
     }
 
     @PatchMapping("/status")
@@ -48,8 +52,10 @@ public class HardwareController {
             @RequestParam @NotEmpty List<String> serials,
             @RequestParam HardwareStatus status
     ) {
-        List<HardwareResponseDTO> updated = hardwareService.updateHardware(serials, status);
-        return ResponseEntity.ok(updated);
+        log.info("PATCH /api/hardwares/status - Updating status to '{}' for serials: {}", status, serials);
+        List<HardwareResponseDTO> hardwareUpdated = hardwareService.updateHardware(serials, status);
+        log.info("Updated {} hardware(s)", hardwareUpdated.size());
+        return ResponseEntity.ok(hardwareUpdated);
     }
 
     @DeleteMapping
@@ -60,7 +66,9 @@ public class HardwareController {
             @ApiResponse(responseCode = "400", description = "Invalid serial numbers list")
     })
     public ResponseEntity<Void> delete(@RequestBody @NotEmpty List<String> serials) {
+        log.info("DELETE /api/hardwares - Deleting hardware(s) with serials: {}", serials);
         hardwareService.deleteHardware(serials);
+        log.info("Hardware(s) deleted successfully");
         return ResponseEntity.noContent().build();
     }
 
@@ -71,7 +79,10 @@ public class HardwareController {
             @ApiResponse(responseCode = "200", description = "List of hardwares returned successfully")
     })
     public ResponseEntity<List<HardwareResponseDTO>> findAll() {
-        return ResponseEntity.ok(hardwareService.findAllHardwares());
+        log.info("GET /api/hardwares - Fetching all hardwares");
+        List<HardwareResponseDTO> hardwaresDTO = hardwareService.findAllHardwares();
+        log.info("Fetched {} hardware(s)", hardwaresDTO.size());
+        return ResponseEntity.ok(hardwaresDTO);
     }
 
     @GetMapping("/by-serials")
@@ -84,6 +95,9 @@ public class HardwareController {
     public ResponseEntity<List<HardwareResponseDTO>> findBySerials(
             @RequestParam @NotEmpty List<String> serials
     ) {
-        return ResponseEntity.ok(hardwareService.findBySerialNumber(serials));
+        log.info("GET /api/hardwares/by-serials - Fetching hardware(s) by serials: {}", serials);
+        List<HardwareResponseDTO> hardwaresDTO = hardwareService.findBySerialNumber(serials);
+        log.info("Found {} hardware(s)", hardwaresDTO.size());
+        return ResponseEntity.ok(hardwaresDTO);
     }
 }
