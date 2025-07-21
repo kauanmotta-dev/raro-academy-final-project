@@ -7,6 +7,8 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.Har
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.TypeMovement;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
+import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.RequiredHardware;
 import br.com.raroacademy.rarohardwares.exception.employee.EmployeeNotFoundException;
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareMovementNotFoundException;
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareNotFoundException;
@@ -16,6 +18,8 @@ import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepo
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareMovementService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareShipmentService;
+import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
+import br.com.raroacademy.rarohardwares.service.inventorymanager.InventoryManagerService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -31,8 +35,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class HardwareMovementServiceTest {
@@ -52,6 +55,11 @@ public class HardwareMovementServiceTest {
     @Mock
     private HardwareShipmentService hardwareShipmentService;
 
+    @Mock
+    private HardwareTypesService hardwareTypesService;
+
+    @Mock
+    private InventoryManagerService inventoryManagerService;
 
     private HardwareMovementRequestDTO baseRequest;
     private Hardware hardware1, hardware2;
@@ -91,12 +99,15 @@ public class HardwareMovementServiceTest {
     @Test
     void shouldMakeHardwareMovementSuccessfully() throws Exception {
 
+        InventoryManagerService inventoryManagerService = mock(InventoryManagerService.class);
+
+
         hardware1.setStatus(HardwareStatus.AVAILABLE);
         hardware2.setStatus(HardwareStatus.AVAILABLE);
 
         when(employeeRepository.findByCpf("999.999.999-99")).thenReturn(Optional.of(employee));
         when(hardwareRepository.findBySerialNumberIn(List.of("1A000X", "7BWX8000Y"))).thenReturn(List.of(hardware1, hardware2));
-        when(hardwareMovementRepository.save(any())).thenAnswer(i -> i.getArgument(0)); // salvar retorna o objeto salvo
+        when(hardwareMovementRepository.save(any())).thenAnswer(i -> i.getArgument(0));
 
 
         Method metodoProtected = HardwareMovementService.class.getDeclaredMethod("makeHardwareMovement", HardwareMovementRequestDTO.class);

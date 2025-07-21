@@ -4,7 +4,6 @@ import br.com.raroacademy.rarohardwares.domain.address.dto.AddressRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.address.dto.ViaCepResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.address.entity.Address;
-import jakarta.validation.Valid;
 import org.springframework.stereotype.Component;
 
 @Component

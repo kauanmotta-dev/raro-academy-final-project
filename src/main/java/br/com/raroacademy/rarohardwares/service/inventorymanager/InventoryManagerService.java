@@ -36,7 +36,6 @@ public class InventoryManagerService {
     private final HardwareMovementRepository hardwareMovementRepository;
     private final EmailService emailService;
 
-    // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
     public List<InventoryManagerResponseDTO> checkInventoryDemand() {
         log.info("Checking inventory demand...");
 
@@ -60,7 +59,7 @@ public class InventoryManagerService {
         Map<Long, Integer> inventoryIdTypeAndQuantityMap = new HashMap<>(); // Map vazio
 
         for (RequiredHardware requiredHardware : requiredHardwares) {
-            Long currentIdType = requiredHardware.getIdHardwareTypes().getIdType();
+            Long currentIdType = requiredHardware.getHardwareTypes().getIdType();
             Integer currentQuantity = requiredHardware.getQuantityNeeded();
 
             boolean doesCurrentIdTypeAlreadyExist = inventoryIdTypeAndQuantityMap

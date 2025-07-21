@@ -1,9 +1,9 @@
 package br.com.raroacademy.rarohardwares.service.employee;
 
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressRequestDTO;
+import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.address.dto.ViaCepResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.address.entity.Address;
-import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.address.mapper.AddressMapper;
 import br.com.raroacademy.rarohardwares.domain.employee.dto.*;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;

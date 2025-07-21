@@ -42,7 +42,6 @@ class InventoryManagerServiceTests {
 
     @InjectMocks
     private InventoryManagerService inventoryManagerService;
-
     @Mock
     private HardwareTypesService hardwareTypesService;
     @Mock
@@ -83,7 +82,7 @@ class InventoryManagerServiceTests {
             // (Arrange)
             HardwareTypes mouseType = createHardwareType(1L, "Mouse", 2);
             RequiredHardware requiredHardware = new RequiredHardware();
-            requiredHardware.setIdHardwareTypes(mouseType);
+            requiredHardware.setHardwareTypes(mouseType);
             requiredHardware.setQuantityNeeded(3);
 
             List<Hardware> availableMouses = List.of(new Hardware(), new Hardware(), new Hardware(), new Hardware(), new Hardware()); // 5 mouses estarão "available"
@@ -105,7 +104,7 @@ class InventoryManagerServiceTests {
             // (Arrange)
             HardwareTypes keyboardType = createHardwareType(2L, "Keyboard", 5);
             RequiredHardware requiredHardware = new RequiredHardware();
-            requiredHardware.setIdHardwareTypes(keyboardType);
+            requiredHardware.setHardwareTypes(keyboardType);
             requiredHardware.setQuantityNeeded(10); // A demanda será por 10 teclados.
 
             List<Hardware> availableKeyboards = List.of(new Hardware(), new Hardware()); // Só tem 2 disponíveis, então deve faltar.
@@ -134,7 +133,7 @@ class InventoryManagerServiceTests {
             // (Arrange)
             HardwareTypes monitorType = createHardwareType(3L, "Monitor", 10);
             RequiredHardware requiredHardware = new RequiredHardware();
-            requiredHardware.setIdHardwareTypes(monitorType);
+            requiredHardware.setHardwareTypes(monitorType);
             requiredHardware.setQuantityNeeded(5); // Need 5
 
             // O total disponível é 12, então depois de mandar 5 (a demanda), vão sobrar 7. Como o mínimo em estoque são 10, tem que disparar um alerta.

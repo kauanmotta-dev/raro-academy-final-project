@@ -58,7 +58,7 @@ class RequiredHardwareServiceTest {
         hardwareEntity = new RequiredHardware();
         hardwareEntity.setIdRequiredHardware(HARDWARE_ID);
         hardwareEntity.setIdEmployee(employee); // <-- Objeto, não Long
-        hardwareEntity.setIdHardwareTypes(hardwareType); // <-- Objeto, não Long
+        hardwareEntity.setHardwareTypes(hardwareType); // <-- Objeto, não Long
         hardwareEntity.setQuantityNeeded(QUANTITY);
 
         responseDTO = new RequiredHardwareResponseDTO(HARDWARE_ID, EMPLOYEE_ID, TYPE_ID, QUANTITY);
@@ -105,10 +105,10 @@ class RequiredHardwareServiceTest {
 
         RequiredHardware entityFromUpdateRequest = new RequiredHardware();
         entityFromUpdateRequest.setIdEmployee(hardwareEntity.getIdEmployee());
-        entityFromUpdateRequest.setIdHardwareTypes(hardwareEntity.getIdHardwareTypes());
+        entityFromUpdateRequest.setHardwareTypes(hardwareEntity.getHardwareTypes());
         entityFromUpdateRequest.setQuantityNeeded(updatedQuantity);
 
-        RequiredHardware finalUpdatedEntity = new RequiredHardware(HARDWARE_ID, updatedQuantity, hardwareEntity.getIdEmployee(), hardwareEntity.getIdHardwareTypes());
+        RequiredHardware finalUpdatedEntity = new RequiredHardware(HARDWARE_ID, updatedQuantity, hardwareEntity.getIdEmployee(), hardwareEntity.getHardwareTypes());
         RequiredHardwareResponseDTO updatedResponse = new RequiredHardwareResponseDTO(HARDWARE_ID, EMPLOYEE_ID, TYPE_ID, updatedQuantity);
 
         when(requiredHardwareRepository.findById(HARDWARE_ID)).thenReturn(Optional.of(hardwareEntity));

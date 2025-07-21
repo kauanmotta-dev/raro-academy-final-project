@@ -7,6 +7,8 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.mapper.HardwareShipmentMapper;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
+import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.RequiredHardware;
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareShipmentNotFoundException;
 import br.com.raroacademy.rarohardwares.exception.hardware.InvalidDateException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
@@ -14,6 +16,9 @@ import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepo
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepository;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareShipmentService;
+import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
+import br.com.raroacademy.rarohardwares.service.hardware.RequiredHardwareService;
+import br.com.raroacademy.rarohardwares.service.inventorymanager.InventoryManagerService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,6 +30,7 @@ import java.lang.reflect.Method;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -51,6 +57,14 @@ public class HardwareShipmentServiceTest {
     @Mock
     private HardwareShipmentMapper mapper;
 
+    @Mock
+    private HardwareTypesService hardwareTypesService;
+
+    @Mock
+    private InventoryManagerService inventoryManagerService;
+
+    @Mock
+    private RequiredHardwareService requiredHardwareService;
 
     private Employee employee;
     private Hardware hardware1, hardware2;
@@ -144,13 +158,28 @@ public class HardwareShipmentServiceTest {
     @Test
     void shouldMarkAsHardwareShipmentReceived(){
 
-        shipment1.setHardwareShippingDate(LocalDate.of(2025, 7, 10));
+        HardwareTypes hardwareType = new HardwareTypes();
+        hardwareType.setIdType(1L);
 
+        hardware1.setHardwareType(hardwareType);
+        hardware2.setHardwareType(hardwareType);
+
+        hardwareMovement.setHardware(List.of(hardware1, hardware2));
+
+        hardwareMovement.setEmployee(employee);
+
+        shipment1.setHardwareShippingDate(LocalDate.of(2025, 7, 10));
         shipment2.setHardwareShippingDate(LocalDate.of(2025, 7, 10));
 
         List<HardwareShipment> shipments = List.of(shipment1, shipment2);
 
-        when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId())).thenReturn(shipments);
+        when(hardwareMovementRepository.findById(hardwareMovement.getId()))
+                .thenReturn(Optional.of(hardwareMovement));
+
+        when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId()))
+                .thenReturn(shipments);
+
+        doNothing().when(requiredHardwareService).deleteRequiredHardware(anyLong());
 
         hardwareShipmentService.markAsHardwareShipmentEmployeeReceived(hardwareMovement.getId());
 
@@ -166,7 +195,6 @@ public class HardwareShipmentServiceTest {
         when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId()))
                 .thenReturn(Collections.emptyList());
 
-        // Verifica se a exceção esperada é lançada
         assertThrows(HardwareShipmentNotFoundException.class, () ->
             hardwareShipmentService.markAsHardwareShipmentEmployeeReceived(hardwareMovement.getId()));
     }

@@ -3,7 +3,6 @@ package br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -38,7 +37,7 @@ public class Hardware {
 
     @ManyToOne
     @JoinColumn(name = "id_type")
-    private HardwareTypes idType;
+    private HardwareTypes hardwareType;
 
     public Long getUsageTime (){
         return ChronoUnit.DAYS.between(dateAcquisition, LocalDate.now());

@@ -14,6 +14,7 @@ import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationExc
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
+import br.com.raroacademy.rarohardwares.service.inventorymanager.InventoryManagerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -32,6 +33,7 @@ public class HardwareMovementService {
     private final HardwareRepository hardwareRepository;
     private final HardwareMovementRepository hardwareMovementRepository;
     private final HardwareShipmentService hardwareShipmentService;
+    private final InventoryManagerService inventoryManagerService;
 
     public HardwareMovementResponseDTO makeHardwareMovement(HardwareMovementRequestDTO dto) {
         log.info("Starting hardware movement for employee CPF: {}", dto.employeeCPF());
@@ -94,6 +96,9 @@ public class HardwareMovementService {
 
         hardwareShipmentService.registerHardwareMovement(hardwareMovement);
         log.info("Shipment registration started for movement ID: {}", hardwareMovement.getId());
+
+        inventoryManagerService.checkInventoryDemand();
+        log.info("Verifying enforcement of minimum stock availability.");
 
         return HardwareMovementMapper.toResponseDTO(hardwareMovement);
     }

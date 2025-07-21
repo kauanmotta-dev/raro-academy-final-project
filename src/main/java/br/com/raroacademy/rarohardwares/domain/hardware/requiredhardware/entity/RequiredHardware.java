@@ -25,5 +25,5 @@ public class RequiredHardware {
 
         @ManyToOne
         @JoinColumn(name = "id_type")
-        private HardwareTypes idHardwareTypes;
+        private HardwareTypes hardwareTypes;
 }

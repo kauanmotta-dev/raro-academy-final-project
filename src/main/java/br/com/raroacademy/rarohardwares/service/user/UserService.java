@@ -11,6 +11,7 @@ import br.com.raroacademy.rarohardwares.exception.email.TokenInvalidException;
 import br.com.raroacademy.rarohardwares.exception.user.*;
 import br.com.raroacademy.rarohardwares.repository.user.UserRepository;
 import br.com.raroacademy.rarohardwares.service.email.EmailService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -19,13 +20,11 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
-    @Autowired
-     private UserRepository userRepository;
-
-    @Autowired
-    private EmailService emailService;
+    private final UserRepository userRepository;
+    private final EmailService emailService;
 
     public void confirmAccount(String token) {
         User user = userRepository.findByConfirmationToken(token);
