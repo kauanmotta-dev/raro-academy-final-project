@@ -77,9 +77,7 @@ public class UserService {
 
         var createdUser = userRepository.save(user);
 
-        if (createdUser != null) {
-            emailService.sendConfirmationEmail(createdUser);
-        }
+        emailService.sendConfirmationEmail(createdUser);
 
         return createdUser;
     }

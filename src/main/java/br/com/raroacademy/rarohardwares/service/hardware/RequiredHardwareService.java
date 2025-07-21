@@ -22,16 +22,14 @@ public class RequiredHardwareService {
     public RequiredHardwareResponseDTO createRequiredHardware(RequiredHardwareRequestDTO dto) {
         RequiredHardware entity = requiredHardwareMapper.requestDTOToRequiredHardware(dto);
         requiredHardwareRepository.save(entity);
-        RequiredHardwareResponseDTO response = requiredHardwareMapper.requiredHardwareToResponseDTO(entity);
-        return response;
+        return requiredHardwareMapper.requiredHardwareToResponseDTO(entity);
     }
 
     public RequiredHardwareResponseDTO findRequiredHardwareById(Long typeId) {
         Optional<RequiredHardware> entity = requiredHardwareRepository.findById(typeId);
         checkForRequiredHardwareExistence(entity);
 
-        RequiredHardwareResponseDTO response = requiredHardwareMapper.requiredHardwareToResponseDTO(entity.get());
-        return response;
+        return requiredHardwareMapper.requiredHardwareToResponseDTO(entity.get());
     }
 
     public void deleteRequiredHardware(Long id) {
@@ -44,8 +42,7 @@ public class RequiredHardwareService {
         RequiredHardware validEntity = requiredHardwareMapper.requestDTOToRequiredHardware(dto);
         validEntity.setIdRequiredHardware(id);
         RequiredHardware updated = requiredHardwareRepository.save(validEntity);
-        RequiredHardwareResponseDTO response = requiredHardwareMapper.requiredHardwareToResponseDTO(updated);
-        return response;
+        return requiredHardwareMapper.requiredHardwareToResponseDTO(updated);
     }
 
     public void checkForRequiredHardwareExistence(Optional<RequiredHardware> entity) {
