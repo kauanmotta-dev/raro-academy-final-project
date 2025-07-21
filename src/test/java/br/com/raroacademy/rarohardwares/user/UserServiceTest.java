@@ -4,6 +4,10 @@ import java.time.LocalDateTime;
 
 import br.com.raroacademy.rarohardwares.domain.user.dto.CreateUserRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.user.dto.UpdateUserRequestDTO;
+import br.com.raroacademy.rarohardwares.exception.email.EmailAlreadyExistsException;
+import br.com.raroacademy.rarohardwares.exception.user.UserIsAlreadyActiveException;
+import br.com.raroacademy.rarohardwares.exception.user.UserIsNotActiveException;
+import br.com.raroacademy.rarohardwares.exception.user.UserNotFoundException;
 import br.com.raroacademy.rarohardwares.service.email.EmailService;
 import br.com.raroacademy.rarohardwares.service.user.UserService;
 import org.junit.jupiter.api.BeforeEach;
@@ -58,7 +62,7 @@ public class UserServiceTest {
         void confirmAccount_shouldThrow_whenUserNotFound() {
             when(userRepository.findByConfirmationToken(TOKEN)).thenReturn(null);
 
-            IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            UserNotFoundException exception = assertThrows(UserNotFoundException.class, () -> {
                 userService.confirmAccount(TOKEN);
             });
 
@@ -70,7 +74,7 @@ public class UserServiceTest {
             user.setActive(true);
             when(userRepository.findByConfirmationToken(TOKEN)).thenReturn(user);
 
-            IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            UserIsAlreadyActiveException exception = assertThrows(UserIsAlreadyActiveException.class, () -> {
                 userService.confirmAccount(TOKEN);
             });
 
@@ -157,7 +161,7 @@ public class UserServiceTest {
         var dto = new CreateUserRequestDTO("John", "john@example.com", "123456");
         when(userRepository.findByEmail(dto.email())).thenReturn(new User());
 
-        var exception = assertThrows(IllegalArgumentException.class, () -> userService.create(dto));
+        EmailAlreadyExistsException exception = assertThrows(EmailAlreadyExistsException.class, () -> userService.create(dto));
         assertEquals("User with this email already exists", exception.getMessage());
     }
 
@@ -178,7 +182,7 @@ public class UserServiceTest {
 
         when(userRepository.findByEmail(email)).thenReturn(null);
 
-        var exception = assertThrows(IllegalArgumentException.class,
+        UserNotFoundException exception = assertThrows(UserNotFoundException.class,
                 () -> userService.login(email, "password"));
 
         assertEquals("User not found", exception.getMessage());
@@ -193,7 +197,7 @@ public class UserServiceTest {
 
         when(userRepository.findByEmail(email)).thenReturn(user);
 
-        var exception = assertThrows(IllegalArgumentException.class,
+        UserIsNotActiveException exception = assertThrows(UserIsNotActiveException.class,
                 () -> userService.login(email, "password"));
 
         assertEquals("Account has not been activated", exception.getMessage());
@@ -232,7 +236,7 @@ public class UserServiceTest {
         String email = "user@example.com";
         when(userRepository.findByEmail(email)).thenReturn(null);
 
-        var ex = assertThrows(IllegalArgumentException.class,
+        UserNotFoundException ex = assertThrows(UserNotFoundException.class,
                 () -> userService.sendEmailRecovery(email));
 
         assertEquals("User not found", ex.getMessage());
@@ -316,7 +320,7 @@ public class UserServiceTest {
     void shouldThrowIfUserNotFoundUpdate() {
         when(userRepository.findByEmail("notfound@example.com")).thenReturn(null);
 
-        var ex = assertThrows(IllegalArgumentException.class,
+        UserNotFoundException ex = assertThrows(UserNotFoundException.class,
                 () -> userService.updateUser("notfound@example.com", mock(UpdateUserRequestDTO.class)));
 
         assertEquals("User not found", ex.getMessage());

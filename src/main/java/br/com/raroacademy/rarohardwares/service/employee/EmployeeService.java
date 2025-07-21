@@ -8,7 +8,7 @@ import br.com.raroacademy.rarohardwares.domain.address.mapper.AddressMapper;
 import br.com.raroacademy.rarohardwares.domain.employee.dto.*;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.employee.mapper.EmployeeMapper;
-import br.com.raroacademy.rarohardwares.exceptions.employee.*;
+import br.com.raroacademy.rarohardwares.exception.employee.*;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.service.address.AddressService;
 import lombok.RequiredArgsConstructor;

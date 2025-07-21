@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.exceptions.user;
+package br.com.raroacademy.rarohardwares.exception.email;
 
 public class EmailAlreadyExistsException extends RuntimeException {
     public EmailAlreadyExistsException(String message) {

@@ -9,9 +9,9 @@ import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryManagerResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryStatisticsResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.PredictShippingTimeDTO;
-import br.com.raroacademy.rarohardwares.exceptions.address.InvalidRegionException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareTypeNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.address.InvalidRegionException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareShipmentNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareTypeNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.hardware.*;
 import br.com.raroacademy.rarohardwares.service.email.EmailService;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;
