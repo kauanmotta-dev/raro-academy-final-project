@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.exceptions.user;
+package br.com.raroacademy.rarohardwares.exception.user;
 
 public class UserPasswordException extends IllegalArgumentException {
     public UserPasswordException(String message) {

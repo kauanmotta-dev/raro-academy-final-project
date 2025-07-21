@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.exceptions.user;
+package br.com.raroacademy.rarohardwares.exception.user;
 
 public class UserNameException extends IllegalArgumentException {
     public UserNameException(String message) {

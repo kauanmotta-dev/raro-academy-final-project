@@ -2,9 +2,8 @@ package br.com.raroacademy.rarohardwares.address;
 
 import br.com.raroacademy.rarohardwares.client.address.AddressClient;
 import br.com.raroacademy.rarohardwares.domain.address.dto.AddressRequestDTO;
-import br.com.raroacademy.rarohardwares.domain.address.dto.AddressResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.address.dto.ViaCepResponseDTO;
-import br.com.raroacademy.rarohardwares.exceptions.address.InvalidZipCodeException;
+import br.com.raroacademy.rarohardwares.exception.address.InvalidZipCodeException;
 import br.com.raroacademy.rarohardwares.service.address.AddressService;
 import feign.FeignException;
 import feign.Request;

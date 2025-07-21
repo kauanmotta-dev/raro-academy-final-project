@@ -8,7 +8,7 @@ import br.com.raroacademy.rarohardwares.domain.address.mapper.AddressMapper;
 import br.com.raroacademy.rarohardwares.domain.employee.dto.*;
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.employee.mapper.EmployeeMapper;
-import br.com.raroacademy.rarohardwares.exceptions.employee.*;
+import br.com.raroacademy.rarohardwares.exception.employee.*;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.service.address.AddressService;
 import br.com.raroacademy.rarohardwares.service.employee.EmployeeService;
@@ -94,7 +94,7 @@ class EmployeeServiceTest {
 
         when(employeeRepository.findAll()).thenReturn(List.of(emp1, emp2));
         when(employeeMapper.toResponseDTO(emp1)).thenReturn(new EmployeeResponseDTO(1L, "11111111111", "Lucas Costa", "999999999", LocalDate.now(), null, null));
-        when(employeeMapper.toResponseDTO(emp2)).thenReturn(new EmployeeResponseDTO(2L, "22222222222", "Fernanda Lima","999999999", LocalDate.now(), null, null));
+        when(employeeMapper.toResponseDTO(emp2)).thenReturn(new EmployeeResponseDTO(2L, "22222222222", "Fernanda Lima", "999999999", LocalDate.now(), null, null));
 
         List<EmployeeResponseDTO> result = employeeService.getEmployees();
 
@@ -229,7 +229,7 @@ class EmployeeServiceTest {
 
         when(employeeRepository.findById(id)).thenReturn(Optional.of(employee));
         when(employeeMapper.toResponseDTO(employee)).thenReturn(
-                new EmployeeResponseDTO(1L, "12345678910", "Winglerson Douglas","999999999", LocalDate.now(), null, null));
+                new EmployeeResponseDTO(1L, "12345678910", "Winglerson Douglas", "999999999", LocalDate.now(), null, null));
 
         EmployeeResponseDTO result = employeeService.getEmployeeById(id);
 
@@ -253,9 +253,9 @@ class EmployeeServiceTest {
 
         when(employeeRepository.findByNameContaining(name)).thenReturn(employees);
         when(employeeMapper.toResponseDTO(emp1)).thenReturn(
-                new EmployeeResponseDTO(1L, "12345678910", "João da Silva","999999999", LocalDate.now(), null, null));
+                new EmployeeResponseDTO(1L, "12345678910", "João da Silva", "999999999", LocalDate.now(), null, null));
         when(employeeMapper.toResponseDTO(emp2)).thenReturn(
-                new EmployeeResponseDTO(2L, "09876543210", "João Pereira","999999999",  LocalDate.now(), null, null));
+                new EmployeeResponseDTO(2L, "09876543210", "João Pereira", "999999999", LocalDate.now(), null, null));
 
         // Act
         List<EmployeeResponseDTO> result = employeeService.getEmployeeByName(name);

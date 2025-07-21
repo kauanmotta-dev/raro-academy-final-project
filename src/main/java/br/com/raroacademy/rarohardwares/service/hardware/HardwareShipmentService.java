@@ -6,8 +6,8 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.mapper.HardwareShipmentMapper;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.InvalidDateException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareShipmentNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.InvalidDateException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;

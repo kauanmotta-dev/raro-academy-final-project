@@ -3,7 +3,7 @@ package br.com.raroacademy.rarohardwares.hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.dto.HardwareTypesRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.dto.HardwareTypesResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareTypeNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareTypeNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareTypesService;

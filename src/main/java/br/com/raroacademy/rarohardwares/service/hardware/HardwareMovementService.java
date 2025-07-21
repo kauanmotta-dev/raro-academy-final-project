@@ -7,10 +7,10 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.Har
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.mapper.HardwareMovementMapper;
-import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareMovementNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareValidationException;
+import br.com.raroacademy.rarohardwares.exception.employee.EmployeeNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareMovementNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
@@ -117,7 +117,7 @@ public class HardwareMovementService {
 
         if (hardwareMovementList.isEmpty()) {
             log.warn("No hardware movements found for CPF: {}", employeeCPF);
-            throw new br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException("This CPF has no HardwareMovement!");
+            throw new br.com.raroacademy.rarohardwares.exception.employee.EmployeeNotFoundException("This CPF has no HardwareMovement!");
         }
 
         return hardwareMovementList.stream()

@@ -11,8 +11,8 @@ import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryManagerResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.InventoryStatisticsResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.inventorymanager.dto.PredictShippingTimeDTO;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareShipmentNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareTypeNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareShipmentNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareTypeNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;

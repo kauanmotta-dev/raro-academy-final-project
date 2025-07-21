@@ -5,8 +5,8 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareRes
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.mapper.HardwareMapper;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareValidationException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareService;
 import org.junit.jupiter.api.BeforeEach;

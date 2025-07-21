@@ -5,16 +5,15 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardware.dto.HardwareRes
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.mapper.HardwareMapper;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareStatusException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareValidationException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareStatusException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Stack;
 import java.util.stream.Collectors;
 
 import static br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus.*;

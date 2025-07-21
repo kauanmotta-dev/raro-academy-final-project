@@ -7,10 +7,10 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.Har
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.dto.HardwareMovementResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.TypeMovement;
-import br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareMovementNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareNotFoundException;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.HardwareValidationException;
+import br.com.raroacademy.rarohardwares.exception.employee.EmployeeNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareMovementNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
@@ -113,7 +113,7 @@ public class HardwareMovementServiceTest {
 
         when(employeeRepository.findByCpf("999.999.999-99")).thenReturn(Optional.empty());
 
-        assertThrows(br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException.class, () -> hardwareMovementService.makeHardwareMovement(baseRequest));
+        assertThrows(br.com.raroacademy.rarohardwares.exception.employee.EmployeeNotFoundException.class, () -> hardwareMovementService.makeHardwareMovement(baseRequest));
     }
 
     @Test
@@ -181,12 +181,12 @@ public class HardwareMovementServiceTest {
         when(hardwareMovementRepository.findByEmployeeCpf(employee.getCpf()))
                 .thenReturn(Collections.emptyList());
 
-        br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException exception = assertThrows(
-                br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException.class,
+        br.com.raroacademy.rarohardwares.exception.employee.EmployeeNotFoundException exception = assertThrows(
+                br.com.raroacademy.rarohardwares.exception.employee.EmployeeNotFoundException.class,
                 () -> hardwareMovementService.findHardwareMovementByEmployeeCPF(employee.getCpf())
         );
 
-        assertThrows(br.com.raroacademy.rarohardwares.exceptions.employee.EmployeeNotFoundException.class, () -> hardwareMovementService.findHardwareMovementByEmployeeCPF(employee.getCpf()));
+        assertThrows(br.com.raroacademy.rarohardwares.exception.employee.EmployeeNotFoundException.class, () -> hardwareMovementService.findHardwareMovementByEmployeeCPF(employee.getCpf()));
     }
 
     @Test

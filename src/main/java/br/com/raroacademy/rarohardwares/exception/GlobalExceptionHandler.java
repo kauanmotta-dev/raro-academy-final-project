@@ -1,9 +1,9 @@
-package br.com.raroacademy.rarohardwares.exceptions.global;
+package br.com.raroacademy.rarohardwares.exception;
 
-import br.com.raroacademy.rarohardwares.exceptions.address.InvalidZipCodeException;
-import br.com.raroacademy.rarohardwares.exceptions.employee.*;
-import br.com.raroacademy.rarohardwares.exceptions.hardware.*;
-import br.com.raroacademy.rarohardwares.exceptions.email.EmailAlreadyExistsException;
+import br.com.raroacademy.rarohardwares.exception.address.InvalidZipCodeException;
+import br.com.raroacademy.rarohardwares.exception.employee.*;
+import br.com.raroacademy.rarohardwares.exception.hardware.*;
+import br.com.raroacademy.rarohardwares.exception.email.EmailAlreadyExistsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -87,17 +87,8 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
 
-    @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<String> notFoundGenericException(NotFoundException ex) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
-    }
-    @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<String> badRequestGenericException(NotFoundException ex) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
-    }
-
     @ExceptionHandler(EmailAlreadyExistsException.class)
-    public ResponseEntity<String> handlemailAlreadyExistsException(EmailAlreadyExistsException ex) {
+    public ResponseEntity<String> handleEmailAlreadyExistsException(EmailAlreadyExistsException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
 }
