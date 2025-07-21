@@ -37,7 +37,7 @@ public class Hardware {
 
     @ManyToOne
     @JoinColumn(name = "id_type")
-    private HardwareTypes hardwareType;
+    private HardwareTypes idType;
 
     public Long getUsageTime (){
         return ChronoUnit.DAYS.between(dateAcquisition, LocalDate.now());

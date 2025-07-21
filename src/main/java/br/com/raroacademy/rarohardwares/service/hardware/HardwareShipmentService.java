@@ -83,7 +83,7 @@ public class HardwareShipmentService {
                     return new HardwareMovementNotFoundException(
                             "Hardware Movement with ID " + hardwareMovementId + " not found.");
                 });
-        hardwareMovement.getHardware().forEach(hardware -> requiredHardwareService.deleteRequiredHardware(hardware.getHardwareType().getIdType()));
+        hardwareMovement.getHardware().forEach(hardware -> requiredHardwareService.deleteRequiredHardware(hardware.getIdType().getIdType()));
         log.info("Required Hardware has been delete from employee witch cpf: {}", hardwareMovement.getEmployee().getCpf());
     }
 

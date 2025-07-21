@@ -24,5 +24,4 @@ public interface HardwareShipmentRepository extends JpaRepository<HardwareShipme
             LocalDate dateTimeRequest,
             HardwareTypes hardwareType
     );
-    List<Hardware> findByIdType_IdTypeAndStatus(Long hardwareTypeId, HardwareStatus status);
 }
