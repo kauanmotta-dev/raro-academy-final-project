@@ -8,7 +8,6 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.Har
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.mapper.HardwareShipmentMapper;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
-import br.com.raroacademy.rarohardwares.domain.hardware.requiredhardware.entity.RequiredHardware;
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareShipmentNotFoundException;
 import br.com.raroacademy.rarohardwares.exception.hardware.InvalidDateException;
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
@@ -161,8 +160,8 @@ public class HardwareShipmentServiceTest {
         HardwareTypes hardwareType = new HardwareTypes();
         hardwareType.setIdType(1L);
 
-        hardware1.setHardwareType(hardwareType);
-        hardware2.setHardwareType(hardwareType);
+        hardware1.setId_type(hardwareType);
+        hardware2.setId_type(hardwareType);
 
         hardwareMovement.setHardware(List.of(hardware1, hardware2));
 
