@@ -1,92 +1,189 @@
-# projeto-final-raro-academy
+# 📦 Equipamentos Raros - Controle de Inventário da Raro
 
+Projeto final desenvolvido por alunos da Raro Academy (Turma Java) com o objetivo de gerenciar o inventário de equipamentos enviados e recebidos por colaboradores da empresa Raro, com base em previsões de contratação, devolução e estoque mínimo necessário.
 
+---
+## ✅ Funcionalidades Implementadas
 
-## Getting started
+### 🔐 Gestão de Usuários
+- [x] Cadastro de usuários com confirmação por e-mail
+- [x] Recuperação de senha com link válido por 2 horas
+- [x] Cryptografia de Tokens para senhas
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### 👥 Gestão de Colaboradores
+- [x] Cadastro completo de colaboradores com integração à API ViaCEP
+- [x] Registro de início e rescisão de contrato
+- [x] Associação de equipamentos específicos por colaborador
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### 💻 Gestão de Equipamentos
+- [x] Cadastro de equipamentos com número de série, especificações e tempo de uso
+- [x] Controle de envios e devoluções (com datas, status, observações)
 
-## Add your files
+### 📦 Estoque e Previsões
+- [x] Parâmetros para previsão de chegada de novos equipamentos e devoluções
+- [x] Cadastro do estoque mínimo por tipo de equipamento
+- [x] Cálculo de previsão de consumo e tempo médio de envio
+- [x] Gatilho automático de alerta por e-mail ao atingir o estoque mínimo
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+### 🛠️ Extras Técnicos
+- [x] Integração com API ViaCEP
+- [x] Integração com SLF4J para logs detalhados e profissionais
+- [x] Integração com Swagger para documentação interativa da API
+- [x] Testes unitários com JUnit e Mockito
+
+---
+
+## ✨ Funcionalidades Extras Desenvolvidas
+
+> Recursos adicionais além dos requisitos do projeto:
+
+- ✅ **Histórico completo de movimentações de equipamentos**  
+  Registra cada movimentação (envio, devolução, transferência) com data e observações.
+
+- ✅ **Template de e-mails personalizados em HTML**  
+  Melhor comunicação com o usuário final.
+
+- ✅ **Controle de autenticação JWT com tokens renováveis**  
+  Aumenta a segurança e escalabilidade da aplicação.
+
+- ✅ **Validações robustas em todos os DTOs com `@Valid` e validações personalizadas**
+
+- ✅ **Cobertura de testes para serviços e repositórios**
+
+- ✅ **Organização completa com Gitflow, Pull Requests e Issues por funcionalidade**
+
+---
+
+## 🛠️ Tecnologias utilizadas
+
+- Java 21
+- Spring Boot 3.x
+- Spring Data JPA (Hibernate)
+- Spring Security (JWT)
+- PostgreSQL
+- API ViaCEP
+- Maven
+- Java Mail Sender
+- Swagger / OpenAPI
+- SLF4J
+- JUnit / Mockito
+
+---
+
+## 🗃️ Estrutura do Projeto (MVC)
+```
+com.raro.equipamentos
+├── client            # Conexão com ViaCep
+├── config            # Configurações (Swagger, e-mail, security, etc)
+├── controller        # Controladores REST (API pública)
+├── domain            # Entidades JPA (Mapeamento do banco)
+├── exception         # Tratamento global de erros
+├── repository        # Interfaces JPA para acesso aos dados 
+├── service           # Regras de negócio e orquestração         
+└── EquipamentosRarosApplication.java
+```
+
+---
+
+## 📂 Diagrama ER (MER/DER)
+
+![Diagrama ER](Trabalho-Final-Diagrama-MER.jpg)
+
+---
+
+## 🔌 APIs Externas Utilizadas
+
+- [ViaCEP](https://viacep.com.br/ws/) – Para preenchimento automático de endereço via CEP
+- Java Mail Sender – Para envio de e-mails de confirmação e alertas
+
+---
+
+## 🚀 Como executar o projeto localmente
+
+### Pré-requisitos
+
+- Java 21
+- Maven
+- PostgreSQL
+
+### Passos para execução
+
+1. **Clone o repositório:**
+```bash
+git clone https://git.raroacademy.com.br/seu-usuario/equipamentos-raros.git
 
 ```
-cd existing_repo
-git remote add origin https://git.raroacademy.com.br/lipe.schkrab/projeto-final-raro-academy.git
-git branch -M main
-git push -uf origin main
+
+2. **Crie o banco de dados no PostgreSQL:**
+```sql
+CREATE DATABASE equipamentos_raros;
+
 ```
 
-## Integrate with your tools
+3. **Configure o `application.properties`:**
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/equipamentos_raros
+spring.datasource.username=seu_usuario
+spring.datasource.password=sua_senha
 
-- [ ] [Set up project integrations](https://git.raroacademy.com.br/lipe.schkrab/projeto-final-raro-academy/-/settings/integrations)
+spring.mail.username=seu_email@gmail.com
+spring.mail.password=sua_senha_app
 
-## Collaborate with your team
+```
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+4. **Execute o projeto com Maven:**
+```bash
+./mvnw spring-boot:run
+```
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+## 🔗 Documentação da API (Swagger)
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Após iniciar o projeto, acesse a documentação interativa em:
 
-***
+📍 `http://localhost:8080/swagger-ui/index.html`
 
-# Editing this README
+---
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## 🧪 Executando Testes
 
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Execute os testes com:
 
-## Name
-Choose a self-explaining name for your project.
+```bash
+./mvnw test
+```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+> Os testes de unidade cobrem as principais regras de negócio dos serviços e repositórios.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+---
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## 🔃 Gitflow e Padronização de Branches (**UTILIZAR DURANTE PROJETO**)
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+- `main`: versão final e estável da aplicação
+- `develop`: branch de desenvolvimento contínuo
+- `feature/nome-da-feature`: nova funcionalidade
+- `bugfix/nome-do-bug`: correções
+- `hotfix/correção-crítica`: correções urgentes em produção
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+**Regras:**
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- Todo desenvolvimento deve partir de `develop`
+- Cada *merge request* deve estar vinculado a uma issue
+- Realizar *code review* entre os membros do grupo
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## 📦 Time de Desenvolvimento (**VERIFICAR FUNÇÕES**)
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+- Gustavo Felipe - Entidades Emplyee,   Integração com a API ViaCEP, documentação via Swegger, controle geral da API, Tratamento de excessões e Testes.
+- Kauan Motta    - Entidades hardware,  Lógica de estoque e movimentações, controle de envio e devolução de equipamentos, organização do Gitflow, issues e README, tratamento de excessões e Testes.
+- Lipe Schkrab   - Entidades Inventory, Lógica de controle de inventário e automação de Alertas, Modelagem do banco de dados (MER/DER), Tratamento de excessões e Testes.
+- Stefany Dias   - Entidades User,      Autenticação (JWT) com utilização de Tokens e cryptografica com envio de e-mails, Tratamento de excessões e Testes.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+---
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## 📘 Licença
 
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Projeto acadêmico desenvolvido para a Raro Academy - Turma Java.  
+Distribuição e uso restrito ao ambiente educacional.
