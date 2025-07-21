@@ -1,6 +1,8 @@
 package br.com.raroacademy.rarohardwares.exceptions.hardware;
 
-public class HardwareShipmentNotFoundException extends RuntimeException {
+import br.com.raroacademy.rarohardwares.exceptions.global.NotFoundException;
+
+public class HardwareShipmentNotFoundException extends NotFoundException {
   public HardwareShipmentNotFoundException(String message) {
     super(message);
   }
