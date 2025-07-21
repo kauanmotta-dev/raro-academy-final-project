@@ -24,6 +24,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.lang.reflect.Method;
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -299,4 +300,28 @@ public class HardwareMovementServiceTest {
                 () -> hardwareMovementService.updateHardwareMovement(hardwareMovement.getId(), updateRequest)
         );
     }
+
+    @Test
+    void shouldThrowExceptionWhenEmployeeIsInactiveInMakeHardwareMovement() {
+        employee.setContractTermination(LocalDate.now().minusDays(1));
+        when(employeeRepository.findByCpf(baseRequest.employeeCPF())).thenReturn(Optional.of(employee));
+
+        assertThrows(EmployeeNotFoundException.class,
+                () -> hardwareMovementService.makeHardwareMovement(baseRequest)
+        );
+    }
+
+    @Test
+    void shouldThrowExceptionWhenEmployeeIsInactiveInUpdateHardwareMovement() {
+        employee.setContractTermination(LocalDate.now().minusDays(1));
+
+        when(employeeRepository.findByCpf(baseRequest.employeeCPF())).thenReturn(Optional.of(employee));
+        when(hardwareMovementRepository.findById(hardwareMovement.getId())).thenReturn(Optional.of(hardwareMovement));
+
+        assertThrows(EmployeeNotFoundException.class,
+                () -> hardwareMovementService.updateHardwareMovement(hardwareMovement.getId(), baseRequest)
+        );
+    }
+
+
 }

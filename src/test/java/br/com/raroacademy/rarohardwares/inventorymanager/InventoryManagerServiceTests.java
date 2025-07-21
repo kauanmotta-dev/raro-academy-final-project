@@ -188,7 +188,7 @@ class InventoryManagerServiceTests {
             }
 
             @Test
-            void predictShippingTime_forInboundShipment_shouldCalculateCorrectly() {
+            void predictShippingTime_forInboundShipment_shouldCalculateCorrectlyInNordest() {
                 // (Arrange) - hardware voltando para a empresa
                 Employee employee = createMockEmployeeWithRegion("Nordeste"); // Tempo de viagem: 11 dias
                 Hardware hardware = new Hardware();
@@ -207,6 +207,94 @@ class InventoryManagerServiceTests {
                 // (Assert)
                 // Tempo de entrega: 11 (transporte para Nordeste) - 4 (dias em trânsito) = 7
                 assertEquals(7, result.shippingTime());
+            }
+
+            @Test
+            void predictShippingTime_forInboundShipment_shouldCalculateCorrectlyInSudest() {
+                // (Arrange) - hardware voltando para a empresa
+                Employee employee = createMockEmployeeWithRegion("Sudeste"); // Tempo de viagem: 11 dias
+                Hardware hardware = new Hardware();
+                hardware.setStatus(HardwareStatus.AVAILABLE);
+
+                HardwareShipment shipment = new HardwareShipment();
+                shipment.setEmployee(employee);
+                shipment.setHardware(hardware);
+                shipment.setHardwareShippingDate(LocalDate.now().minusDays(4));
+
+                when(hardwareShipmentRepository.findById(1L)).thenReturn(Optional.of(shipment));
+
+                // (Act)
+                PredictShippingTimeDTO result = inventoryManagerService.predictShippingTime(1L);
+
+                // (Assert)
+                // Tempo de entrega: 11 (transporte para Nordeste) - 4 (dias em trânsito) = 7
+                assertEquals(2, result.shippingTime());
+            }
+
+            @Test
+            void predictShippingTime_forInboundShipment_shouldCalculateCorrectlyInSul() {
+                // (Arrange) - hardware voltando para a empresa
+                Employee employee = createMockEmployeeWithRegion("Sul"); // Tempo de viagem: 11 dias
+                Hardware hardware = new Hardware();
+                hardware.setStatus(HardwareStatus.AVAILABLE);
+
+                HardwareShipment shipment = new HardwareShipment();
+                shipment.setEmployee(employee);
+                shipment.setHardware(hardware);
+                shipment.setHardwareShippingDate(LocalDate.now().minusDays(4));
+
+                when(hardwareShipmentRepository.findById(1L)).thenReturn(Optional.of(shipment));
+
+                // (Act)
+                PredictShippingTimeDTO result = inventoryManagerService.predictShippingTime(1L);
+
+                // (Assert)
+                // Tempo de entrega: 11 (transporte para Nordeste) - 4 (dias em trânsito) = 7
+                assertEquals(1, result.shippingTime());
+            }
+
+            @Test
+            void predictShippingTime_forInboundShipment_shouldCalculateCorrectlyInCentroOeste() {
+                // (Arrange) - hardware voltando para a empresa
+                Employee employee = createMockEmployeeWithRegion("Centro-Oeste"); // Tempo de viagem: 11 dias
+                Hardware hardware = new Hardware();
+                hardware.setStatus(HardwareStatus.AVAILABLE);
+
+                HardwareShipment shipment = new HardwareShipment();
+                shipment.setEmployee(employee);
+                shipment.setHardware(hardware);
+                shipment.setHardwareShippingDate(LocalDate.now().minusDays(4));
+
+                when(hardwareShipmentRepository.findById(1L)).thenReturn(Optional.of(shipment));
+
+                // (Act)
+                PredictShippingTimeDTO result = inventoryManagerService.predictShippingTime(1L);
+
+                // (Assert)
+                // Tempo de entrega: 11 (transporte para Nordeste) - 4 (dias em trânsito) = 7
+                assertEquals(4, result.shippingTime());
+            }
+
+            @Test
+            void predictShippingTime_forInboundShipment_shouldCalculateCorrectlyInNorte() {
+                // (Arrange) - hardware voltando para a empresa
+                Employee employee = createMockEmployeeWithRegion("Norte"); // Tempo de viagem: 11 dias
+                Hardware hardware = new Hardware();
+                hardware.setStatus(HardwareStatus.AVAILABLE);
+
+                HardwareShipment shipment = new HardwareShipment();
+                shipment.setEmployee(employee);
+                shipment.setHardware(hardware);
+                shipment.setHardwareShippingDate(LocalDate.now().minusDays(4));
+
+                when(hardwareShipmentRepository.findById(1L)).thenReturn(Optional.of(shipment));
+
+                // (Act)
+                PredictShippingTimeDTO result = inventoryManagerService.predictShippingTime(1L);
+
+                // (Assert)
+                // Tempo de entrega: 11 (transporte para Nordeste) - 4 (dias em trânsito) = 7
+                assertEquals(10, result.shippingTime());
             }
 
             @Test

@@ -23,13 +23,6 @@ import static br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.H
 @RequiredArgsConstructor
 public class HardwareService {
 
-//    .
-//    .
-//   CALCULAR TEMPO DE USO
-//    encontrar por status
-//    .
-//    .
-
     private final HardwareRepository hardwareRepository;
     private final HardwareMapper mapper;
 

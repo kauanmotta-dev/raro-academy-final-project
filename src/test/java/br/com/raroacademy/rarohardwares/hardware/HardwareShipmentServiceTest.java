@@ -2,6 +2,7 @@ package br.com.raroacademy.rarohardwares.hardware;
 
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware;
+import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
@@ -27,8 +28,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.lenient;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class HardwareShipmentServiceTest {
@@ -285,5 +285,140 @@ public class HardwareShipmentServiceTest {
         List<HardwareShipmentResponseDTO> listDTO = hardwareShipmentService.listAllShipment();
 
         assertTrue(listDTO.isEmpty());
+    }
+
+    @Test
+    void shouldMarkShipmentAsReturnedSuccessfully() {
+        shipment1.setHardwareEmployeeReceivedDate(LocalDate.now().minusDays(1));
+        shipment2.setHardwareEmployeeReceivedDate(LocalDate.now().minusDays(2));
+
+        when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId()))
+                .thenReturn(List.of(shipment1, shipment2));
+
+        hardwareShipmentService.markAsHardwareShipmentReturned(hardwareMovement.getId());
+
+        assertNotNull(shipment1.getHardwareReturnDate());
+        assertNotNull(shipment2.getHardwareReturnDate());
+        verify(hardwareShipmentRepository).saveAll(List.of(shipment1, shipment2));
+    }
+
+    @Test
+    void shouldThrowExceptionIfNoShipmentFoundWhenReturning() {
+        when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId()))
+                .thenReturn(Collections.emptyList());
+
+        HardwareShipmentNotFoundException exception = assertThrows(
+                HardwareShipmentNotFoundException.class,
+                () -> hardwareShipmentService.markAsHardwareShipmentReturned(hardwareMovement.getId())
+        );
+
+        assertEquals("Hardware Shipment not found!", exception.getMessage());
+    }
+
+    @Test
+    void shouldThrowExceptionIfReturnDateBeforeReceivedDate() {
+        shipment1.setHardwareEmployeeReceivedDate(LocalDate.now().plusDays(1)); // recebido no futuro
+
+        when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId()))
+                .thenReturn(List.of(shipment1));
+
+        InvalidDateException exception = assertThrows(
+                InvalidDateException.class,
+                () -> hardwareShipmentService.markAsHardwareShipmentReturned(hardwareMovement.getId())
+        );
+
+        assertEquals("Return date cannot be before Employee Received date!", exception.getMessage());
+    }
+
+    @Test
+    void shouldMarkAsInstitutionReceivedSuccessfully() {
+        shipment1.setHardwareEmployeeReceivedDate(LocalDate.now().minusDays(5));
+        shipment1.setHardwareReturnDate(LocalDate.now().minusDays(1));
+        hardware1.setStatus(HardwareStatus.UNAVAILABLE);
+
+        when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId()))
+                .thenReturn(List.of(shipment1));
+
+        hardwareShipmentService.markAsHardwareShipmentInstitutionReceived(hardwareMovement.getId());
+
+        assertNotNull(shipment1.getHardwareInstitutionReceivedDate());
+        assertEquals(HardwareStatus.AVAILABLE, shipment1.getHardware().getStatus());
+        verify(hardwareShipmentRepository).saveAll(List.of(shipment1));
+    }
+
+    @Test
+    void shouldThrowExceptionIfNoShipmentFoundWhenReceivingInInstitution() {
+        when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId()))
+                .thenReturn(Collections.emptyList());
+
+        HardwareShipmentNotFoundException exception = assertThrows(
+                HardwareShipmentNotFoundException.class,
+                () -> hardwareShipmentService.markAsHardwareShipmentInstitutionReceived(hardwareMovement.getId())
+        );
+
+        assertEquals("Hardware Shipment not found!", exception.getMessage());
+    }
+
+    @Test
+    void shouldThrowExceptionIfInstitutionReceivedDateBeforeReturnDate() {
+        shipment1.setHardwareReturnDate(LocalDate.now().plusDays(1)); // retorno no futuro
+
+        when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId()))
+                .thenReturn(List.of(shipment1));
+
+        InvalidDateException exception = assertThrows(
+                InvalidDateException.class,
+                () -> hardwareShipmentService.markAsHardwareShipmentInstitutionReceived(hardwareMovement.getId())
+        );
+
+        assertEquals("Institution Received date cannot be before Return date!", exception.getMessage());
+    }
+
+    @Test
+    void shouldReturnShipmentsByMovementId() {
+        when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId()))
+                .thenReturn(List.of(shipment1, shipment2));
+
+        List<HardwareShipmentResponseDTO> result =
+                hardwareShipmentService.getHardwareShipmentByHardwareMovementId(hardwareMovement.getId());
+
+        assertEquals(2, result.size());
+        assertEquals("1A000X", result.getFirst().hardwareSerialNumber());
+    }
+
+    @Test
+    void shouldThrowExceptionIfNoShipmentFoundByMovementId() {
+        when(hardwareShipmentRepository.findByHardwareMovement_Id(hardwareMovement.getId()))
+                .thenReturn(Collections.emptyList());
+
+        HardwareShipmentNotFoundException exception = assertThrows(
+                HardwareShipmentNotFoundException.class,
+                () -> hardwareShipmentService.getHardwareShipmentByHardwareMovementId(hardwareMovement.getId())
+        );
+
+        assertEquals("Hardware Shipment not found!", exception.getMessage());
+    }
+
+    @Test
+    void shouldReturnAllShipments() {
+        when(hardwareShipmentRepository.findAll()).thenReturn(List.of(shipment1, shipment2));
+
+        List<HardwareShipmentResponseDTO> result = hardwareShipmentService.listAllShipment();
+
+        assertNotNull(result);
+        assertEquals(2, result.size());
+
+        assertEquals(1L, result.get(0).id());
+        assertEquals(7L, result.get(0).employeeId());
+        assertEquals("1A000X", result.get(0).hardwareSerialNumber());
+        assertEquals(74L, result.get(0).hardwareMovement());
+
+        assertEquals(2L, result.get(1).id());
+        assertEquals(7L, result.get(1).employeeId());
+        assertEquals("7BWX8000Y", result.get(1).hardwareSerialNumber());
+        assertEquals(74L, result.get(1).hardwareMovement());
+
+        verify(hardwareShipmentRepository).findAll();
+        verify(mapper, times(2)).toResponseDTO(any(HardwareShipment.class));
     }
 }
