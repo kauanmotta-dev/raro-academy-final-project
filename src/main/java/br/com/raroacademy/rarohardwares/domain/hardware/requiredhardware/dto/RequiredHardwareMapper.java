@@ -30,7 +30,7 @@ public class RequiredHardwareMapper {
         if (hardwareType.isEmpty()) {
             throw new HardwareTypeNotFoundException("The informed Hardware Type ID does not exist");
         }
-        entity.setIdHardwareTypes(hardwareType.get());
+        entity.setHardwareTypes(hardwareType.get());
         entity.setQuantityNeeded(dto.quantityNeeded());
         return entity;
     }
@@ -38,7 +38,7 @@ public class RequiredHardwareMapper {
     public RequiredHardwareResponseDTO requiredHardwareToResponseDTO(RequiredHardware requiredHardware) {
         return new RequiredHardwareResponseDTO(requiredHardware.getIdRequiredHardware()
                 , requiredHardware.getIdEmployee().getId()
-                , requiredHardware.getIdHardwareTypes().getIdType()
+                , requiredHardware.getHardwareTypes().getIdType()
                 , requiredHardware.getQuantityNeeded());
     }
 }

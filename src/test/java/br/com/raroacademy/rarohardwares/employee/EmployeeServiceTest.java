@@ -439,4 +439,15 @@ class EmployeeServiceTest {
         assertThrows(InvalidContractDateException.class, () -> employeeService.reactivateEmployeeId(id, dto));
     }
 
+    @Test
+    void shouldThrowEmployeeNotFoundExceptionInReactiveEmployee(){
+
+        Long id = 1L;
+        EmployeReactivateDTO dto = new EmployeReactivateDTO(LocalDate.now());
+
+        when(employeeRepository.findById(id)).thenReturn(Optional.empty());
+
+        assertThrows(EmployeeNotFoundException.class,
+                () -> employeeService.reactivateEmployeeId(id, dto));
+    }
 }

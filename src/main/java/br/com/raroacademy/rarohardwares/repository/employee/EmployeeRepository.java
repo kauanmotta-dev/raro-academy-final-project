@@ -1,8 +1,6 @@
 package br.com.raroacademy.rarohardwares.repository.employee;
 
 import br.com.raroacademy.rarohardwares.domain.employee.entity.Employee;
-import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.HardwareMovement;
-import org.springframework.cglib.core.Local;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;

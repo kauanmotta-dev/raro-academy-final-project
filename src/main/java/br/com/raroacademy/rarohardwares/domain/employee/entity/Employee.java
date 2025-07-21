@@ -29,8 +29,6 @@ public class Employee {
     private LocalDate contractTermination;
     @Column(name = "phone_number")
     private String phoneNumber;
-//    @Column(name = "required_hardware")
-//    private String requiredHardware;
     @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Address> addresses = new ArrayList<>();
 

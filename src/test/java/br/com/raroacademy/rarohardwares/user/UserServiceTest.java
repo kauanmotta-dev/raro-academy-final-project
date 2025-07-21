@@ -2,6 +2,7 @@ package br.com.raroacademy.rarohardwares.user;
 
 import java.time.LocalDateTime;
 
+import br.com.raroacademy.rarohardwares.config.security.JwtUtil;
 import br.com.raroacademy.rarohardwares.domain.user.dto.CreateUserRequestDTO;
 import br.com.raroacademy.rarohardwares.domain.user.dto.UpdateUserRequestDTO;
 import br.com.raroacademy.rarohardwares.exception.email.EmailAlreadyExistsException;
@@ -430,12 +431,29 @@ public class UserServiceTest {
         verify(userRepository).save(user);
     }
 
-  //
 
+    @Test
+    void login_shouldReturnToken_whenCredentialsAreCorrect() {
+        String email = "test@example.com";
+        String password = "123456";
+        String encodedPassword = new BCryptPasswordEncoder().encode(password);
 
+        User mockUser = new User();
+        mockUser.setEmail(email);
+        mockUser.setPassword(encodedPassword);
+        mockUser.setActive(true);
 
+        Mockito.when(userRepository.findByEmail(email)).thenReturn(mockUser);
 
+        try (MockedStatic<JwtUtil> jwtUtilMock = Mockito.mockStatic(JwtUtil.class)) {
+            jwtUtilMock.when(() -> JwtUtil.generateToken(email)).thenReturn("mocked.jwt.token");
 
+            String result = userService.login(email, password);
+
+            assertNotNull(result);
+            assertEquals("mocked.jwt.token", result);
+        }
     }
+}
 
 

@@ -36,7 +36,6 @@ public class InventoryManagerService {
     private final HardwareMovementRepository hardwareMovementRepository;
     private final EmailService emailService;
 
-    // Méto.do pra consultar a demanda do mês e disparar alerta caso supere disponibilidade em estoque OU comprometa o estoque mínimo para um tipo de equipamento
     public List<InventoryManagerResponseDTO> checkInventoryDemand() {
         log.info("Checking inventory demand...");
 
@@ -52,8 +51,7 @@ public class InventoryManagerService {
 
     private List<RequiredHardware> getAllNewRequiredHardware() {
 
-        List<RequiredHardware> requiredHardwares = requiredHardwareRepository.findAll();
-        return requiredHardwares;
+        return requiredHardwareRepository.findAll();
     }
 
     private Map<Long, Integer> addEachTypeIdQuantity(List<RequiredHardware> requiredHardwares) {
@@ -61,13 +59,13 @@ public class InventoryManagerService {
         Map<Long, Integer> inventoryIdTypeAndQuantityMap = new HashMap<>(); // Map vazio
 
         for (RequiredHardware requiredHardware : requiredHardwares) {
-            Long currentIdType = requiredHardware.getIdHardwareTypes().getIdType();
+            Long currentIdType = requiredHardware.getHardwareTypes().getIdType();
             Integer currentQuantity = requiredHardware.getQuantityNeeded();
 
             boolean doesCurrentIdTypeAlreadyExist = inventoryIdTypeAndQuantityMap
                     .entrySet()
                     .stream()
-                    .anyMatch((Map.Entry<Long, Integer> eachOne) -> eachOne.getKey() == currentIdType);
+                    .anyMatch((Map.Entry<Long, Integer> eachOne) -> Objects.equals(eachOne.getKey(), currentIdType));
 
             if (doesCurrentIdTypeAlreadyExist) {
                 int newQuantity = inventoryIdTypeAndQuantityMap.get(currentIdType) + currentQuantity;
@@ -84,9 +82,7 @@ public class InventoryManagerService {
     private List<InventoryManagerResponseDTO> verifyIfTypeIdStockMeetsDemand(Map<Long, Integer> inventoryIdTypeAndQuantityMap) {
         List<InventoryManagerResponseDTO> responseDTOList = new ArrayList<>();
 
-        inventoryIdTypeAndQuantityMap.entrySet().forEach((Map.Entry<Long, Integer> eachOne) -> {
-            Long type_id = eachOne.getKey();
-            Integer currentQuantity = eachOne.getValue();
+        inventoryIdTypeAndQuantityMap.forEach((type_id, currentQuantity) -> {
 
             HardwareAvailabilityResponseDTO dto = findAvailableHardwareTypeAmount(type_id);
             int availableAmount = dto.availableAmount();
@@ -110,7 +106,7 @@ public class InventoryManagerService {
             }
         });
 
-        if (responseDTOList.size() > 0) {
+        if (!responseDTOList.isEmpty()) {
             emailService.notifyNeedForReplenishment(responseDTOList);
         }
         return responseDTOList;
@@ -123,19 +119,14 @@ public class InventoryManagerService {
         List<Hardware> availableHardware = hardwareRepository.findByIdType_IdTypeAndStatus(hardwareTypeId, HardwareStatus.AVAILABLE);
         List<String> availableHardwaresById = availableHardware
                 .stream()
-                .map((hardware) -> hardware.getSerialNumber())
+                .map(Hardware::getSerialNumber)
                 .toList();
-        HardwareAvailabilityResponseDTO response = new HardwareAvailabilityResponseDTO(availableHardware.size(), entity.get(), availableHardwaresById);
-        return response;
+        return new HardwareAvailabilityResponseDTO(availableHardware.size(), entity.get(), availableHardwaresById);
     }
 
     private boolean isMinimumStockEnforcedForTypeId(HardwareAvailabilityResponseDTO dto, Integer quantityNeeded) {
         Integer minimumStock = dto.hardwareTypes().getMinimumStock();
-        boolean isMinimumStockEnough = ((dto.availableAmount() - quantityNeeded) >= minimumStock);
-        if (!isMinimumStockEnough) {
-            return false;
-        }
-            return true;
+        return ((dto.availableAmount() - quantityNeeded) >= minimumStock);
     }
 
     public PredictShippingTimeDTO predictShippingTime(Long hardwareShipmentId) {
@@ -149,30 +140,18 @@ public class InventoryManagerService {
                 .get()
                 .getEmployee()
                 .getAddresses()
-                .get(0)
+                .getFirst()
                 .getRegion();
 
-        int waitingTimeInDays;
-        switch (region) {
-            case "Sudeste":
-                waitingTimeInDays = 6;
-                break;
-            case "Sul":
-                waitingTimeInDays = 5;
-                break;
-            case "Centro-Oeste":
-                waitingTimeInDays = 8;
-                break;
-            case "Nordeste":
-                waitingTimeInDays = 11;
-                break;
-            case "Norte":
-                waitingTimeInDays = 14;
-                break;
-            default:
-                throw new InvalidRegionException("Unspecified Region given.");
-        }
-        Boolean isUndergoingSecurityCertification = predictedShipping
+        int waitingTimeInDays = switch (region) {
+            case "Sudeste" -> 6;
+            case "Sul" -> 5;
+            case "Centro-Oeste" -> 8;
+            case "Nordeste" -> 11;
+            case "Norte" -> 14;
+            default -> throw new InvalidRegionException("Unspecified Region given.");
+        };
+        boolean isUndergoingSecurityCertification = predictedShipping
                 .get()
                 .getHardware()
                 .getStatus() == HardwareStatus.UNDERGOING_SECURITY_CERTIFICATION;
@@ -181,7 +160,7 @@ public class InventoryManagerService {
         }
 
         long daysSpentInTransit = 0;
-        Boolean isTransitInbound = predictedShipping.get().getHardwareShippingDate() != null;
+        boolean isTransitInbound = predictedShipping.get().getHardwareShippingDate() != null;
         if (isTransitInbound) {
             daysSpentInTransit = ChronoUnit.DAYS.between(LocalDate.now(), predictedShipping.get().getHardwareShippingDate());
         } else {
@@ -250,9 +229,7 @@ public class InventoryManagerService {
             totalDaysOfAllRegions += (amountOfHardwareInRegion * daysOfTheRegion);
         }
 
-        double averageOfDaysToRestock = (double) totalDaysOfAllRegions / totalAmountOfHardware;
-
-        return averageOfDaysToRestock;
+        return (double) totalDaysOfAllRegions / totalAmountOfHardware;
     }
 
     private Map<String, Integer> getShippingTimeByRegion() {
@@ -286,8 +263,7 @@ public class InventoryManagerService {
         long currentStock = hardwareRepository.countByIdType_IdTypeAndStatusIn(hardwareType.getIdType(), List.of(HardwareStatus.AVAILABLE));
         // Vejo quanto tem no estoque hoje
         // Vejo quanto tempo o que tem no estoque hoje duraria, considerando a média calculada inicialmente
-        double timeToConsumeCurrentStockInMonths = currentStock / averageMonthlyHardwareShipment;
-        return timeToConsumeCurrentStockInMonths;
+        return currentStock / averageMonthlyHardwareShipment;
     }
 
 }

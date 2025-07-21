@@ -3,46 +3,83 @@
 Projeto final desenvolvido por alunos da Raro Academy (Turma Java) com o objetivo de gerenciar o inventário de equipamentos enviados e recebidos por colaboradores da empresa Raro, com base em previsões de contratação, devolução e estoque mínimo necessário.
 
 ---
+## ✅ Funcionalidades Implementadas
 
-## ✅ Funcionalidades (**VERIFICAR AO LONGO DO PROJETO**)
-
-- [x] Cadastro e autenticação de usuários com confirmação por e-mail
+### 🔐 Gestão de Usuários
+- [x] Cadastro de usuários com confirmação por e-mail
 - [x] Recuperação de senha com link válido por 2 horas
-- [x] Cadastro de colaboradores com endereço integrado à API ViaCEP
-- [x] Cadastro e gestão de equipamentos (com controle de especificações)
-- [x] Registro de envios e devoluções de equipamentos
-- [x] Alerta por e-mail quando estoque atingir o nível mínimo
-- [x] Cálculo de previsão de chegada e reposição de equipamentos
+- [x] Cryptografia de Tokens para senhas
+
+### 👥 Gestão de Colaboradores
+- [x] Cadastro completo de colaboradores com integração à API ViaCEP
+- [x] Registro de início e rescisão de contrato
+- [x] Associação de equipamentos específicos por colaborador
+
+### 💻 Gestão de Equipamentos
+- [x] Cadastro de equipamentos com número de série, especificações e tempo de uso
+- [x] Controle de envios e devoluções (com datas, status, observações)
+
+### 📦 Estoque e Previsões
+- [x] Parâmetros para previsão de chegada de novos equipamentos e devoluções
+- [x] Cadastro do estoque mínimo por tipo de equipamento
+- [x] Cálculo de previsão de consumo e tempo médio de envio
+- [x] Gatilho automático de alerta por e-mail ao atingir o estoque mínimo
+
+### 🛠️ Extras Técnicos
+- [x] Integração com API ViaCEP
+- [x] Integração com SLF4J para logs detalhados e profissionais
 - [x] Integração com Swagger para documentação interativa da API
+- [x] Testes unitários com JUnit e Mockito
 
 ---
 
-## 🛠️ Tecnologias utilizadas (**ADICIONAR DEMAIS TECNOLOGIAS**)
+## ✨ Funcionalidades Extras Desenvolvidas
 
-- Java 21  
-- Spring Boot 3.x  
-- Spring Data JPA (Hibernate)  
-- Spring Security (JWT)  
-- PostgreSQL  
-- API ViaCEP  
-- Java Mail Sender  
-- Swagger / OpenAPI  
-- JUnit / Mockito  
+> Recursos adicionais além dos requisitos do projeto:
+
+- ✅ **Histórico completo de movimentações de equipamentos**  
+  Registra cada movimentação (envio, devolução, transferência) com data e observações.
+
+- ✅ **Template de e-mails personalizados em HTML**  
+  Melhor comunicação com o usuário final.
+
+- ✅ **Controle de autenticação JWT com tokens renováveis**  
+  Aumenta a segurança e escalabilidade da aplicação.
+
+- ✅ **Validações robustas em todos os DTOs com `@Valid` e validações personalizadas**
+
+- ✅ **Cobertura de testes para serviços e repositórios**
+
+- ✅ **Organização completa com Gitflow, Pull Requests e Issues por funcionalidade**
 
 ---
 
-## 🗃️ Estrutura do Projeto (MVC) (**IDEIA INICIAL, ALTERAR CONFORME ANDAMENTO**
+## 🛠️ Tecnologias utilizadas
 
+- Java 21
+- Spring Boot 3.x
+- Spring Data JPA (Hibernate)
+- Spring Security (JWT)
+- PostgreSQL
+- API ViaCEP
+- Maven
+- Java Mail Sender
+- Swagger / OpenAPI
+- SLF4J
+- JUnit / Mockito
+
+---
+
+## 🗃️ Estrutura do Projeto (MVC)
 ```
 com.raro.equipamentos
+├── client            # Conexão com ViaCep
+├── config            # Configurações (Swagger, e-mail, security, etc)
 ├── controller        # Controladores REST (API pública)
-├── service           # Regras de negócio e orquestração
-├── model             # Entidades JPA (Mapeamento do banco)
-├── repository        # Interfaces JPA para acesso aos dados
-├── dto               # Objetos de entrada/saída da API
-├── security          # Autenticação e autorização (JWT)
-├── config            # Configurações (Swagger, e-mail, etc)
+├── domain            # Entidades JPA (Mapeamento do banco)
 ├── exception         # Tratamento global de erros
+├── repository        # Interfaces JPA para acesso aos dados 
+├── service           # Regras de negócio e orquestração         
 └── EquipamentosRarosApplication.java
 ```
 
@@ -50,14 +87,14 @@ com.raro.equipamentos
 
 ## 📂 Diagrama ER (MER/DER)
 
-> **INSERIR DIAGRAMA**
+![Diagrama ER](Trabalho-Final-Diagrama-MER.jpg)
 
 ---
 
 ## 🔌 APIs Externas Utilizadas
 
-- [ViaCEP](https://viacep.com.br/ws/) – Para preenchimento automático de endereço via CEP  
-- Java Mail Sender – Para envio de e-mails de confirmação e alertas  
+- [ViaCEP](https://viacep.com.br/ws/) – Para preenchimento automático de endereço via CEP
+- Java Mail Sender – Para envio de e-mails de confirmação e alertas
 
 ---
 
@@ -65,24 +102,32 @@ com.raro.equipamentos
 
 ### Pré-requisitos
 
-- Java 21  
-- Maven  
+- Java 21
+- Maven
 - PostgreSQL
 
-### Passos para execução (VERIFICAR SE VAMOS UTILIZAR FLYWAY OU LIQUIBASE**)
+### Passos para execução
 
 1. **Clone o repositório:**
 ```bash
+git clone https://git.raroacademy.com.br/seu-usuario/equipamentos-raros.git
 
 ```
 
 2. **Crie o banco de dados no PostgreSQL:**
 ```sql
+CREATE DATABASE equipamentos_raros;
 
 ```
 
 3. **Configure o `application.properties`:**
 ```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/equipamentos_raros
+spring.datasource.username=seu_usuario
+spring.datasource.password=sua_senha
+
+spring.mail.username=seu_email@gmail.com
+spring.mail.password=sua_senha_app
 
 ```
 
@@ -93,7 +138,7 @@ com.raro.equipamentos
 
 ---
 
-## 🔗 Documentação da API (Swagger) (**VERIFICAR FUNCIONALIDADES**)
+## 🔗 Documentação da API (Swagger)
 
 Após iniciar o projeto, acesse a documentação interativa em:
 
@@ -131,10 +176,10 @@ Execute os testes com:
 
 ## 📦 Time de Desenvolvimento (**VERIFICAR FUNÇÕES**)
 
-- Kauan Motta – Autenticação (JWT),  envio de e-mails, testes automatizados, organização do Gitflow, issues, README e documentação geral do projeto.
-- Gustavo Felipe – Modelagem do banco de dados (MER/DER), entidades JPA, integração com a API ViaCEP .
-- Lipe – Tratamento de erros, configurações iniciais do projeto, validações e suporte à documentação técnica.
-- Stefany Dias - Lógica de estoque e movimentações, controle de envio e devolução de equipamentos, testes de serviço.
+- Gustavo Felipe - Entidades Emplyee,   Integração com a API ViaCEP, documentação via Swegger, controle geral da API, Tratamento de excessões e Testes.
+- Kauan Motta    - Entidades hardware,  Lógica de estoque e movimentações, controle de envio e devolução de equipamentos, organização do Gitflow, issues e README, tratamento de excessões e Testes.
+- Lipe Schkrab   - Entidades Inventory, Lógica de controle de inventário e automação de Alertas, Modelagem do banco de dados (MER/DER), Tratamento de excessões e Testes.
+- Stefany Dias   - Entidades User,      Autenticação (JWT) com utilização de Tokens e cryptografica com envio de e-mails, Tratamento de excessões e Testes.
 
 ---
 

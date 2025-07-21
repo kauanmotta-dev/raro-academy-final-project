@@ -6,11 +6,10 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaremovement.entity.
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.dto.HardwareShipmentResponseDTO;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.mapper.HardwareShipmentMapper;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareMovementNotFoundException;
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareShipmentNotFoundException;
 import br.com.raroacademy.rarohardwares.exception.hardware.InvalidDateException;
-import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareMovementRepository;
-import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareShipmentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,12 +25,10 @@ import java.util.List;
 public class HardwareShipmentService {
 
     private final HardwareShipmentRepository hardwareShipmentRepository;
-    private final HardwareRepository hardwareRepository;
-    private final EmployeeRepository employeeRepository;
-    private final HardwareMovementRepository hardwareMovementRepository;
     private final HardwareShipmentMapper mapper;
+    private final RequiredHardwareService requiredHardwareService;
+    private final HardwareMovementRepository hardwareMovementRepository;
 
-    // encontrar por hardware
 
     protected List<HardwareShipmentResponseDTO> registerHardwareMovement (HardwareMovement hardwareMovement){
         log.info("Starting hardware shipment registration for employee CPF: {}", hardwareMovement.getEmployee().getCpf());
@@ -79,6 +76,15 @@ public class HardwareShipmentService {
             log.info("Shipment ID {} marked as received with date {}", shipment.getId(), shipment.getHardwareEmployeeReceivedDate());
         }
             hardwareShipmentRepository.saveAll(shipments);
+
+        HardwareMovement hardwareMovement = hardwareMovementRepository.findById(hardwareMovementId)
+                .orElseThrow(() -> {
+                    log.warn("HardwareMovement with ID {} not found", hardwareMovementId);
+                    return new HardwareMovementNotFoundException(
+                            "Hardware Movement with ID " + hardwareMovementId + " not found.");
+                });
+        hardwareMovement.getHardware().forEach(hardware -> requiredHardwareService.deleteRequiredHardware(hardware.getHardwareType().getIdType()));
+        log.info("Required Hardware has been delete from employee witch cpf: {}", hardwareMovement.getEmployee().getCpf());
     }
 
     public void markAsHardwareShipmentReturned(Long hardwareMovementId){

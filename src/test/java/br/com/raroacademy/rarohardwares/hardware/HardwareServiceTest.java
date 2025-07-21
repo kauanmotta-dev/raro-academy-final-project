@@ -6,6 +6,7 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.HardwareStatus;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardware.mapper.HardwareMapper;
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareNotFoundException;
+import br.com.raroacademy.rarohardwares.exception.hardware.HardwareStatusException;
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareValidationException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.service.hardware.HardwareService;
@@ -13,6 +14,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -249,4 +251,51 @@ public class HardwareServiceTest {
         verify(hardwareRepository, never()).findBySerialNumberIn(any());
     }
 
+    @Test
+    void shouldReturnHardwareByAvailableStatus() {
+        when(hardwareRepository.findByStatus(HardwareStatus.AVAILABLE))
+                .thenReturn(List.of(hardware1));
+
+        List<HardwareResponseDTO> result = hardwareService.findByHardwareStatus(HardwareStatus.AVAILABLE);
+
+        assertEquals(1, result.size());
+        assertEquals("SN001", result.getFirst().serialNumber());
+        verify(hardwareRepository).findByStatus(HardwareStatus.AVAILABLE);
+    }
+
+    @Test
+    void shouldReturnHardwareByUnavailableStatus() {
+        when(hardwareRepository.findByStatus(HardwareStatus.UNAVAILABLE))
+                .thenReturn(List.of(hardware2));
+
+        List<HardwareResponseDTO> result = hardwareService.findByHardwareStatus(HardwareStatus.UNAVAILABLE);
+
+        assertEquals(1, result.size());
+        assertEquals("SN002", result.getFirst().serialNumber());
+        verify(hardwareRepository).findByStatus(HardwareStatus.UNAVAILABLE);
+    }
+
+    @Test
+    void shouldReturnEmptyListIfNoHardwareWithGivenStatus() {
+        when(hardwareRepository.findByStatus(HardwareStatus.MAINTENANCE))
+                .thenReturn(Collections.emptyList());
+
+        List<HardwareResponseDTO> result = hardwareService.findByHardwareStatus(HardwareStatus.MAINTENANCE);
+
+        assertTrue(result.isEmpty());
+        verify(hardwareRepository).findByStatus(HardwareStatus.MAINTENANCE);
+    }
+
+    @Test
+    void shouldThrowExceptionForInvalidStatus() {
+        HardwareStatus invalidStatus = null; // ou um valor que não seja tratado explicitamente
+
+        HardwareStatusException exception = assertThrows(
+                HardwareStatusException.class,
+                () -> hardwareService.findByHardwareStatus(invalidStatus)
+        );
+
+        assertEquals("Hardware Status is invalid!", exception.getMessage());
+        verify(hardwareRepository, never()).findByStatus(any());
+    }
 }

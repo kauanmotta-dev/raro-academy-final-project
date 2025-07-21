@@ -7,6 +7,7 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.Hard
 import br.com.raroacademy.rarohardwares.exception.hardware.HardwareTypeNotFoundException;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareRepository;
 import br.com.raroacademy.rarohardwares.repository.hardware.HardwareTypesRepository;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,12 +16,11 @@ import java.util.Optional;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class HardwareTypesService {
 
-    @Autowired
-    HardwareTypesRepository hardwareTypesRepository;
-    @Autowired
-    HardwareRepository hardwareRepository;
+    private final HardwareTypesRepository hardwareTypesRepository;
+    private final HardwareRepository hardwareRepository;
 
     public HardwareTypesResponseDTO createHardwareType(HardwareTypesRequestDTO dto) {
         log.info("Starting hardware type creation process");

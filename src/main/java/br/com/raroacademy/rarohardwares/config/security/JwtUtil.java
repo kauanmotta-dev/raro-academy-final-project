@@ -1,10 +1,10 @@
 package br.com.raroacademy.rarohardwares.config.security;
 
-import java.util.Date;
-
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+
+import java.util.Date;
 
 public class JwtUtil {
     private static final String SECRET_KEY = "mL7#vB9tK8^uQ!xZ4p@RnE6dW2sTfG0j";
