@@ -1,4 +1,4 @@
-package br.com.raroacademy.rarohardwares.scheduler.employee;
+package br.com.raroacademy.rarohardwares.service.employee;
 
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
 import jakarta.transaction.Transactional;

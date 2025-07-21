@@ -1,8 +1,7 @@
 package br.com.raroacademy.rarohardwares.employee;
 
 import br.com.raroacademy.rarohardwares.repository.employee.EmployeeRepository;
-import br.com.raroacademy.rarohardwares.scheduler.employee.EmployeeScheduler;
-import br.com.raroacademy.rarohardwares.service.employee.EmployeeService;
+import br.com.raroacademy.rarohardwares.service.employee.EmployeeScheduler;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
