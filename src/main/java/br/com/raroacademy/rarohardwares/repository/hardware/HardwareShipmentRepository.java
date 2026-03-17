@@ -5,6 +5,7 @@ import br.com.raroacademy.rarohardwares.domain.hardware.hardware.entity.Hardware
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwareshipment.identity.HardwareShipment;
 import br.com.raroacademy.rarohardwares.domain.hardware.hardwaretype.entity.HardwareTypes;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.repository.query.Param;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -18,10 +19,9 @@ public interface HardwareShipmentRepository extends JpaRepository<HardwareShipme
     @Query("SELECT hs FROM HardwareShipment hs " +
             "JOIN hs.hardwareMovement hm " +
             "JOIN hs.hardware h " +
-            "JOIN h.idType ht " + // 'ht' representa a entidade HardwareTypes
-            "WHERE hm.dateTimeRequest > :dataLimite AND ht.idType = :tipoHardwareId")
+            "WHERE hm.dateTimeRequest > :sinceDate AND h.hardwareType = :hardwareType")
     List<HardwareShipment> findShipmentsForAverageStockConsumption(
-            LocalDate dateTimeRequest,
-            HardwareTypes hardwareType
+            @Param("sinceDate") LocalDate sinceDate,
+            @Param("hardwareType") HardwareTypes hardwareType
     );
 }

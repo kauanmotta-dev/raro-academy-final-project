@@ -27,8 +27,10 @@ build/
 !gradle/wrapper/gradle-wrapper.jar
 
 # Maven Wrapper
-.mvn/
-!mvn/wrapper/maven-wrapper.jar
+.mvn/*
+!.mvn/wrapper/
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
 
 # ====== IDEs ======
 # IntelliJ IDEA

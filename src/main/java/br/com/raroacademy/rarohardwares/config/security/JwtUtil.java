@@ -7,8 +7,23 @@ import io.jsonwebtoken.security.Keys;
 import java.util.Date;
 
 public class JwtUtil {
-    private static final String SECRET_KEY = "mL7#vB9tK8^uQ!xZ4p@RnE6dW2sTfG0j";
+    private static final String DEFAULT_SECRET_KEY = "change-this-secret-key-change-this-secret-key";
+    private static final String SECRET_KEY = resolveSecretKey();
     private static final long EXPIRATION = 1000 * 60 * 60 * 24; // 24h
+
+    private static String resolveSecretKey() {
+        String systemPropertySecret = System.getProperty("security.jwt.secret");
+        if (systemPropertySecret != null && !systemPropertySecret.isBlank()) {
+            return systemPropertySecret;
+        }
+
+        String environmentSecret = System.getenv("JWT_SECRET");
+        if (environmentSecret != null && !environmentSecret.isBlank()) {
+            return environmentSecret;
+        }
+
+        return DEFAULT_SECRET_KEY;
+    }
 
     public static String generateToken(String email) {
         return Jwts.builder()

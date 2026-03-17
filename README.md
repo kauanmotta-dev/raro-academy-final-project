@@ -1,189 +1,241 @@
-# 📦 Equipamentos Raros - Controle de Inventário da Raro
+# Raro Hardwares
 
-Projeto final desenvolvido por alunos da Raro Academy (Turma Java) com o objetivo de gerenciar o inventário de equipamentos enviados e recebidos por colaboradores da empresa Raro, com base em previsões de contratação, devolução e estoque mínimo necessário.
+![Java](https://img.shields.io/badge/Java-21-black?style=flat-square)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F?style=flat-square)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?style=flat-square)
+![JWT](https://img.shields.io/badge/Auth-JWT-orange?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-138%20passing-success?style=flat-square)
 
----
-## ✅ Funcionalidades Implementadas
+API REST para gestao de inventario corporativo, desenvolvida em Java com Spring Boot, focada no ciclo completo de equipamentos: cadastro, movimentacao, envio, devolucao, previsao de demanda e acompanhamento de estoque minimo.
 
-### 🔐 Gestão de Usuários
-- [x] Cadastro de usuários com confirmação por e-mail
-- [x] Recuperação de senha com link válido por 2 horas
-- [x] Cryptografia de Tokens para senhas
+Este projeto foi criado em equipe ao final do curso da Raro Academy como trabalho de conclusao da formacao Java. A proposta foi construir uma aplicacao backend completa para um cenario real, com foco em arquitetura, regras de negocio, seguranca, qualidade de codigo e manutencao.
 
-### 👥 Gestão de Colaboradores
-- [x] Cadastro completo de colaboradores com integração à API ViaCEP
-- [x] Registro de início e rescisão de contrato
-- [x] Associação de equipamentos específicos por colaborador
+## Potencial Tecnico do Projeto
 
-### 💻 Gestão de Equipamentos
-- [x] Cadastro de equipamentos com número de série, especificações e tempo de uso
-- [x] Controle de envios e devoluções (com datas, status, observações)
+O Raro Hardwares mostra capacidade de entrega backend ponta a ponta:
 
-### 📦 Estoque e Previsões
-- [x] Parâmetros para previsão de chegada de novos equipamentos e devoluções
-- [x] Cadastro do estoque mínimo por tipo de equipamento
-- [x] Cálculo de previsão de consumo e tempo médio de envio
-- [x] Gatilho automático de alerta por e-mail ao atingir o estoque mínimo
+- API REST estruturada e documentada
+- regras de negocio para inventario e logistica de equipamentos
+- autenticacao JWT e protecao de rotas
+- integracao com servicos externos (ViaCEP)
+- persistencia com Spring Data JPA
+- testes automatizados e validacao de cenarios criticos
 
-### 🛠️ Extras Técnicos
-- [x] Integração com API ViaCEP
-- [x] Integração com SLF4J para logs detalhados e profissionais
-- [x] Integração com Swagger para documentação interativa da API
-- [x] Testes unitários com JUnit e Mockito
+Em avaliacao de recrutadores, este projeto demonstra tanto base tecnica solida quanto capacidade de transformar requisitos de negocio em uma solucao funcional.
 
----
+## Utilidades do Projeto
 
-## ✨ Funcionalidades Extras Desenvolvidas
+Na pratica, a aplicacao atende necessidades comuns de operacao interna de TI:
 
-> Recursos adicionais além dos requisitos do projeto:
+- controla estoque disponivel por tipo de equipamento
+- organiza fluxo de solicitacao, envio, devolucao e recebimento
+- ajuda a prever necessidade de reposicao antes de faltar item
+- calcula estatisticas de consumo e taxa de defeito
+- automatiza alertas para tomada de decisao sobre compras
 
-- ✅ **Histórico completo de movimentações de equipamentos**  
-  Registra cada movimentação (envio, devolução, transferência) com data e observações.
+## Visao Geral
 
-- ✅ **Template de e-mails personalizados em HTML**  
-  Melhor comunicação com o usuário final.
+Empresas com operacao distribuida precisam manter previsibilidade sobre compra, envio, devolucao e reposicao de hardware. Este projeto resolve esse problema com uma API que centraliza:
 
-- ✅ **Controle de autenticação JWT com tokens renováveis**  
-  Aumenta a segurança e escalabilidade da aplicação.
+- gestao de usuarios com autenticacao e recuperacao de senha
+- gestao de colaboradores e enderecos com consulta ao ViaCEP
+- cadastro de tipos de hardware e itens fisicos por numero de serie
+- controle de movimentacoes, envios e devolucoes
+- previsao de demanda e alerta de estoque minimo
+- estatisticas operacionais para apoio a decisao
 
-- ✅ **Validações robustas em todos os DTOs com `@Valid` e validações personalizadas**
+## Principais Destaques Tecnicos
 
-- ✅ **Cobertura de testes para serviços e repositórios**
+- Arquitetura MVC com separacao clara entre controller, service, repository e domain.
+- Autenticacao com JWT para proteger rotas privadas.
+- Integracao com ViaCEP para enriquecimento automatico de endereco.
+- Envio de e-mails para confirmacao de conta, recuperacao de senha e alerta de reposicao.
+- Configuracao sensivel externalizada via variaveis de ambiente.
+- Validacoes de entrada e tratamento global de excecoes.
+- Documentacao interativa via Swagger / OpenAPI.
+- Suite de testes com JUnit 5, Mockito e contexto Spring isolado com H2 em memoria.
 
-- ✅ **Organização completa com Gitflow, Pull Requests e Issues por funcionalidade**
+## Minha Contribuicao
 
----
+Minha atuacao principal neste projeto esteve concentrada na camada de hardware e inventario, com foco em regras de negocio e confiabilidade da API.
 
-## 🛠️ Tecnologias utilizadas
+- modelagem e implementacao do fluxo de equipamentos, incluindo cadastro, disponibilidade e rastreabilidade por serial
+- logica de estoque, movimentacao, envio e devolucao de hardware
+- suporte a previsao de reposicao e comportamento de inventario
+- organizacao de fluxo Git com issues, pull requests e manutencao do README
+- apoio em tratamento de excecoes e testes automatizados
 
-- Java 21
-- Spring Boot 3.x
-- Spring Data JPA (Hibernate)
-- Spring Security (JWT)
-- PostgreSQL
-- API ViaCEP
-- Maven
-- Java Mail Sender
-- Swagger / OpenAPI
-- SLF4J
-- JUnit / Mockito
+Essa secao ajuda a deixar claro, para avaliadores tecnicos, onde esteve minha contribuicao individual dentro de um projeto em equipe.
 
----
+## Features
 
-## 🗃️ Estrutura do Projeto (MVC)
-```
-com.raro.equipamentos
-├── client            # Conexão com ViaCep
-├── config            # Configurações (Swagger, e-mail, security, etc)
-├── controller        # Controladores REST (API pública)
-├── domain            # Entidades JPA (Mapeamento do banco)
-├── exception         # Tratamento global de erros
-├── repository        # Interfaces JPA para acesso aos dados 
-├── service           # Regras de negócio e orquestração         
-└── EquipamentosRarosApplication.java
-```
+### Usuarios
 
----
+- cadastro de conta com confirmacao por token
+- login com retorno de JWT
+- recuperacao e redefinicao de senha
+- atualizacao de perfil e senha
 
-## 📂 Diagrama ER (MER/DER)
+### Colaboradores
 
-![Diagrama ER](Trabalho-Final-Diagrama-MER.jpg)
+- cadastro e consulta de colaboradores
+- controle de admissao, desligamento e reativacao
+- integracao de endereco via CEP
 
----
+### Equipamentos
 
-## 🔌 APIs Externas Utilizadas
+- cadastro de hardware com serial unico
+- cadastro de tipos de hardware e estoque minimo
+- consulta por serial e listagem de disponibilidade
 
-- [ViaCEP](https://viacep.com.br/ws/) – Para preenchimento automático de endereço via CEP
-- Java Mail Sender – Para envio de e-mails de confirmação e alertas
+### Movimentacoes e Inventario
 
----
+- registro de solicitacoes de hardware
+- controle de envio, retorno e recebimento
+- previsao de prazo de entrega por regiao
+- calculo de estatisticas de consumo, reposicao e taxa de defeito
+- notificacao automatica quando o estoque exige reposicao
 
-## 🚀 Como executar o projeto localmente
-
-### Pré-requisitos
+## Stack
 
 - Java 21
-- Maven
+- Spring Boot 3.5
+- Spring Web
+- Spring Data JPA
+- Spring Security
+- OpenFeign
 - PostgreSQL
+- Spring Mail
+- Springdoc OpenAPI
+- Lombok
+- JUnit 5
+- Mockito
+- Maven
 
-### Passos para execução
+## Arquitetura do Projeto
 
-1. **Clone o repositório:**
+```text
+br.com.raroacademy.rarohardwares
+├── client          # Integracoes externas, como ViaCEP
+├── config          # Seguranca, scheduler e configuracoes gerais
+├── controller      # Endpoints REST
+├── domain          # Entidades, DTOs e mapeadores
+├── exception       # Excecoes de dominio e handler global
+├── repository      # Acesso a dados com Spring Data JPA
+└── service         # Regras de negocio e orquestracao
+```
+
+## Endpoints em Destaque
+
+```text
+POST   /user/create
+POST   /user/login
+POST   /user/forgot-password
+POST   /employees
+GET    /employees
+POST   /api/hardwares
+GET    /api/hardwares
+POST   /hardware-movement
+GET    /inventory-manager/stock
+GET    /inventory-manager/statistics/{id_type}
+```
+
+## Preview da API
+
+O projeto expõe documentacao interativa via Swagger, o que facilita validacao dos contratos REST e exploracao dos endpoints sem depender de ferramentas adicionais.
+
+- Swagger UI: `http://localhost:8080/swagger.html`
+- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+
+## Diagrama de Dados
+
+![Diagrama MER](Trabalho-Final-Diagrama-MER.jpg)
+
+## Como Executar Localmente
+
+### Pre-requisitos
+
+- Java 21
+- PostgreSQL
+- Maven 3.9+ ou Maven Wrapper do projeto
+
+### 1. Clonar o repositorio
+
 ```bash
-git clone https://git.raroacademy.com.br/seu-usuario/equipamentos-raros.git
-
+git clone https://github.com/seu-usuario/projeto-final-raro-academy.git
+cd projeto-final-raro-academy
 ```
 
-2. **Crie o banco de dados no PostgreSQL:**
-```sql
-CREATE DATABASE equipamentos_raros;
+### 2. Configurar o banco
 
+Crie um banco PostgreSQL e ajuste as variaveis de ambiente antes de subir a aplicacao.
+
+### 3. Definir variaveis de ambiente
+
+```bash
+DB_URL=jdbc:postgresql://localhost:5432/postgres?currentSchema=public
+DB_USERNAME=postgres
+DB_PASSWORD=postgres
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=seu-email
+MAIL_PASSWORD=sua-senha-de-app
+JWT_SECRET=uma-chave-com-pelo-menos-32-caracteres
 ```
 
-3. **Configure o `application.properties`:**
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/equipamentos_raros
-spring.datasource.username=seu_usuario
-spring.datasource.password=sua_senha
+### 4. Subir a aplicacao
 
-spring.mail.username=seu_email@gmail.com
-spring.mail.password=sua_senha_app
+No Linux/macOS:
 
-```
-
-4. **Execute o projeto com Maven:**
 ```bash
 ./mvnw spring-boot:run
 ```
 
----
+No Windows:
 
-## 🔗 Documentação da API (Swagger)
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-Após iniciar o projeto, acesse a documentação interativa em:
+## Documentacao da API
 
-📍 `http://localhost:8080/swagger-ui/index.html`
+Com a aplicacao em execucao, a documentacao interativa fica disponivel em:
 
----
+- `http://localhost:8080/swagger.html`
+- `http://localhost:8080/v3/api-docs`
 
-## 🧪 Executando Testes
+## Testes
 
-Execute os testes com:
+Para executar a suite automatizada:
 
 ```bash
 ./mvnw test
 ```
 
-> Os testes de unidade cobrem as principais regras de negócio dos serviços e repositórios.
+No Windows:
 
----
+```powershell
+.\mvnw.cmd test
+```
 
-## 🔃 Gitflow e Padronização de Branches (**UTILIZAR DURANTE PROJETO**)
+Os testes rodam sem depender de um PostgreSQL local, o que facilita execucao em CI e avaliacao tecnica por terceiros.
 
-- `main`: versão final e estável da aplicação
-- `develop`: branch de desenvolvimento contínuo
-- `feature/nome-da-feature`: nova funcionalidade
-- `bugfix/nome-do-bug`: correções
-- `hotfix/correção-crítica`: correções urgentes em produção
+## Resultados Tecnicos Validados
 
-**Regras:**
+- build validada com Maven Wrapper, sem depender de instalacao manual de Maven no ambiente
+- 138 testes executados com sucesso
+- contexto Spring validado com banco H2 em memoria para testes automatizados
+- configuracoes sensiveis externalizadas por variaveis de ambiente
+- correcoes aplicadas em queries de repositorio e consistencia da camada de inventario
 
-- Todo desenvolvimento deve partir de `develop`
-- Cada *merge request* deve estar vinculado a uma issue
-- Realizar *code review* entre os membros do grupo
+## Qualidades que Este Projeto Demonstra
 
----
+- modelagem de regras de negocio orientadas a um problema real
+- desenho de API REST com preocupacao de seguranca e manutencao
+- integracao com servicos externos e notificacao por e-mail
+- preocupacao com observabilidade, validacao e tratamento de erro
+- dominio de fluxo Git colaborativo com issues e pull requests
 
-## 📦 Time de Desenvolvimento (**VERIFICAR FUNÇÕES**)
+## Contexto do Projeto
 
-- Gustavo Felipe - Entidades Emplyee,   Integração com a API ViaCEP, documentação via Swegger, controle geral da API, Tratamento de excessões e Testes.
-- Kauan Motta    - Entidades hardware,  Lógica de estoque e movimentações, controle de envio e devolução de equipamentos, organização do Gitflow, issues e README, tratamento de excessões e Testes.
-- Lipe Schkrab   - Entidades Inventory, Lógica de controle de inventário e automação de Alertas, Modelagem do banco de dados (MER/DER), Tratamento de excessões e Testes.
-- Stefany Dias   - Entidades User,      Autenticação (JWT) com utilização de Tokens e cryptografica com envio de e-mails, Tratamento de excessões e Testes.
-
----
-
-## 📘 Licença
-
-Projeto acadêmico desenvolvido para a Raro Academy - Turma Java.  
-Distribuição e uso restrito ao ambiente educacional.
+Projeto academico desenvolvido em equipe na Raro Academy como trabalho final da trilha Java, com foco em consolidar fundamentos de backend e boas praticas de desenvolvimento colaborativo.

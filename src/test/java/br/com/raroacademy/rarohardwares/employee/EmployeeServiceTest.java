@@ -388,7 +388,7 @@ class EmployeeServiceTest {
         employee.setContractStart(LocalDate.of(2024,8,19));
         employee.setContractTermination(LocalDate.of(2025,4,13));
 
-        EmployeReactivateDTO employeReactivateDTO = new EmployeReactivateDTO(LocalDate.of(2025,8,19));
+        EmployeReactivateDTO employeReactivateDTO = new EmployeReactivateDTO(LocalDate.now().plusDays(1));
 
         when(employeeRepository.findById(id)).thenReturn(Optional.of(employee));
         employeeService.reactivateEmployeeId(id,employeReactivateDTO);
