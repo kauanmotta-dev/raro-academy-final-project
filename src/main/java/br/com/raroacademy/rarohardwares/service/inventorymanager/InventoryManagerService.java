@@ -116,7 +116,7 @@ public class InventoryManagerService {
         Optional<HardwareTypes> entity = hardwareTypesRepository.findById(hardwareTypeId);
         hardwareTypesService.checkForHardwareTypeExistence(entity);
 
-        List<Hardware> availableHardware = hardwareRepository.findByHardwareType_IdTypeAndStatus(hardwareTypeId, HardwareStatus.AVAILABLE);
+        List<Hardware> availableHardware = hardwareRepository.findByIdType_IdTypeAndStatus(hardwareTypeId, HardwareStatus.AVAILABLE);
         List<String> availableHardwaresById = availableHardware
                 .stream()
                 .map(Hardware::getSerialNumber)
@@ -207,7 +207,7 @@ public class InventoryManagerService {
         hardwaresByRegion.put("Centro-Oeste", new ArrayList<>());
         hardwaresByRegion.put("Nordeste", new ArrayList<>());
         hardwaresByRegion.put("Norte", new ArrayList<>());
-        List<Hardware> hardwareList = hardwareRepository.findByPurchaseDateAfterAndHardwareType(sinceDate, hardwareType);
+        List<Hardware> hardwareList = hardwareRepository.findByPurchaseDateAfterAndIdType(sinceDate, hardwareType);
         int totalAmountOfHardware = hardwareList.size();
         if (totalAmountOfHardware == 0) {
             return 0.0;
@@ -243,8 +243,8 @@ public class InventoryManagerService {
     }
 
     private Double calculateDefectiveRate(Long hardwareTypeId) {
-        long defectiveCount = hardwareRepository.countByHardwareType_IdTypeAndStatusIn(hardwareTypeId, List.of(HardwareStatus.DAMAGED, HardwareStatus.MAINTENANCE));
-        long totalCount = hardwareRepository.countByHardwareType_IdType(hardwareTypeId);
+        long defectiveCount = hardwareRepository.countByIdType_IdTypeAndStatusIn(hardwareTypeId, List.of(HardwareStatus.DAMAGED, HardwareStatus.MAINTENANCE));
+        long totalCount = hardwareRepository.countByIdType_IdType(hardwareTypeId);
         if (totalCount == 0) {
             return 0.0;
         }
@@ -260,7 +260,7 @@ public class InventoryManagerService {
 
         double averageMonthlyHardwareShipment = (double) hardwareShipmentList.size() / 6;
 
-        long currentStock = hardwareRepository.countByHardwareType_IdTypeAndStatusIn(hardwareType.getIdType(), List.of(HardwareStatus.AVAILABLE));
+        long currentStock = hardwareRepository.countByIdType_IdTypeAndStatusIn(hardwareType.getIdType(), List.of(HardwareStatus.AVAILABLE));
         // Vejo quanto tem no estoque hoje
         // Vejo quanto tempo o que tem no estoque hoje duraria, considerando a média calculada inicialmente
         return currentStock / averageMonthlyHardwareShipment;

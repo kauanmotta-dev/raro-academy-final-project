@@ -89,7 +89,7 @@ class InventoryManagerServiceTests {
 
             when(requiredHardwareRepository.findAll()).thenReturn(List.of(requiredHardware));
             when(hardwareTypesRepository.findById(1L)).thenReturn(Optional.of(mouseType));
-            when(hardwareRepository.findByHardwareType_IdTypeAndStatus(1L, HardwareStatus.AVAILABLE)).thenReturn(availableMouses);
+            when(hardwareRepository.findByIdType_IdTypeAndStatus(1L, HardwareStatus.AVAILABLE)).thenReturn(availableMouses);
 
             // (Act)
             List<InventoryManagerResponseDTO> result = inventoryManagerService.checkInventoryDemand();
@@ -111,7 +111,7 @@ class InventoryManagerServiceTests {
 
             when(requiredHardwareRepository.findAll()).thenReturn(List.of(requiredHardware));
             when(hardwareTypesRepository.findById(2L)).thenReturn(Optional.of(keyboardType));
-            when(hardwareRepository.findByHardwareType_IdTypeAndStatus(2L, HardwareStatus.AVAILABLE)).thenReturn(availableKeyboards);
+            when(hardwareRepository.findByIdType_IdTypeAndStatus(2L, HardwareStatus.AVAILABLE)).thenReturn(availableKeyboards);
             doNothing().when(emailService).notifyNeedForReplenishment(any());
 
             // (Act)
@@ -141,7 +141,7 @@ class InventoryManagerServiceTests {
 
             when(requiredHardwareRepository.findAll()).thenReturn(List.of(requiredHardware));
             when(hardwareTypesRepository.findById(3L)).thenReturn(Optional.of(monitorType));
-            when(hardwareRepository.findByHardwareType_IdTypeAndStatus(3L, HardwareStatus.AVAILABLE)).thenReturn(availableMonitors);
+            when(hardwareRepository.findByIdType_IdTypeAndStatus(3L, HardwareStatus.AVAILABLE)).thenReturn(availableMonitors);
 
             // (Act)
             List<InventoryManagerResponseDTO> result = inventoryManagerService.checkInventoryDemand();
@@ -356,7 +356,7 @@ class InventoryManagerServiceTests {
                 h3_sudeste.setSupplierRegion("Sudeste");
                 List<Hardware> recentPurchases = List.of(h1_sul, h2_sul, h3_sudeste);
 
-                when(hardwareRepository.findByPurchaseDateAfterAndHardwareType(any(LocalDate.class), eq(mouseType)))
+                when(hardwareRepository.findByPurchaseDateAfterAndIdType(any(LocalDate.class), eq(mouseType)))
                         .thenReturn(recentPurchases);
 
                 // Simula uma demanda de 12 envios nos últimos 6 meses, dando uma média de 2 envios por mês, com um estoque atual de 20 unidades.
@@ -364,14 +364,14 @@ class InventoryManagerServiceTests {
                 List<HardwareShipment> recentShipments = Collections.nCopies(12, new HardwareShipment());
                 when(hardwareShipmentRepository.findShipmentsForAverageStockConsumption(any(LocalDate.class), eq(mouseType)))
                         .thenReturn(recentShipments);
-                when(hardwareRepository.countByHardwareType_IdTypeAndStatusIn(hardwareTypeId, List.of(HardwareStatus.AVAILABLE)))
+                when(hardwareRepository.countByIdType_IdTypeAndStatusIn(hardwareTypeId, List.of(HardwareStatus.AVAILABLE)))
                         .thenReturn(20L);
 
                 // Simula 2 hardwares defeituosos (i.e. com o status "DAMAGED" ou "MAINTENANCE") para um estoque com 50 unidades que pertencem a esse tipo.
                 // Cálculo esperado: 2 (defeituosos) / 50 (total) = 0.04 (ou 4%).
-                when(hardwareRepository.countByHardwareType_IdTypeAndStatusIn(hardwareTypeId, List.of(HardwareStatus.DAMAGED, HardwareStatus.MAINTENANCE)))
+                when(hardwareRepository.countByIdType_IdTypeAndStatusIn(hardwareTypeId, List.of(HardwareStatus.DAMAGED, HardwareStatus.MAINTENANCE)))
                         .thenReturn(2L);
-                when(hardwareRepository.countByHardwareType_IdType(hardwareTypeId)).thenReturn(50L);
+                when(hardwareRepository.countByIdType_IdType(hardwareTypeId)).thenReturn(50L);
 
                 // (Act)
                 InventoryStatisticsResponseDTO result = inventoryManagerService.getHardwareStatistics(hardwareTypeId);
@@ -396,11 +396,11 @@ class InventoryManagerServiceTests {
                 HardwareTypes keyboardType = createHardwareType(hardwareTypeId, "Keyboard", 5);
                 when(hardwareTypesRepository.findById(hardwareTypeId)).thenReturn(Optional.of(keyboardType));
 
-                when(hardwareRepository.findByPurchaseDateAfterAndHardwareType(any(LocalDate.class), eq(keyboardType)))
+                when(hardwareRepository.findByPurchaseDateAfterAndIdType(any(LocalDate.class), eq(keyboardType)))
                         .thenReturn(Collections.emptyList());
                 when(hardwareShipmentRepository.findShipmentsForAverageStockConsumption(any(LocalDate.class), eq(keyboardType)))
                         .thenReturn(Collections.emptyList());
-                when(hardwareRepository.countByHardwareType_IdType(hardwareTypeId)).thenReturn(0L);
+                when(hardwareRepository.countByIdType_IdType(hardwareTypeId)).thenReturn(0L);
 
                 // (Act)
                 InventoryStatisticsResponseDTO result = inventoryManagerService.getHardwareStatistics(hardwareTypeId);

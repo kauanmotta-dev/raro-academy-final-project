@@ -19,7 +19,7 @@ public interface HardwareShipmentRepository extends JpaRepository<HardwareShipme
     @Query("SELECT hs FROM HardwareShipment hs " +
             "JOIN hs.hardwareMovement hm " +
             "JOIN hs.hardware h " +
-            "WHERE hm.dateTimeRequest > :sinceDate AND h.hardwareType = :hardwareType")
+            "WHERE hm.dateTimeRequest > :sinceDate AND h.idType = :hardwareType")
     List<HardwareShipment> findShipmentsForAverageStockConsumption(
             @Param("sinceDate") LocalDate sinceDate,
             @Param("hardwareType") HardwareTypes hardwareType

@@ -14,14 +14,14 @@ public interface HardwareRepository extends JpaRepository<Hardware, String> {
 
     List<Hardware> findBySerialNumberIn(List<String> serial_number);
 
-    List<Hardware> findByHardwareType_IdTypeAndStatus(Long hardwareTypeId, HardwareStatus status);
+    List<Hardware> findByIdType_IdTypeAndStatus(Long hardwareTypeId, HardwareStatus status);
 
-    long countByHardwareType_IdTypeAndStatusIn(Long typeId, List<HardwareStatus> status);
+    long countByIdType_IdTypeAndStatusIn(Long typeId, List<HardwareStatus> status);
 
-    long countByHardwareType_IdType(Long typeId);
+    long countByIdType_IdType(Long typeId);
 
     List<Hardware> findByStatus(HardwareStatus status);
 
-    List<Hardware> findByPurchaseDateAfterAndHardwareType(LocalDate date, HardwareTypes hardwareType);
+    List<Hardware> findByPurchaseDateAfterAndIdType(LocalDate date, HardwareTypes hardwareType);
 
 }

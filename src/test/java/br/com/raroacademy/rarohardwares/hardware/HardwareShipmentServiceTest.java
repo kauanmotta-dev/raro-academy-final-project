@@ -160,8 +160,8 @@ public class HardwareShipmentServiceTest {
         HardwareTypes hardwareType = new HardwareTypes();
         hardwareType.setIdType(1L);
 
-        hardware1.setId_type(hardwareType);
-        hardware2.setId_type(hardwareType);
+        hardware1.setIdType(hardwareType);
+        hardware2.setIdType(hardwareType);
 
         hardwareMovement.setHardware(List.of(hardware1, hardware2));
 
